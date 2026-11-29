@@ -1,13 +1,13 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-11-29T15:55:00-05:00",
+  "updated": "2026-11-29T16:58:00-05:00",
   "games": [
     {
       "id": "g20261129",
       "date": "2026-11-29",
       "phase": "Regular season",
       "headline": "Pistons try to sweep Orlando at home",
-      "dek": "First-place Detroit (12-6, W2) hosts Orlando (8-10) at 6:00 p.m. ET as a 4.5-point favorite, still without Cade Cunningham, Jalen Duren and Duncan Robinson; the Magic are missing Paolo Banchero.",
+      "dek": "First-place Detroit (12-6, W2) hosts Orlando (8-10) at 6:00 p.m. ET as a 3.5-point favorite, still without Cade Cunningham, Jalen Duren and Duncan Robinson; the Magic are missing Paolo Banchero.",
       "keys": [
         {
           "title": "Back-to-back for Orlando",
@@ -15,7 +15,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "A thin Detroit rotation again",
-          "text": "ESPN lists Cunningham (knee, return Nov. 30), Robinson (quad, Nov. 29), Duren (hamstring, Nov. 30), Ebuka Okorie (oblique, Dec. 13) and Taurean Prince (knee surgery, Dec. 26) out. Jenkins, Huerter, Reed, Collins and Thompson carry the minutes, and Detroit has won two straight that way."
+          "text": "ESPN lists Cunningham (knee, return Nov. 30), Robinson (quad, Nov. 30), Duren (hamstring, Nov. 30), Ebuka Okorie (oblique, Dec. 13) and Taurean Prince (knee surgery, Dec. 26) out. Jenkins, Huerter, Reed, Collins and Thompson carry the minutes, and Detroit has won two straight that way."
         },
         {
           "title": "Orlando without Banchero",
@@ -56,14 +56,14 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (17 games)"
         }
       ],
-      "injuryNote": "ESPN's list (refreshed 3:50 p.m. ET Nov. 29): Cunningham, Robinson, Duren, Okorie and Prince are out for Detroit. Orlando lists Banchero (ankle sprain), Isaac, Penda, Nelson and Porter Jr. out; Anthony Black no longer appears on the list. A news search found nothing newer, so check final status near tip.",
+      "injuryNote": "ESPN's list (refreshed 4:50 p.m. ET Nov. 29): Cunningham, Robinson, Duren, Okorie and Prince are out for Detroit. Orlando lists Banchero (ankle sprain), Isaac, Penda, Nelson and Porter Jr. out; Anthony Black no longer appears on the list. A news search found nothing newer, so check final status near tip.",
       "talkingPoints": [
         "We're 12-6 and first in the Central, winners of two straight.",
         "We beat Orlando 104-86 down there last Tuesday, so a sweep of the first two is on the table.",
         "Orlando is 1-6 at home but 7-4 on the road, so this is a game they can steal.",
         "Still no Cade, Duren or Robinson; the depth guys have to deliver again.",
         "Franz Wagner is averaging 24.2 and 8.0 assists, and with Banchero out he is the one to watch.",
-        "DET is -4.5 on DraftKings with a 206.5 total, and Banchero is out for Orlando."
+        "DET is -3.5 on DraftKings (it was -4.5 earlier) with a 206.5 total, and Banchero is out for Orlando."
       ],
       "facts": [
         {
@@ -83,7 +83,7 @@ window.PISTONS_PREGAME = {
         "John Collins": "27 min; frontcourt thin without Duren, Robinson",
         "Isaiah Joe": "21 min; role is an estimate on a thin roster"
       },
-      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -4.5, total 206.5) implies about 105.5 Detroit points.",
+      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -3.5, total 206.5) implies about 105 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Extra minutes help, but his recent assist rate is below his season average",
         "Kevin Huerter": "Starters out lift his minutes to about 31 in the projection"
@@ -92,7 +92,7 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 5",
         "text": "Just for fun: Detroit is at home, beat Orlando by 18 last week and faces a team on the second night of a back-to-back. Pistons 107, Magic 102."
       },
-      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out; Banchero out for ORL. DET -4.5, total 206.5.",
+      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out; Banchero out for ORL. DET -3.5, total 206.5.",
       "sources": [
         {
           "title": "ESPN game page",
