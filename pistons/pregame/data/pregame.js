@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-11-29T06:05:00-05:00",
+  "updated": "2026-11-29T12:55:00-05:00",
   "games": [
     {
       "id": "g20261129",
@@ -19,7 +19,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Contain Franz Wagner",
-          "text": "Wagner averages 24.2 points, 8.1 assists and 7.0 rebounds for Orlando, with Desmond Bane at 18.7 points. The Magic score 107.4 a game and turn it over 15.3 times; Detroit forces 9.6 steals a game."
+          "text": "Wagner averages 24.2 points, 8.0 assists and 6.8 rebounds for Orlando, with Desmond Bane at 18.0 points. The Magic score 107.9 a game and turn it over 15.1 times; Detroit forces 9.6 steals a game."
         }
       ],
       "watch": [
@@ -45,25 +45,25 @@ window.PISTONS_PREGAME = {
         {
           "team": "ORL",
           "name": "Franz Wagner",
-          "line": "24.2 PTS · 8.1 AST · 7.0 REB",
-          "sub": "2026-27 season (17 games); the Magic's engine",
+          "line": "24.2 PTS · 8.0 AST · 6.8 REB",
+          "sub": "2026-27 season (18 games); the Magic's engine",
           "badge": "Star"
         },
         {
           "team": "ORL",
           "name": "Desmond Bane",
-          "line": "18.7 PTS · 43.2% 3PT",
-          "sub": "2026-27 season (16 games)"
+          "line": "18.0 PTS · 42.0% 3PT",
+          "sub": "2026-27 season (17 games)"
         }
       ],
-      "injuryNote": "ESPN's list (updated early Nov. 29): Cunningham, Robinson, Duren, Okorie and Prince are out for Detroit. Orlando lists Kevin Porter Jr. (not injury related) and Anthony Black (back) day-to-day, with Jonathan Isaac, Izaiyah Nelson and Noah Penda out. A news search found no newer reports, so check final status near tip.",
+      "injuryNote": "ESPN's list (updated early Nov. 29): Cunningham, Robinson, Duren, Okorie and Prince are out for Detroit. Orlando lists Kevin Porter Jr. (not injury related) and Anthony Black (back) day-to-day, with Jonathan Isaac, Izaiyah Nelson and Noah Penda out. The 12:50 p.m. update found no newer reports (Robinson was listed doubtful Saturday and ESPN now has him out), so check final status near tip.",
       "talkingPoints": [
         "We're 12-6 and first in the Central, winners of two straight.",
         "We beat Orlando 104-86 down there last Tuesday, so a sweep of the first two is on the table.",
         "Orlando is 1-6 at home but 7-4 on the road, so this is a game they can steal.",
         "Still no Cade, Duren or Robinson; the depth guys have to deliver again.",
-        "Franz Wagner is averaging 24.2 and 8.1 assists, and he is the one to watch.",
-        "DET is -4.5 on DraftKings with a 208.5 total."
+        "Franz Wagner is averaging 24.2 and 8.0 assists, and he is the one to watch.",
+        "DET is -4.5 on DraftKings with a 205.5 total."
       ],
       "facts": [
         {
@@ -83,7 +83,7 @@ window.PISTONS_PREGAME = {
         "John Collins": "27 min; frontcourt thin without Duren, Robinson",
         "Isaiah Joe": "21 min; role is an estimate on a thin roster"
       },
-      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -4.5, total 208.5) implies about 106.5 Detroit points.",
+      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -4.5, total 205.5) implies about 105 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Extra minutes help, but his recent assist rate is below his season average",
         "Kevin Huerter": "Starters out lift his minutes to about 31 in the projection"
@@ -92,7 +92,7 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 5",
         "text": "Just for fun: Detroit is at home, beat Orlando by 18 last week and faces a team on the second night of a back-to-back. Pistons 107, Magic 102."
       },
-      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out. DET -4.5, total 208.5.",
+      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out. DET -4.5, total 205.5.",
       "sources": [
         {
           "title": "ESPN game page",
