@@ -1,7 +1,105 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-11-27T18:55:00-05:00",
+  "updated": "2026-11-29T06:05:00-05:00",
   "games": [
+    {
+      "id": "g20261129",
+      "date": "2026-11-29",
+      "phase": "Regular season",
+      "headline": "Pistons try to sweep Orlando at home",
+      "dek": "First-place Detroit (12-6, W2) hosts Orlando (8-10) at 6:00 p.m. ET as a 4.5-point favorite, still without Cade Cunningham, Jalen Duren and Duncan Robinson.",
+      "keys": [
+        {
+          "title": "Back-to-back for Orlando",
+          "text": "The Magic beat Washington 116-91 on Saturday night and play again Sunday. They are 8-10, 7-4 on the road but only 1-6 at home, and Detroit beat them 104-86 in Orlando on Nov. 24."
+        },
+        {
+          "title": "A thin Detroit rotation again",
+          "text": "ESPN lists Cunningham (knee, return Nov. 30), Robinson (quad, Nov. 29), Duren (hamstring, Nov. 30), Ebuka Okorie (oblique, Dec. 13) and Taurean Prince (knee surgery, Dec. 26) out. Jenkins, Huerter, Reed, Collins and Thompson carry the minutes, and Detroit has won two straight that way."
+        },
+        {
+          "title": "Contain Franz Wagner",
+          "text": "Wagner averages 24.2 points, 8.1 assists and 7.0 rebounds for Orlando, with Desmond Bane at 18.7 points. The Magic score 107.4 a game and turn it over 15.3 times; Detroit forces 9.6 steals a game."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.1 PTS · 4.6 AST · 39.6% 3PT",
+          "sub": "2026-27 season (18 games); projected for heavy guard minutes",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "10.8 PTS · 8.5 REB · 5.4 AST",
+          "sub": "2026-27 season (17 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Paul Reed",
+          "line": "11.7 PTS · 7.3 REB · 57.4% FG",
+          "sub": "2026-27 season (18 games); lead big with Duren out"
+        },
+        {
+          "team": "ORL",
+          "name": "Franz Wagner",
+          "line": "24.2 PTS · 8.1 AST · 7.0 REB",
+          "sub": "2026-27 season (17 games); the Magic's engine",
+          "badge": "Star"
+        },
+        {
+          "team": "ORL",
+          "name": "Desmond Bane",
+          "line": "18.7 PTS · 43.2% 3PT",
+          "sub": "2026-27 season (16 games)"
+        }
+      ],
+      "injuryNote": "ESPN's list (updated early Nov. 29): Cunningham, Robinson, Duren, Okorie and Prince are out for Detroit. Orlando lists Kevin Porter Jr. (not injury related) and Anthony Black (back) day-to-day, with Jonathan Isaac, Izaiyah Nelson and Noah Penda out. A news search found no newer reports, so check final status near tip.",
+      "talkingPoints": [
+        "We're 12-6 and first in the Central, winners of two straight.",
+        "We beat Orlando 104-86 down there last Tuesday, so a sweep of the first two is on the table.",
+        "Orlando is 1-6 at home but 7-4 on the road, so this is a game they can steal.",
+        "Still no Cade, Duren or Robinson; the depth guys have to deliver again.",
+        "Franz Wagner is averaging 24.2 and 8.1 assists, and he is the one to watch.",
+        "DET is -4.5 on DraftKings with a 208.5 total."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Sunday, Nov. 29, 6:00 p.m. ET at Little Caesars Arena"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and Magic meet again Jan. 1"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "36 min with the top guards out; averages 31",
+        "Ausar Thompson": "33 min with the roster thin; assists projected below his average",
+        "Kevin Huerter": "31 min as a starter-level guard with Cade, Robinson out",
+        "Paul Reed": "26 min as the lead big with Duren out",
+        "John Collins": "27 min; frontcourt thin without Duren, Robinson",
+        "Isaiah Joe": "21 min; role is an estimate on a thin roster"
+      },
+      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -4.5, total 208.5) implies about 106.5 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Extra minutes help, but his recent assist rate is below his season average",
+        "Kevin Huerter": "Starters out lift his minutes to about 31 in the projection"
+      },
+      "pick": {
+        "call": "Pistons by 5",
+        "text": "Just for fun: Detroit is at home, beat Orlando by 18 last week and faces a team on the second night of a back-to-back. Pistons 107, Magic 102."
+      },
+      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out. DET -4.5, total 208.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910055"
+        }
+      ]
+    },
     {
       "id": "g20261127",
       "date": "2026-11-27",
