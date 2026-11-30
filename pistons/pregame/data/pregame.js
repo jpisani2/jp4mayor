@@ -1,7 +1,105 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-11-29T16:58:00-05:00",
+  "updated": "2026-11-30T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261130",
+      "date": "2026-11-30",
+      "phase": "Regular season",
+      "headline": "Short-handed Pistons host Jokic and Denver",
+      "dek": "First-place Detroit (12-7) hosts Denver (11-7) at 7:00 p.m. ET as a 1.5-point favorite, with Cunningham, Duren and Robinson still listed out and both teams on the second night of a back-to-back.",
+      "keys": [
+        {
+          "title": "Back-to-back on both sides",
+          "text": "Detroit lost 108-101 to Orlando at home Sunday; Denver lost 118-105 at Toronto the same day and flies in. The Nuggets are 6-3 on the road, the Pistons 4-4 at home, and DraftKings has DET -1.5 with a 218.5 total."
+        },
+        {
+          "title": "A thin Detroit rotation again",
+          "text": "ESPN lists Cade Cunningham (knee), Duncan Robinson (quad) and Jalen Duren (hamstring) out with a Nov. 30 return date, plus Ebuka Okorie (Dec. 13) and Taurean Prince (Dec. 26). Jenkins, Huerter, Reed, Collins and Thompson carry the minutes, so check the final report near tip."
+        },
+        {
+          "title": "Contain Jokic and Murray",
+          "text": "Nikola Jokic averages 24.2 points, 10.8 rebounds and 9.3 assists; Jamal Murray scores 26.4 and shoots 45.8% from three. Denver scores 116.2 a game on 48.4% shooting, while Detroit turns it over 13.5 times and forces 9.6 steals."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.1 PTS · 4.6 AST · 39.6% 3PT",
+          "sub": "2026-27 season (18 games); projected for heavy guard minutes",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "10.8 PTS · 8.5 REB · 5.4 AST",
+          "sub": "2026-27 season (17 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Paul Reed",
+          "line": "11.7 PTS · 7.3 REB · 57.4% FG",
+          "sub": "2026-27 season (18 games); lead big with Duren out"
+        },
+        {
+          "team": "DEN",
+          "name": "Nikola Jokic",
+          "line": "24.2 PTS · 10.8 REB · 9.3 AST",
+          "sub": "2026-27 season (17 games)",
+          "badge": "Star"
+        },
+        {
+          "team": "DEN",
+          "name": "Jamal Murray",
+          "line": "26.4 PTS · 45.8% 3PT",
+          "sub": "2026-27 season (17 games); Denver's top scorer"
+        }
+      ],
+      "injuryNote": "ESPN's list (refreshed Nov. 29-30): Cunningham, Robinson and Duren are out for Detroit with a Nov. 30 return date, so a game-time upgrade is possible; Okorie and Prince are out. Denver lists Spencer Jones (thumb) day-to-day. A news search found nothing newer, so check final status near tip.",
+      "talkingPoints": [
+        "We're 12-7 and still first in the Central, but we just dropped one to Orlando.",
+        "This is a first meeting with Denver; the series starts tonight and finishes Jan. 3.",
+        "Both teams are on the second night of a back-to-back, and Denver had to travel from Toronto.",
+        "Jokic is averaging a near triple-double, 24.2, 10.8 and 9.3.",
+        "Murray is shooting 45.8% from three, so we can't leave him open.",
+        "DET is -1.5 on DraftKings with a 218.5 total, and the depth guys have to deliver again."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Monday, Nov. 30, 7:00 p.m. ET at Little Caesars Arena"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and Nuggets meet again Jan. 3 in Denver"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "36 min with the top guards out; averages 31",
+        "Ausar Thompson": "33 min with the roster thin; points projected above his average",
+        "Kevin Huerter": "31 min with Cade and Robinson out; averages 27",
+        "Paul Reed": "26 min as the lead big with Duren out",
+        "John Collins": "27 min; recent scoring rate is above his average",
+        "Isaiah Joe": "21 min; role is an estimate on a thin roster"
+      },
+      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 218.5) implies about 110 Detroit points.",
+      "ouNotes": {
+        "Daniss Jenkins": "Heavy minutes with the top guards out push the assist call over",
+        "Kevin Huerter": "Starters out lift his minutes to about 31 in the projection"
+      },
+      "pick": {
+        "call": "Pistons by 2",
+        "text": "Just for fun: Detroit is home and Denver is on a back-to-back after a long trip, but Jokic keeps it close. Pistons 111, Nuggets 109."
+      },
+      "share": "Pistons (12-7) host the Nuggets (11-7) tonight, 7:00 ET. Cade, Duren, Robinson listed out. DET -1.5, total 218.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910062"
+        }
+      ]
+    },
     {
       "id": "g20261129",
       "date": "2026-11-29",
