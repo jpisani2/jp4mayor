@@ -92,7 +92,7 @@ window.PISTONS_RECAPS = {
         "Orlando's last lead change was Vucevic's three at 2:48 of the third, and they held the lead from there.",
         "The Magic out-rebounded us 51-31, 20 offensive boards to our 14.",
         "Franz Wagner went 12-for-14 at the line on the way to 31, and Orlando shot 19-for-27 as a team to our 12-for-17.",
-        "We turned them over 20 times and scored 21 off it, but we shot 11-for-33 from three.",
+        "We forced 21 turnovers but scored just 12 points off them, while they scored 21 off our 13, and we shot 11-for-33 from three.",
         "We were without Cade, Duren, Robinson, Prince and Okorie, and fell to 12-7."
       ],
       "notable": [
@@ -117,9 +117,9 @@ window.PISTONS_RECAPS = {
           "note": "33%; Orlando went 13-for-32"
         },
         {
-          "stat": "20",
+          "stat": "21",
           "label": "Magic turnovers",
-          "note": "Detroit scored 21 points off them; Orlando scored 12 off Detroit's 13"
+          "note": "Detroit scored only 12 points off them; Orlando scored 21 off Detroit's 13"
         },
         {
           "stat": "-14",
