@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-11-27T22:05:00-05:00",
+  "updated": "2026-11-29T20:45:00-05:00",
   "games": [
+    {
+      "id": "g20261129",
+      "date": "2026-11-29",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 19007,
+      "opp": {
+        "abbr": "ORL",
+        "name": "Orlando Magic",
+        "short": "Magic",
+        "score": 108,
+        "quarters": [
+          29,
+          23,
+          29,
+          27
+        ]
+      },
+      "det": {
+        "score": 101,
+        "quarters": [
+          18,
+          34,
+          23,
+          26
+        ]
+      },
+      "result": "L",
+      "record": "12-7",
+      "headline": "Franz Wagner and 20 turnovers sink Detroit's rally",
+      "dek": "Detroit erased an 11-point first-quarter hole to tie at the half, but Orlando led from the last lead change in the third and won 108-101.",
+      "leaders": [
+        {
+          "team": "ORL",
+          "name": "Franz Wagner",
+          "line": "31 PTS · 12-14 FT · 7 AST",
+          "sub": "Got to the line 14 times and made 12; scored 31 on 9-for-21 shooting",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "23 PTS · 4 3PM · 5-6 FT",
+          "sub": "7-for-12 off the bench with no turnovers in 33 minutes, but a -5"
+        },
+        {
+          "team": "DET",
+          "name": "Paul Reed",
+          "line": "16 PTS · 4 REB · 3 AST",
+          "sub": "7-for-12 in 28 minutes with no turnovers, but a game-low -14"
+        },
+        {
+          "team": "DET",
+          "name": "Ronald Holland II",
+          "line": "16 PTS · 2 3PM · 3 REB",
+          "sub": "6-for-11 in 20 minutes, including three dunks in the second quarter"
+        },
+        {
+          "team": "ORL",
+          "name": "Desmond Bane",
+          "line": "27 PTS · 4 3PM · 6 REB",
+          "sub": "10-for-21 and 3-for-3 at the line in 34 minutes"
+        },
+        {
+          "team": "ORL",
+          "name": "Wendell Carter Jr.",
+          "line": "11 PTS · 10 REB · 5 OREB",
+          "sub": "Double-double; five offensive boards in 38 minutes"
+        }
+      ],
+      "context": [
+        {
+          "label": "Tonight's scorers",
+          "text": "Wagner's 31 was 6th among today's top scorers, behind Scottie Barnes 41, Victor Wembanyama 40, Luka Doncic 38, Giannis Antetokounmpo 36 and Keyonte George 32. Joe's 23 was the best Detroit line."
+        },
+        {
+          "label": "Season series",
+          "text": "The series is tied 1-1. Detroit won in Orlando on 11-24, and Orlando won tonight."
+        },
+        {
+          "label": "Boards",
+          "text": "Orlando out-rebounded Detroit 51-31 and had 20 offensive rebounds to Detroit's 14. No Pistons player had more than 7."
+        }
+      ],
+      "talkingPoints": [
+        "We were down 29-18 after one, then outscored them 34-23 in the second to tie it at 52.",
+        "Orlando's last lead change was Vucevic's three at 2:48 of the third, and they held the lead from there.",
+        "The Magic out-rebounded us 51-31, 20 offensive boards to our 14.",
+        "Franz Wagner went 12-for-14 at the line on the way to 31, and Orlando shot 19-for-27 as a team to our 12-for-17.",
+        "We turned them over 20 times and scored 21 off it, but we shot 11-for-33 from three.",
+        "We were without Cade, Duren, Robinson, Prince and Okorie, and fell to 12-7."
+      ],
+      "notable": [
+        {
+          "stat": "51-31",
+          "label": "Rebounds, Magic",
+          "note": "Orlando had 20 offensive rebounds to Detroit's 14"
+        },
+        {
+          "stat": "34",
+          "label": "Second-quarter points",
+          "note": "Detroit's best quarter, after trailing 29-18 at the end of the first"
+        },
+        {
+          "stat": "22-13",
+          "label": "Fast-break points",
+          "note": "Detroit won the fast break and the paint 46-44"
+        },
+        {
+          "stat": "11-33",
+          "label": "Detroit threes",
+          "note": "33%; Orlando went 13-for-32"
+        },
+        {
+          "stat": "20",
+          "label": "Magic turnovers",
+          "note": "Detroit scored 21 points off them; Orlando scored 12 off Detroit's 13"
+        },
+        {
+          "stat": "-14",
+          "label": "Paul Reed",
+          "note": "Worst plus-minus in the game, despite 16 points"
+        }
+      ],
+      "story": [
+        "Orlando led 29-18 after one and by as many as 11, but Detroit scored 34 in the second quarter, with Ronald Holland II dunking three times, and the teams were tied at 52 at the half. Orlando won the third 29-23, taking the lead for good on Nikola Vucevic's three at 2:48 and leading 81-75 going to the fourth.",
+        "An 8-0 Detroit run from 7:53 to 5:11 of the fourth kept it close, and Ausar Thompson's free throw made it 101-99 with 1:46 left. Orlando closed at the line, with Desmond Bane and Franz Wagner making free throws, and won 108-101.",
+        "Wagner scored 31 with 12 made free throws, Bane added 27, and Wendell Carter Jr. had 10 rebounds. Isaiah Joe led Detroit with 23 off the bench and Paul Reed and Holland had 16 each, while the bench scored 55 of Detroit's 101. Detroit played without Cade Cunningham, Jalen Duren, Duncan Robinson, Taurean Prince and Ebuka Okorie."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "39-85 (46%)",
+          "opp": "38-80 (48%)"
+        },
+        {
+          "label": "3PT",
+          "det": "11-33 (33%)",
+          "opp": "13-32 (41%)"
+        },
+        {
+          "label": "FT",
+          "det": "12-17 (71%)",
+          "opp": "19-27 (70%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "31",
+          "opp": "51"
+        },
+        {
+          "label": "Assists",
+          "det": "27",
+          "opp": "28"
+        },
+        {
+          "label": "Steals",
+          "det": "9",
+          "opp": "9"
+        },
+        {
+          "label": "Blocks",
+          "det": "4",
+          "opp": "3"
+        },
+        {
+          "label": "Turnovers",
+          "det": "13",
+          "opp": "21"
+        },
+        {
+          "label": "Paint pts",
+          "det": "46",
+          "opp": "44"
+        }
+      ],
+      "share": "Magic 108, Pistons 101. Detroit tied it at the half after trailing by 11, but Orlando won the boards 51-31 and Franz Wagner scored 31. DET falls to 12-7.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910055"
+        }
+      ]
+    },
     {
       "id": "g20261127",
       "date": "2026-11-27",
