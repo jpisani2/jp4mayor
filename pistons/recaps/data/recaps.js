@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-11-29T20:45:00-05:00",
+  "updated": "2026-11-30T21:35:00-05:00",
   "games": [
+    {
+      "id": "g20261130",
+      "date": "2026-11-30",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 18988,
+      "opp": {
+        "abbr": "DEN",
+        "name": "Denver Nuggets",
+        "short": "Nuggets",
+        "score": 99,
+        "quarters": [
+          27,
+          20,
+          26,
+          26
+        ]
+      },
+      "det": {
+        "score": 112,
+        "quarters": [
+          29,
+          28,
+          26,
+          29
+        ]
+      },
+      "result": "W",
+      "record": "13-7",
+      "headline": "Collins' 33 and 18 threes bury Denver",
+      "dek": "John Collins scored 33 on 12-for-17 shooting and Detroit hit 18 threes, leading by as many as 16 in a 112-99 win over a Nuggets team missing Murray, Gordon, Braun and DeRozan.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "33 PTS · 6 3PM · 12-17 FG",
+          "sub": "Scored 33 in 30 minutes, a +13, and led all scorers in the game",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "18 PTS · 10 AST · 8 REB",
+          "sub": "Double-double with 3 steals, 2 blocks and just 1 turnover in 31 minutes"
+        },
+        {
+          "team": "DET",
+          "name": "Javonte Green",
+          "line": "14 PTS · 2 3PM · 3 REB",
+          "sub": "6-for-13 off the bench, including a running dunk to give Detroit the lead for good in the first quarter"
+        },
+        {
+          "team": "DET",
+          "name": "Chaz Lanier",
+          "line": "11 PTS · 3 3PM · +8",
+          "sub": "4-for-8 in 20 minutes off the bench with no turnovers"
+        },
+        {
+          "team": "DEN",
+          "name": "Nikola Jokic",
+          "line": "28 PTS · 18 REB · 5 AST",
+          "sub": "Double-double on 11-for-18 shooting, but 5 turnovers and a -7"
+        },
+        {
+          "team": "DEN",
+          "name": "Cameron Johnson",
+          "line": "18 PTS · 4 STL · 5-6 FT",
+          "sub": "6-for-16 from the field and a team-worst -10 among the starters"
+        }
+      ],
+      "context": [
+        {
+          "label": "Tonight's scorers",
+          "text": "Collins' 33 was the top score among tonight's games, ahead of Coby White's 32 and Jokic's 28. Joe's 10 assists were also the most of the night."
+        },
+        {
+          "label": "This week",
+          "text": "Collins' 33 doesn't make the week's top 10 (the cutoff is 34). Jokic's 18 rebounds were 4th-most this week, behind Giannis' 23, Neemias Queta's 22 and Sabonis' 19."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists Detroit leading the series 1-0."
+        }
+      ],
+      "talkingPoints": [
+        "John Collins went 12-for-17 with 6 threes for 33 points in 30 minutes.",
+        "We hit 18 threes on 45 attempts (40%); Denver went 9-for-32.",
+        "We led by as many as 16, and Denver's biggest lead was 6, early in the first quarter.",
+        "36 assists on 41 field goals, with Isaiah Joe at 10 and Ronald Holland II, Elijah Harkless and Ausar Thompson at 6 each.",
+        "Jokic had 28 and 18 but also 5 turnovers, and Denver was without Murray, Gordon, Braun and DeRozan.",
+        "We did it without Cade, Duren, Huerter, Reed and Okorie, and moved to 13-7."
+      ],
+      "notable": [
+        {
+          "stat": "18-45",
+          "label": "Detroit threes",
+          "note": "40%; Denver was 9-for-32 (28%)"
+        },
+        {
+          "stat": "33",
+          "label": "John Collins",
+          "note": "12-for-17 FG and 6-for-9 from three in 30 minutes"
+        },
+        {
+          "stat": "36",
+          "label": "Detroit assists",
+          "note": "On 41 made field goals; Denver had 22"
+        },
+        {
+          "stat": "+16",
+          "label": "Biggest lead",
+          "note": "Reached 99-83 at 8:52 of the fourth; Denver's best was +6"
+        },
+        {
+          "stat": "11-0",
+          "label": "Detroit run",
+          "note": "Spanned the end of the first quarter into the second, from 44.5 left in Q1 to 9:47 of Q2"
+        },
+        {
+          "stat": "28-18-5",
+          "label": "Nikola Jokic",
+          "note": "Double-double, with 5 turnovers and a -7"
+        }
+      ],
+      "story": [
+        "Detroit took the lead for good on Javonte Green's dunk with 29 seconds left in the first quarter and led 29-27. An 11-0 run across the end of the first and start of the second stretched the lead, and the Pistons went into halftime up 57-47 after a 28-20 second quarter.",
+        "John Collins did most of the damage with 33 points and six threes, and Isaiah Joe added 18 points, 10 assists and 8 rebounds. Detroit shot 18-for-45 from three while Denver went 9-for-32, and the Pistons had 36 assists to the Nuggets' 22.",
+        "The lead reached 16 at 99-83 early in the fourth. Jokic had 28 points and 18 rebounds, but Denver was without Jamal Murray, Aaron Gordon, Christian Braun and DeMar DeRozan, and Detroit was without Cade Cunningham, Jalen Duren, Kevin Huerter, Paul Reed and Ebuka Okorie. The win moves Detroit to 13-7."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "41-87 (47%)",
+          "opp": "36-83 (43%)"
+        },
+        {
+          "label": "3PT",
+          "det": "18-45 (40%)",
+          "opp": "9-32 (28%)"
+        },
+        {
+          "label": "FT",
+          "det": "12-17 (71%)",
+          "opp": "18-24 (75%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "37",
+          "opp": "48"
+        },
+        {
+          "label": "Assists",
+          "det": "36",
+          "opp": "22"
+        },
+        {
+          "label": "Steals",
+          "det": "14",
+          "opp": "11"
+        },
+        {
+          "label": "Blocks",
+          "det": "6",
+          "opp": "2"
+        },
+        {
+          "label": "Turnovers",
+          "det": "15",
+          "opp": "18"
+        },
+        {
+          "label": "Paint pts",
+          "det": "42",
+          "opp": "50"
+        }
+      ],
+      "share": "Pistons 112, Nuggets 99. John Collins scored 33 and Detroit hit 18 threes, leading by as many as 16. DET improves to 13-7.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910062"
+        }
+      ]
+    },
     {
       "id": "g20261129",
       "date": "2026-11-29",
