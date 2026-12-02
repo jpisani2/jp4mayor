@@ -1,11 +1,11 @@
 // Scores service worker — scope stays inside /scores/.
 // Caches only the app's own files so it opens instantly and works offline;
 // ESPN data is never cached here (the app keeps its own small copy).
-const VERSION = 'scores-v2';
+const VERSION = 'scores-v4';
 const SHELL = [
   './', './index.html', './app.css', './manifest.webmanifest',
   './js/main.js', './js/config.js', './js/util.js', './js/espn.js', './js/rows.js',
-  './js/feed.js', './js/allscores.js', './js/game.js', './js/settings.js',
+  './js/feed.js', './js/allscores.js', './js/game.js', './js/analysis.js', './js/settings.js',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png',
 ];
 

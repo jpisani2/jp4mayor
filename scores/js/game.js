@@ -2,21 +2,23 @@
 import { LEAGUES, LIVE_REFRESH_MS } from './config.js';
 import { api, normEvent, statusOf, periodName, espnGameUrl, ordinal } from './espn.js';
 import { esc, logo, fmtLong, fmtTime, fmtFull, ago, readableColor, colorDistance, store, isDark } from './util.js';
+import { analysisTab, initAnalysis, hideTip } from './analysis.js';
 
 const G = {
   el: null, lg: null, id: null, d: null, g: null, ts: 0, err: false,
-  tab: 'summary', boxSide: null, period: null, scoringOnly: false, open: new Set(),
+  tab: 'summary', boxSide: null, period: null, scoringOnly: false, open: new Set(), aopt: {},
   loading: null,
 };
 
 export function initGame(el) {
   G.el = el;
   el.addEventListener('click', onClick);
+  initAnalysis(el);
 }
 
 export function openGame(lg, id) {
   if (G.lg !== lg || G.id !== id) {
-    Object.assign(G, { lg, id, d: null, g: null, ts: 0, err: false, tab: 'summary', boxSide: null, period: null, scoringOnly: false, open: new Set() });
+    Object.assign(G, { lg, id, d: null, g: null, ts: 0, err: false, tab: 'summary', boxSide: null, period: null, scoringOnly: false, open: new Set(), aopt: {} });
     G.el.scrollTop = 0;
   }
   render();
@@ -80,6 +82,7 @@ function onClick(e) {
   if (act === 'side') { G.boxSide = a.dataset.v; render(); return; }
   if (act === 'period') { G.period = +a.dataset.v; render(); return; }
   if (act === 'scoring') { G.scoringOnly = !G.scoringOnly; render(); return; }
+  if (act === 'aopt') { G.aopt[a.dataset.k] = a.dataset.v; render(); return; }
   if (act === 'drive') { const k = a.dataset.v; G.open.has(k) ? G.open.delete(k) : G.open.add(k); render(); return; }
   if (act === 'retry') { G.err = false; render(); loadGame(); }
 }
@@ -92,6 +95,7 @@ function render() {
   const wraps = [...el.querySelectorAll('.tblwrap')].map((w) => w.scrollLeft);
   const chipsLeft = el.querySelector('.pchips')?.scrollLeft || 0;
   const L = LEAGUES[G.lg];
+  hideTip();
   if (!G.g) {
     el.innerHTML = `<div class="gtop">${nav(L, null)}</div>` + (G.err
       ? `<div class="empty small"><p>Couldn't load this game from ESPN.</p><button class="btn" data-act="retry">Try again</button></div>`
@@ -105,6 +109,7 @@ function render() {
   if (pre) html += preview(g);
   else if (G.tab === 'summary') html += summary(g);
   else if (G.tab === 'box') html += boxTab(g);
+  else if (G.tab === 'analysis') html += analysisTab(G.d, g, G.lg, G.aopt);
   else html += playsTab(g);
   html += `<div class="foot"><a class="btn ghost" href="${esc(espnGameUrl(G.lg, G.id))}" target="_blank" rel="noopener">Open on ESPN</a><div class="upd">${G.err ? "Couldn't refresh · " : ''}Updated ${ago(G.ts)}</div></div>`;
   html += '</div>';
@@ -185,7 +190,7 @@ function mlbHE() {
 
 function tabs() {
   const t = (k, label) => `<button data-act="tab" data-v="${k}" class="${G.tab === k ? 'on' : ''}">${label}</button>`;
-  return `<div class="tabs3">${t('summary', 'Summary')}${t('box', 'Box score')}${t('plays', LEAGUES[G.lg].sport === 'football' ? 'Drives' : 'Plays')}</div>`;
+  return `<div class="tabs3">${t('summary', 'Summary')}${t('box', 'Box score')}${t('plays', LEAGUES[G.lg].sport === 'football' ? 'Drives' : 'Plays')}${t('analysis', 'Analysis')}</div>`;
 }
 
 // ---------------- summary ----------------
