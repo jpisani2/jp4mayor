@@ -1,21 +1,21 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-02T12:58:00-05:00",
+  "updated": "2026-12-02T16:55:00-05:00",
   "games": [
     {
       "id": "g20261202",
       "date": "2026-12-02",
       "phase": "Regular season",
-      "headline": "Pistons host tired Memphis; Cade questionable",
-      "dek": "First-place Detroit (13-7) hosts Memphis (15-7, L2) at 7:00 p.m. ET as a 6.5-point favorite, with Cade Cunningham upgraded to questionable and Jalen Duren out again.",
+      "headline": "Pistons host tired Memphis; Cade listed out",
+      "dek": "First-place Detroit (13-7) hosts Memphis (15-7, L2) at 7:00 p.m. ET as a 3.5-point favorite, with ESPN now listing Cade Cunningham out and Jalen Duren out again.",
       "keys": [
         {
           "title": "Memphis is on the second night of a back-to-back",
-          "text": "The Grizzlies lost 103-97 at Philadelphia on Tuesday and have dropped two straight after beating the Clippers and Timberwolves. They are 10-2 on the road but only 5-5 at home; Detroit is 5-4 at LCA, and DraftKings has DET -6.5 with a 215.5 total."
+          "text": "The Grizzlies lost 103-97 at Philadelphia on Tuesday and have dropped two straight after beating the Clippers and Timberwolves. They are 10-2 on the road but only 5-5 at home; Detroit is 5-4 at LCA, and DraftKings now has DET -3.5 with a 215.5 total (the line was -6.5 earlier today)."
         },
         {
           "title": "Injuries on both sides",
-          "text": "ESPN lists Duren (hamstring, Dec. 13) and Okorie (oblique, Dec. 13) out; Duren will miss a 19th straight game. Cunningham (knee) is listed out on ESPN's feed, but the Detroit Free Press reports he is questionable after four missed games and that coach Bickerstaff says the team won't rush him. Reed (wrist) and Huerter (calf) are day-to-day. Memphis lists Zach Edey (ankle, day-to-day), Jerami Grant, Scotty Pippen Jr., Cameron Boozer and GG Jackson out."
+          "text": "ESPN lists Duren (hamstring, then a sprained ankle in a Monday workout; Dec. 13) and Okorie (oblique, Dec. 13) out; Duren will miss a 19th straight game. Cunningham (knee) was questionable per the Detroit Free Press this morning, but ESPN's list was updated this afternoon to show him out (return date Dec. 5), and Bickerstaff has said the team won't rush him. Reed (wrist) and Huerter (calf) are day-to-day. ESPN lists Memphis without Jerami Grant, Scotty Pippen Jr., Cameron Boozer and GG Jackson out."
         },
         {
           "title": "Collins and the threes",
@@ -34,7 +34,7 @@ window.PISTONS_PREGAME = {
           "team": "DET",
           "name": "Daniss Jenkins",
           "line": "13.3 PTS · 4.4 AST · 38.2% 3PT",
-          "sub": "2026-27 season (20 games); runs the offense if Cade sits"
+          "sub": "2026-27 season (20 games); runs the offense with Cade out"
         },
         {
           "team": "DET",
@@ -56,14 +56,14 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (20 games)"
         }
       ],
-      "injuryNote": "ESPN's list (Dec. 1-2) still shows Cunningham out, but the Detroit Free Press (Dec. 2) has him questionable vs. Memphis after four missed games, with Duren out for a 19th straight. Edey is day-to-day for Memphis. The projections below assume Cade sits; check final status near tip.",
+      "injuryNote": "Newer than the morning report: ESPN's list (updated about 1:05 p.m. ET) now shows Cunningham out, after the Detroit Free Press had him questionable. Duren is out for a 19th straight, with ESPN noting an ankle sprain while rehabbing the hamstring. The spread moved from DET -6.5 to -3.5 on DraftKings. The projections assume Cade sits; confirm near tip.",
       "talkingPoints": [
         "We're 13-7 and still first in the Central, 4.5 games clear of Cleveland.",
         "Memphis is on the second night of a back-to-back and has lost two in a row.",
         "The Grizzlies are 10-2 on the road, so don't sleep on them.",
         "Collins dropped 33 on Denver; he's shooting 45.7% from three this season.",
-        "Cade is questionable and Duren is out again, so the depth guys have to keep delivering.",
-        "DET -6.5, total 215.5 on DraftKings; Memphis is missing Grant, Boozer, Pippen and Jackson."
+        "ESPN now has Cade out and Duren out again, so the depth guys have to keep delivering.",
+        "DET -3.5, total 215.5 on DraftKings; Memphis is missing Grant, Boozer, Pippen and Jackson."
       ],
       "facts": [
         {
@@ -87,7 +87,7 @@ window.PISTONS_PREGAME = {
         "Kevin Huerter": "26 min if he plays; calf bruise, day-to-day",
         "Ausar Thompson": "Assists projected well under his 5.5 average"
       },
-      "projNote": "Not projected: Cunningham, Duren, Okorie (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). Reed and Huerter are day-to-day. The line (DET -6.5, total 215.5) implies about 112 Detroit points. Cunningham is questionable per the Free Press; if he plays, these minutes shift.",
+      "projNote": "Not projected: Cunningham, Duren, Okorie (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). Reed and Huerter are day-to-day. The line (DET -3.5, total 215.5) implies about 109.5 Detroit points. Cunningham is out per ESPN's latest update (questionable per the morning Free Press report); if he plays, these minutes shift.",
       "ouNotes": {
         "Ausar Thompson": "Recent assist rate is below his season average",
         "Duncan Robinson": "Projected for fewer minutes than his 29.8 average"
@@ -96,7 +96,7 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 7",
         "text": "Just for fun: Detroit is home against a tired, short-handed Memphis, and the threes keep falling. Pistons 112, Grizzlies 105."
       },
-      "share": "Pistons (13-7) host the Grizzlies (15-7) tonight, 7:00 ET. Cade questionable, Duren out; Memphis missing Grant, Boozer. DET -6.5, total 215.5.",
+      "share": "Pistons (13-7) host the Grizzlies (15-7) tonight, 7:00 ET. Cade listed out, Duren out; Memphis missing Grant, Boozer. DET -3.5, total 215.5.",
       "sources": [
         {
           "title": "ESPN game page",
