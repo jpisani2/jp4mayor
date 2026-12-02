@@ -1,7 +1,109 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-11-30T17:55:00-05:00",
+  "updated": "2026-12-02T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261202",
+      "date": "2026-12-02",
+      "phase": "Regular season",
+      "headline": "Pistons host a banged-up Memphis as 7.5-pt favorites",
+      "dek": "First-place Detroit (13-7) hosts Memphis (15-7, L2) at 7:00 p.m. ET as a 7.5-point favorite, with Cade Cunningham and Jalen Duren still listed out and the Grizzlies short five rotation players.",
+      "keys": [
+        {
+          "title": "Memphis is on the second night of a back-to-back",
+          "text": "The Grizzlies lost 103-97 at Philadelphia on Tuesday and have dropped two straight after beating the Clippers and Timberwolves. They are 10-2 on the road but only 5-5 at home; Detroit is 5-4 at LCA, and DraftKings has DET -7.5 with a 216.5 total."
+        },
+        {
+          "title": "Injuries on both sides",
+          "text": "ESPN lists Duren (hamstring, Dec. 13) and Okorie (oblique, Dec. 13) out, and Cunningham (knee) is listed out with a Dec. 2 return date. Reed (wrist) and Huerter (calf) are day-to-day. Memphis lists Zach Edey (ankle, Dec. 2), Jerami Grant, Scotty Pippen Jr., Cameron Boozer and GG Jackson out."
+        },
+        {
+          "title": "Collins and the threes",
+          "text": "John Collins scored 33 with Detroit hitting 18 threes in Monday's 112-99 win over Denver. Detroit shoots 37.0% from deep (13.4 makes a game) and Memphis allows plenty of scoring (Detroit scores 112.2, Memphis 118.6), so the shooting night matters."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "12.0 PTS · 5.6 REB · 45.7% 3PT",
+          "sub": "2026-27 season (20 games); 33 points vs. Denver on Monday",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "13.3 PTS · 4.4 AST · 38.2% 3PT",
+          "sub": "2026-27 season (20 games); runs the offense if Cade sits"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "10.8 PTS · 8.2 REB · 5.5 AST",
+          "sub": "2026-27 season (19 games)"
+        },
+        {
+          "team": "MEM",
+          "name": "Ty Jerome",
+          "line": "23.2 PTS · 5.1 AST",
+          "sub": "2026-27 season (16 games); Memphis's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "MEM",
+          "name": "Cedric Coward",
+          "line": "15.6 PTS · 8.2 REB · 40.2% 3PT",
+          "sub": "2026-27 season (20 games)"
+        }
+      ],
+      "injuryNote": "ESPN's list (refreshed Dec. 1, 5:22-6:53 p.m. ET): Detroit has Duren and Okorie out, Cunningham listed out with a Dec. 2 return date, and Reed and Huerter day-to-day. Memphis has Edey (Dec. 2), Pippen, Boozer, Grant and Jackson out. A morning news search found nothing newer, so check final status near tip.",
+      "talkingPoints": [
+        "We're 13-7 and still first in the Central, 4.5 games clear of Cleveland.",
+        "Memphis is on the second night of a back-to-back and has lost two in a row.",
+        "The Grizzlies are 10-2 on the road, so don't sleep on them.",
+        "Collins dropped 33 on Denver; he's shooting 45.7% from three this season.",
+        "Cade and Duren are still listed out, so the depth guys have to keep delivering.",
+        "DET -7.5, total 216.5 on DraftKings; Memphis is missing Grant, Boozer, Pippen and Jackson."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Wednesday, Dec. 2, 7:00 p.m. ET at Little Caesars Arena"
+        },
+        {
+          "label": "Broadcast",
+          "text": "DAZN (Memphis broadcast)"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and Grizzlies meet again Apr. 6 in Memphis"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "31 min as the lead guard with Cade out; last five run lower",
+        "Duncan Robinson": "26 min; points projected below his 16.5 average",
+        "Isaiah Joe": "21 min with Duren, Cade, Okorie out; role is an estimate",
+        "Paul Reed": "23 min if he plays; wrist sprain, day-to-day",
+        "Kevin Huerter": "26 min if he plays; calf bruise, day-to-day",
+        "Ausar Thompson": "Assists projected well under his 5.5 average"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Okorie (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). Reed and Huerter are day-to-day. The line (DET -7.5, total 216.5) implies about 112 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Recent assist rate is below his season average",
+        "Duncan Robinson": "Projected for fewer minutes than his 29.8 average"
+      },
+      "pick": {
+        "call": "Pistons by 7",
+        "text": "Just for fun: Detroit is home against a tired, short-handed Memphis, and the threes keep falling. Pistons 112, Grizzlies 105."
+      },
+      "share": "Pistons (13-7) host the Grizzlies (15-7) tonight, 7:00 ET. Cade, Duren out per ESPN; Memphis missing Grant, Boozer. DET -7.5, total 216.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910076"
+        }
+      ]
+    },
     {
       "id": "g20261130",
       "date": "2026-11-30",
