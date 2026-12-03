@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-11-30T21:35:00-05:00",
+  "updated": "2026-12-02T21:50:00-05:00",
   "games": [
+    {
+      "id": "g20261202",
+      "date": "2026-12-02",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 17933,
+      "opp": {
+        "abbr": "MEM",
+        "name": "Memphis Grizzlies",
+        "short": "Grizzlies",
+        "score": 89,
+        "quarters": [
+          23,
+          21,
+          21,
+          24
+        ]
+      },
+      "det": {
+        "score": 97,
+        "quarters": [
+          23,
+          15,
+          29,
+          30
+        ]
+      },
+      "result": "W",
+      "record": "14-7",
+      "headline": "Jenkins' 24 and a late 11-0 run beat Memphis",
+      "dek": "Daniss Jenkins scored 24 with 10 free throws and Detroit closed on an 11-0 run in the fourth to beat the Grizzlies 97-89, despite shooting 8-for-36 from three.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "24 PTS · 10-11 FT · 4 AST",
+          "sub": "Scored 24 in 35 minutes on 6-for-18 shooting, doing most of his work at the line",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "15 PTS · 4 STL · 4 3PM",
+          "sub": "4-for-10 from three in 36 minutes, plus 4 steals, though 3 turnovers"
+        },
+        {
+          "team": "DET",
+          "name": "Paul Reed",
+          "line": "9 PTS · 7 REB · 4 STL · 2 BLK",
+          "sub": "Impact off the bench in 25 minutes with no turnovers and a +5"
+        },
+        {
+          "team": "DET",
+          "name": "Kevin Huerter",
+          "line": "6 PTS · 8 REB · 5 AST",
+          "sub": "Only 3-for-8 from the field, but a game-best +20 in 26 minutes"
+        },
+        {
+          "team": "MEM",
+          "name": "Ty Jerome",
+          "line": "17 PTS · 4 AST · 7-14 FG",
+          "sub": "Memphis' top scorer, but a game-worst -14 in 28 minutes"
+        },
+        {
+          "team": "MEM",
+          "name": "Cedric Coward",
+          "line": "12 PTS · 10 REB · 3 AST",
+          "sub": "Double-double on 4-for-12 shooting, with 5 turnovers"
+        }
+      ],
+      "context": [
+        {
+          "label": "Tonight's scorers",
+          "text": "Jenkins' 24 was third among scorers in tonight's games when this was written, behind Jamal Murray's 39 and Tyrese Maxey's 26. Jerome's 17 was fourth."
+        },
+        {
+          "label": "This week",
+          "text": "Jenkins' 24 doesn't crack the week's top 10 scorers (the cutoff is 34). Ausar Thompson's 6 assists were third-most among tonight's games."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists Detroit leading the series 1-0."
+        }
+      ],
+      "talkingPoints": [
+        "Daniss Jenkins went 10-for-11 at the line and scored 24, and we took 34 free throws to Memphis' 23.",
+        "We trailed 44-38 at the half after Memphis ran off a 14-0 run in the second quarter.",
+        "We outscored them 59-45 in the second half, and the final push was an 11-0 run in the fourth, from 6:34 to 3:07.",
+        "Memphis had 25 turnovers to our 13, and we had 23 assists to their 18.",
+        "We shot 8-for-36 from three and were out-rebounded 52-33, and still won by 8.",
+        "We were without Cade, Duren, Okorie and Prince, and moved to 14-7."
+      ],
+      "notable": [
+        {
+          "stat": "11-0",
+          "label": "Detroit run",
+          "note": "From 6:34 to 3:07 of the fourth, stretching the lead to a game-high 12"
+        },
+        {
+          "stat": "8-36",
+          "label": "Detroit threes",
+          "note": "22%; Memphis was 11-for-35 (31%)"
+        },
+        {
+          "stat": "27-34",
+          "label": "Detroit free throws",
+          "note": "79%; Memphis was 16-for-23 and had 30 fouls to Detroit's 22"
+        },
+        {
+          "stat": "25-13",
+          "label": "Turnovers",
+          "note": "Memphis had 25 including team turnovers; Detroit had 13"
+        },
+        {
+          "stat": "52-33",
+          "label": "Rebounds, Memphis",
+          "note": "The Grizzlies had 15 offensive boards to Detroit's 7"
+        },
+        {
+          "stat": "+20",
+          "label": "Kevin Huerter",
+          "note": "Game-high plus-minus in 26 minutes, including the jumper that put Detroit ahead for good at 9:22 of the fourth"
+        }
+      ],
+      "story": [
+        "It was tied after one at 23-23, and Memphis took control in the second quarter with a 14-0 run that built its largest lead, 10, with 3:51 left in the half. Detroit scored just 15 in the quarter and trailed 44-38 at the break. The game had 11 ties in all.",
+        "Detroit outscored Memphis 29-21 in the third and 30-24 in the fourth. Kevin Huerter's jumper at 9:22 of the fourth put the Pistons ahead for good, and an 11-0 run from 6:34 to 3:07 pushed the lead to 12. Jenkins finished with 24 points, including 10-for-11 at the line, and Joe added 15 points and 4 steals.",
+        "Detroit shot 8-for-36 from three and was out-rebounded 52-33, but it had 23 assists to 18, committed 13 turnovers to Memphis' 25, and made 27 free throws to the Grizzlies' 16. Memphis center Zach Edey was ejected with 45 seconds left after a double technical with Ausar Thompson. Detroit played without Cade Cunningham, Jalen Duren, Ebuka Okorie and Taurean Prince and moved to 14-7."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "31-75 (41%)",
+          "opp": "31-77 (40%)"
+        },
+        {
+          "label": "3PT",
+          "det": "8-36 (22%)",
+          "opp": "11-35 (31%)"
+        },
+        {
+          "label": "FT",
+          "det": "27-34 (79%)",
+          "opp": "16-23 (70%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "33",
+          "opp": "52"
+        },
+        {
+          "label": "Assists",
+          "det": "23",
+          "opp": "18"
+        },
+        {
+          "label": "Steals",
+          "det": "10",
+          "opp": "10"
+        },
+        {
+          "label": "Blocks",
+          "det": "5",
+          "opp": "5"
+        },
+        {
+          "label": "Turnovers",
+          "det": "13",
+          "opp": "25"
+        },
+        {
+          "label": "Paint pts",
+          "det": "40",
+          "opp": "36"
+        }
+      ],
+      "share": "Pistons 97, Grizzlies 89. Daniss Jenkins scored 24 and Detroit closed on an 11-0 run in the fourth. DET improves to 14-7.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910076"
+        }
+      ]
+    },
     {
       "id": "g20261130",
       "date": "2026-11-30",
