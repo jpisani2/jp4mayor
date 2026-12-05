@@ -1,21 +1,21 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-05T06:00:00-05:00",
+  "updated": "2026-12-05T12:55:00-05:00",
   "games": [
     {
       "id": "g20261205",
       "date": "2026-12-05",
-      "phase": "Regular season",
-      "headline": "First-place Pistons host Boston on Prime",
-      "dek": "Detroit (14-7, W2) hosts Boston (14-8, W2) at 7:30 p.m. ET on Prime Video as a 5.5-point underdog, still without Cade Cunningham and Jalen Duren.",
+      "phase": "NBA Cup",
+      "headline": "Pistons host Boston in an NBA Cup quarterfinal",
+      "dek": "Detroit (14-7) hosts Boston (14-8) at 7:30 p.m. ET on Prime Video with a spot in the Cup semifinals on the line, still without Cade Cunningham and Jalen Duren.",
       "keys": [
         {
-          "title": "Short-handed again, with Boston as the test",
-          "text": "ESPN lists Cunningham (knee, Dec. 13), Duren (ankle sprain, Dec. 13), Okorie (oblique) and Prince (knee surgery, Dec. 26) out, while Boston has no one listed. DraftKings has BOS -5.5 with a 206.5 total, which implies about 100.5 Detroit points; the Pistons are +171 on the moneyline."
+          "title": "Short-handed again, with a semifinal on the line",
+          "text": "Cunningham (knee, out until at least Dec. 13) misses a sixth straight game, with Duren (ankle sprain, Dec. 13) and Prince (knee surgery, Dec. 26) also out. ESPN lists Okorie (oblique) out, while CBS Sports had him as a game-time decision; Boston lists no one. DraftKings has BOS -5.5 with a 207.5 total, and the Pistons are +181 on the moneyline."
         },
         {
           "title": "Detroit already beat them once",
-          "text": "The Pistons won the first meeting 121-113 on Oct. 20, so they lead the season series 1-0. Both teams are on two days' rest after wins on Dec. 2 (DET 97-89 over Memphis, BOS 105-99 over Charlotte)."
+          "text": "The Pistons won the first meeting 121-113 on Oct. 20. Both teams are on two days' rest after wins on Dec. 2 (DET 97-89 over Memphis, BOS 105-99 over Charlotte). Per the Detroit News, a win sends Detroit to the Cup semifinals against Atlanta or Philadelphia."
         },
         {
           "title": "Boston shoots more threes, wins the glass",
@@ -26,43 +26,43 @@ window.PISTONS_PREGAME = {
         {
           "team": "DET",
           "name": "Daniss Jenkins",
-          "line": "13.8 PTS \u00b7 4.4 AST \u00b7 37.3% 3PT",
+          "line": "13.8 PTS · 4.4 AST · 37.3% 3PT",
           "sub": "2026-27 season (21 games); lead guard with Cade out",
           "badge": "Star"
         },
         {
           "team": "DET",
           "name": "John Collins",
-          "line": "11.8 PTS \u00b7 5.4 REB \u00b7 43.8% 3PT",
+          "line": "11.8 PTS · 5.4 REB · 43.8% 3PT",
           "sub": "2026-27 season (21 games); projected near 12 points"
         },
         {
           "team": "DET",
           "name": "Ausar Thompson",
-          "line": "10.8 PTS \u00b7 8.0 REB \u00b7 5.5 AST",
+          "line": "10.8 PTS · 8.0 REB · 5.5 AST",
           "sub": "2026-27 season (20 games)"
         },
         {
           "team": "BOS",
           "name": "Jayson Tatum",
-          "line": "26.0 PTS \u00b7 7.2 REB \u00b7 6.9 AST",
+          "line": "26.0 PTS · 7.2 REB · 6.9 AST",
           "sub": "2026-27 season (20 games); Boston's top scorer",
           "badge": "Star"
         },
         {
           "team": "BOS",
           "name": "Paul George",
-          "line": "19.3 PTS \u00b7 5.0 REB \u00b7 41.1% 3PT",
+          "line": "19.3 PTS · 5.0 REB · 41.1% 3PT",
           "sub": "2026-27 season (18 games)"
         }
       ],
       "talkingPoints": [
-        "We're 14-7 and first in the Central, 4.5 games ahead of Cleveland.",
+        "We're 14-7 and 3rd in the East, with Detroit 4-1 without Cade.",
         "We beat Boston 121-113 back on Oct. 20, so we lead the season series 1-0.",
         "Cade and Duren are both out until Dec. 13 per ESPN, so it's the depth guys again.",
         "Boston is 14-8, second in the Atlantic, 3 games behind Philadelphia.",
-        "DraftKings has Boston -5.5, which makes Detroit the underdog at home.",
-        "Tatum is at 26.0 a night; the Pistons have to make him work for it."
+        "DraftKings has Boston -5.5, which makes Detroit the home underdog.",
+        "It's an NBA Cup quarterfinal: win and we're in the semifinals."
       ],
       "facts": [
         {
@@ -85,7 +85,7 @@ window.PISTONS_PREGAME = {
         "Ausar Thompson": "Assists projected well under his 5.5 average",
         "Elijah Harkless": "17 min; role is an estimate, few games played"
       },
-      "projNote": "Not projected: Cunningham, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -5.5, total 206.5) implies about 100.5 Detroit points. Based on ESPN's injury list as of this morning; no later news found.",
+      "projNote": "Not projected: Cunningham, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -5.5, total 207.5) implies about 101 Detroit points. Okorie is projected out per ESPN; CBS had him a game-time decision.",
       "ouNotes": {
         "Ausar Thompson": "Recent assist rate is below his season average",
         "Duncan Robinson": "Projected for fewer minutes than his 29.8 average"
@@ -94,13 +94,22 @@ window.PISTONS_PREGAME = {
         "call": "Celtics by 4",
         "text": "Just for fun: Detroit is thin, but home and on equal rest, and they won the first one. A close one. Celtics 104, Pistons 100."
       },
-      "share": "Pistons (14-7) host the Celtics (14-8) tonight, 7:30 ET on Prime. Cade and Duren out; DET +5.5, total 206.5. Detroit won the first meeting 121-113.",
+      "share": "Pistons (14-7) host the Celtics (14-8) tonight, 7:30 ET on Prime, in the NBA Cup quarterfinals. Cade and Duren out; BOS -5.5, total 207.5.",
       "sources": [
         {
           "title": "ESPN game page",
           "url": "https://www.espn.com/nba/game/_/gameId/401909452"
+        },
+        {
+          "title": "ESPN: Cunningham ruled out for NBA Cup game vs. Celtics",
+          "url": "https://www.espn.com/nba/story/_/id/50687378/pistons-cade-cunningham-nba-cup-game-vs-celtics"
+        },
+        {
+          "title": "The Detroit News: Pistons ready for battle with Celtics",
+          "url": "https://sports.yahoo.com/nba/articles/pistons-ready-battle-celtics-nba-210448393.html"
         }
-      ]
+      ],
+      "injuryNote": "ESPN's list (Dec. 4 update) has Okorie out; CBS Sports listed him a game-time decision. Cunningham is out until at least Dec. 13 per CBS and ESPN. Sources: ESPN, CBS Sports."
     },
     {
       "id": "g20261202",
