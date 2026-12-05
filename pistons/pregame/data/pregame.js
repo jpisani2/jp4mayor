@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-05T16:55:00-05:00",
+  "updated": "2026-12-05T18:55:00-05:00",
   "games": [
     {
       "id": "g20261205",
@@ -11,7 +11,7 @@ window.PISTONS_PREGAME = {
       "keys": [
         {
           "title": "Short-handed again, with a semifinal on the line",
-          "text": "Cunningham (knee, out until at least Dec. 13) misses a sixth straight game, with Duren (ankle sprain, Dec. 13) and Prince (knee surgery, Dec. 26) also out. ESPN's list no longer shows Okorie (oblique), whom CBS Sports has as a game-time decision; Boston lists no one. DraftKings has BOS -5.5 with a 206.5 total, and the Pistons are +181 on the moneyline."
+          "text": "Cunningham (knee, out until at least Dec. 13) misses a sixth straight game, with Duren (ankle sprain, Dec. 13) and Prince (knee surgery, Dec. 26) also out. ESPN's list no longer shows Okorie (oblique), whom CBS Sports has as a game-time decision; Boston lists no one. DraftKings has BOS -5.5 with a 205.5 total, and the Pistons are +171 on the moneyline."
         },
         {
           "title": "Detroit already beat them once",
@@ -61,7 +61,7 @@ window.PISTONS_PREGAME = {
         "We beat Boston 121-113 back on Oct. 20, so we lead the season series 1-0.",
         "Cade and Duren are both out until Dec. 13 per ESPN, so it's the depth guys again.",
         "Boston is 14-8, second in the Atlantic, 3 games behind Philadelphia.",
-        "DraftKings has Boston -5.5, which makes Detroit the home underdog (total 206.5).",
+        "DraftKings has Boston -5.5, which makes Detroit the home underdog (total 205.5).",
         "It's an NBA Cup quarterfinal: win and we're in the semifinals."
       ],
       "facts": [
@@ -85,7 +85,7 @@ window.PISTONS_PREGAME = {
         "Ausar Thompson": "Assists projected well under his 5.5 average",
         "Elijah Harkless": "17 min; role is an estimate, few games played"
       },
-      "projNote": "Not projected: Cunningham, Duren, Prince (out), Okorie, Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -5.5, total 206.5) implies about 100.5 Detroit points. Okorie (3 min) isn't projected; ESPN no longer lists him, CBS has him a game-time decision.",
+      "projNote": "Not projected: Cunningham, Duren, Prince (out), Okorie, Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -5.5, total 205.5) implies about 100 Detroit points. Okorie (3 min) isn't projected; ESPN no longer lists him, CBS has him a game-time decision.",
       "ouNotes": {
         "Ausar Thompson": "Recent assist rate is below his season average",
         "Duncan Robinson": "Projected for fewer minutes than his 29.8 average"
@@ -94,7 +94,7 @@ window.PISTONS_PREGAME = {
         "call": "Celtics by 4",
         "text": "Just for fun: Detroit is thin, but home and on equal rest, and they won the first one. A close one. Celtics 104, Pistons 100."
       },
-      "share": "Pistons (14-7) host the Celtics (14-8) tonight, 7:30 ET on Prime, in the NBA Cup quarterfinals. Cade and Duren out; BOS -5.5, total 206.5.",
+      "share": "Pistons (14-7) host the Celtics (14-8) tonight, 7:30 ET on Prime, in the NBA Cup quarterfinals. Cade and Duren out; BOS -5.5, total 205.5.",
       "sources": [
         {
           "title": "ESPN game page",
@@ -109,7 +109,7 @@ window.PISTONS_PREGAME = {
           "url": "https://sports.yahoo.com/nba/articles/pistons-ready-battle-celtics-nba-210448393.html"
         }
       ],
-      "injuryNote": "As of the 4:50 p.m. check, ESPN's list shows only Cunningham, Duren and Prince out; CBS Sports lists Okorie a game-time decision. Cunningham is out until at least Dec. 13 per CBS and ESPN. Sources: ESPN, CBS Sports."
+      "injuryNote": "As of the 6:50 p.m. check, ESPN's list shows only Cunningham, Duren and Prince out; CBS Sports lists Okorie a game-time decision. Cunningham is out until at least Dec. 13 per CBS and ESPN. Sources: ESPN, CBS Sports."
     },
     {
       "id": "g20261202",
@@ -376,7 +376,7 @@ window.PISTONS_PREGAME = {
         "Orlando is 1-6 at home but 7-4 on the road, so this is a game they can steal.",
         "Still no Cade, Duren or Robinson; the depth guys have to deliver again.",
         "Franz Wagner is averaging 24.2 and 8.0 assists, and with Banchero out he is the one to watch.",
-        "DET is -3.5 on DraftKings (it was -4.5 earlier) with a 206.5 total, and Banchero is out for Orlando."
+        "DET is -3.5 on DraftKings (it was -4.5 earlier) with a 205.5 total, and Banchero is out for Orlando."
       ],
       "facts": [
         {
@@ -396,7 +396,7 @@ window.PISTONS_PREGAME = {
         "John Collins": "27 min; frontcourt thin without Duren, Robinson",
         "Isaiah Joe": "21 min; role is an estimate on a thin roster"
       },
-      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -3.5, total 206.5) implies about 105 Detroit points.",
+      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -3.5, total 205.5) implies about 105 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Extra minutes help, but his recent assist rate is below his season average",
         "Kevin Huerter": "Starters out lift his minutes to about 31 in the projection"
@@ -405,7 +405,7 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 5",
         "text": "Just for fun: Detroit is at home, beat Orlando by 18 last week and faces a team on the second night of a back-to-back. Pistons 107, Magic 102."
       },
-      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out; Banchero out for ORL. DET -3.5, total 206.5.",
+      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out; Banchero out for ORL. DET -3.5, total 205.5.",
       "sources": [
         {
           "title": "ESPN game page",
