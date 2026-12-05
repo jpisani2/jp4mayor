@@ -1,7 +1,107 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-02T16:55:00-05:00",
+  "updated": "2026-12-05T06:00:00-05:00",
   "games": [
+    {
+      "id": "g20261205",
+      "date": "2026-12-05",
+      "phase": "Regular season",
+      "headline": "First-place Pistons host Boston on Prime",
+      "dek": "Detroit (14-7, W2) hosts Boston (14-8, W2) at 7:30 p.m. ET on Prime Video as a 5.5-point underdog, still without Cade Cunningham and Jalen Duren.",
+      "keys": [
+        {
+          "title": "Short-handed again, with Boston as the test",
+          "text": "ESPN lists Cunningham (knee, Dec. 13), Duren (ankle sprain, Dec. 13), Okorie (oblique) and Prince (knee surgery, Dec. 26) out, while Boston has no one listed. DraftKings has BOS -5.5 with a 206.5 total, which implies about 100.5 Detroit points; the Pistons are +171 on the moneyline."
+        },
+        {
+          "title": "Detroit already beat them once",
+          "text": "The Pistons won the first meeting 121-113 on Oct. 20, so they lead the season series 1-0. Both teams are on two days' rest after wins on Dec. 2 (DET 97-89 over Memphis, BOS 105-99 over Charlotte)."
+        },
+        {
+          "title": "Boston shoots more threes, wins the glass",
+          "text": "Boston makes 16.0 threes a game to Detroit's 13.1, and rebounds more (44.6 vs. 42.0) with more offensive boards (13.2 vs. 11.3). Detroit forces more steals (9.8 vs. 8.4) and has held its last two opponents to 89 and 99 points."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "13.8 PTS \u00b7 4.4 AST \u00b7 37.3% 3PT",
+          "sub": "2026-27 season (21 games); lead guard with Cade out",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "11.8 PTS \u00b7 5.4 REB \u00b7 43.8% 3PT",
+          "sub": "2026-27 season (21 games); projected near 12 points"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "10.8 PTS \u00b7 8.0 REB \u00b7 5.5 AST",
+          "sub": "2026-27 season (20 games)"
+        },
+        {
+          "team": "BOS",
+          "name": "Jayson Tatum",
+          "line": "26.0 PTS \u00b7 7.2 REB \u00b7 6.9 AST",
+          "sub": "2026-27 season (20 games); Boston's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "BOS",
+          "name": "Paul George",
+          "line": "19.3 PTS \u00b7 5.0 REB \u00b7 41.1% 3PT",
+          "sub": "2026-27 season (18 games)"
+        }
+      ],
+      "talkingPoints": [
+        "We're 14-7 and first in the Central, 4.5 games ahead of Cleveland.",
+        "We beat Boston 121-113 back on Oct. 20, so we lead the season series 1-0.",
+        "Cade and Duren are both out until Dec. 13 per ESPN, so it's the depth guys again.",
+        "Boston is 14-8, second in the Atlantic, 3 games behind Philadelphia.",
+        "DraftKings has Boston -5.5, which makes Detroit the underdog at home.",
+        "Tatum is at 26.0 a night; the Pistons have to make him work for it."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Saturday, Dec. 5, 7:30 p.m. ET at Little Caesars Arena"
+        },
+        {
+          "label": "Broadcast",
+          "text": "Prime Video (national)"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and Celtics meet again Dec. 20"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "32 min as the lead guard with Cade out; last five run lower",
+        "Duncan Robinson": "28 min; points projected below his 16.2 average",
+        "Isaiah Joe": "22 min with Duren, Cade, Okorie out; role is an estimate",
+        "Ausar Thompson": "Assists projected well under his 5.5 average",
+        "Elijah Harkless": "17 min; role is an estimate, few games played"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -5.5, total 206.5) implies about 100.5 Detroit points. Based on ESPN's injury list as of this morning; no later news found.",
+      "ouNotes": {
+        "Ausar Thompson": "Recent assist rate is below his season average",
+        "Duncan Robinson": "Projected for fewer minutes than his 29.8 average"
+      },
+      "pick": {
+        "call": "Celtics by 4",
+        "text": "Just for fun: Detroit is thin, but home and on equal rest, and they won the first one. A close one. Celtics 104, Pistons 100."
+      },
+      "share": "Pistons (14-7) host the Celtics (14-8) tonight, 7:30 ET on Prime. Cade and Duren out; DET +5.5, total 206.5. Detroit won the first meeting 121-113.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401909452"
+        }
+      ]
+    },
     {
       "id": "g20261202",
       "date": "2026-12-02",
