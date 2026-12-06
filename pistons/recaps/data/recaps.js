@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-02T21:50:00-05:00",
+  "updated": "2026-12-05T22:25:00-05:00",
   "games": [
+    {
+      "id": "g20261205",
+      "date": "2026-12-05",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 19033,
+      "opp": {
+        "abbr": "BOS",
+        "name": "Boston Celtics",
+        "short": "Celtics",
+        "score": 117,
+        "quarters": [
+          25,
+          26,
+          38,
+          28
+        ]
+      },
+      "det": {
+        "score": 103,
+        "quarters": [
+          28,
+          31,
+          23,
+          21
+        ]
+      },
+      "result": "L",
+      "record": "14-8",
+      "headline": "Boston's 38-point third quarter sinks Detroit",
+      "dek": "Detroit led 59-51 at the half, but the Celtics outscored it 38-23 in the third and won 117-103 despite a triple-double from Ausar Thompson.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "18 PTS · 13 REB · 10 AST",
+          "sub": "Triple-double on 7-for-13 shooting in 35 minutes, but a -16 in the loss",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "22 PTS · 4-7 3PT · 8-12 FG",
+          "sub": "Efficient 22 in 37 minutes, second-most points of the night behind Tatum"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "21 PTS · 5-9 3PT · 3 STL",
+          "sub": "Hot from deep in 32 minutes, though the team was outscored by 20 with him on the floor"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "14 PTS · 2-7 3PT · 6 PF",
+          "sub": "Fouled out in 28 minutes and finished -18"
+        },
+        {
+          "team": "BOS",
+          "name": "Jayson Tatum",
+          "line": "27 PTS · 4-6 3PT · 3 BLK",
+          "sub": "Led all scorers on 10-for-20 shooting, with 6 rebounds and 6 assists"
+        },
+        {
+          "team": "BOS",
+          "name": "Payton Pritchard",
+          "line": "23 PTS · 11-18 FG · 5 AST",
+          "sub": "Scored 23 off the bench in 33 minutes; Jordan Walsh added 17 on 7-for-9 in 19"
+        }
+      ],
+      "context": [
+        {
+          "label": "Tonight's scorers",
+          "text": "Tatum's 27 was the top score among tonight's games when this was written, and Jenkins' 22 was second."
+        },
+        {
+          "label": "Tonight's glass and passing",
+          "text": "Thompson's 13 rebounds and 10 assists were both the most in tonight's games, ahead of Paul George's 10 boards and Derrick White's 8 assists."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists the series tied 1-1."
+        }
+      ],
+      "talkingPoints": [
+        "We led 59-51 at the half, then gave up 38 in the third and trailed 89-82 going into the fourth.",
+        "Ausar had a triple-double, 18 points, 13 rebounds and 10 assists, and we still lost.",
+        "Boston shot 45-for-84 (54%) and made 11 threes; we made 13 threes ourselves but were out-rebounded 46-31.",
+        "We won the turnover battle, 9 to their 17 including team turnovers, and had 12 steals to 6.",
+        "John Collins fouled out in 28 minutes and we were -18 with him on the floor; Boston's Neemias Queta also fouled out.",
+        "No Cade, Duren or Prince, and we fell to 14-8."
+      ],
+      "notable": [
+        {
+          "stat": "38-23",
+          "label": "Third quarter",
+          "note": "Boston outscored Detroit by 15 in the third after trailing 59-51 at the half"
+        },
+        {
+          "stat": "18-13-10",
+          "label": "Ausar Thompson",
+          "note": "Triple-double in 35 minutes, though Detroit lost his minutes by 16"
+        },
+        {
+          "stat": "31-46",
+          "label": "Rebounds",
+          "note": "Boston had 11 offensive boards to Detroit's 8"
+        },
+        {
+          "stat": "9-17",
+          "label": "Turnovers",
+          "note": "Detroit had 9; Boston had 14 plus 3 team turnovers; Detroit also had 12 steals to 6"
+        },
+        {
+          "stat": "10-0",
+          "label": "Boston run",
+          "note": "From 2:22 to 0:27 of the third; Derrick White's three put Boston ahead for good at 80-79"
+        },
+        {
+          "stat": "16",
+          "label": "Boston's biggest lead",
+          "note": "Reached in the fourth with 8:32 left; Detroit's biggest was 10 in the second quarter"
+        }
+      ],
+      "story": [
+        "Detroit controlled the first half, outscoring Boston 28-25 and 31-26 and building a 10-point lead with 6:14 left in the second quarter. A 9-0 run late in the first quarter helped set the tone, and the Pistons took a 59-51 lead into the break.",
+        "The third quarter changed the game. Boston scored 38 to Detroit's 23, took the lead for good on Derrick White's three at 2:22 (80-79), and closed the period with a 10-0 run. A 9-0 Boston run early in the fourth pushed the lead to as many as 16.",
+        "Boston shot 54% and got 27 from Jayson Tatum, 23 from Payton Pritchard off the bench and 17 from Jordan Walsh in 19 minutes. Detroit got a triple-double from Ausar Thompson, 22 from Daniss Jenkins and 21 from Isaiah Joe, but John Collins fouled out and the Pistons were out-rebounded 46-31. Detroit played without Cade Cunningham, Jalen Duren and Taurean Prince and fell to 14-8."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "40-87 (46%)",
+          "opp": "45-84 (54%)"
+        },
+        {
+          "label": "3PT",
+          "det": "13-33 (39%)",
+          "opp": "11-29 (38%)"
+        },
+        {
+          "label": "FT",
+          "det": "10-14 (71%)",
+          "opp": "16-21 (76%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "31",
+          "opp": "46"
+        },
+        {
+          "label": "Assists",
+          "det": "24",
+          "opp": "27"
+        },
+        {
+          "label": "Steals",
+          "det": "12",
+          "opp": "6"
+        },
+        {
+          "label": "Blocks",
+          "det": "5",
+          "opp": "6"
+        },
+        {
+          "label": "Turnovers",
+          "det": "9",
+          "opp": "17"
+        },
+        {
+          "label": "Paint pts",
+          "det": "46",
+          "opp": "50"
+        }
+      ],
+      "share": "Celtics 117, Pistons 103. Boston won the third quarter 38-23 despite Ausar Thompson's triple-double. DET falls to 14-8.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401909452"
+        }
+      ]
+    },
     {
       "id": "g20261202",
       "date": "2026-12-02",
