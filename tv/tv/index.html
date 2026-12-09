@@ -5,49 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drift</title>
 <!--
-  Drift: a generative screensaver for a TV browser (made for Silk on a Fire TV).
-  Everything is in this one file: no images, no libraries, nothing fetched.
+  Drift: generative screensavers for a TV browser (made for Silk on a Fire TV).
+  One file, no images and no libraries. Only the weather is fetched (Open-Meteo, free, no key).
 
-  Each "painting" is drawn by a few thousand particles following an invisible current. It builds up for
-  a couple of minutes, then fades into a new one with a different palette, current and brush.
+  Screensavers (only the selected one runs; the others are dormant code and cost nothing):
+    Drift           particles paint along an invisible current; the painting builds up, then fades
+    Glow            soft out-of-focus orbs of light drifting slowly
+    Constellations  drifting stars that link up with faint lines when they come close
+    Tides           layered rolling waves under a glowing moon
+    Shuffle         a different one with each new picture
 
-  Remote / keyboard:  OK (or a click) = full screen.  Right arrow = next painting.
+  Remote / keyboard:  OK opens Settings (and goes full screen).  Arrows + OK change settings.
+                      Back or Done closes it.  Right arrow (menu closed) = new picture.
+  Settings are kept in the browser (localStorage) between visits.
+
   Address options:    ?debug  shows speed and details in a corner
                       ?scale=0.75  draws at a lower resolution (faster on a slow TV)
-                      ?minutes=3  how long each painting builds (default 1.5 to 2.5)
+                      ?minutes=3  overrides "New picture every"
+                      ?clock=0  no clock, date or weather
+                      ?lat=42.42&lon=-83.30  weather for somewhere else (default ZIP 48240, Redford, MI)
 -->
 <style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
-  canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { cursor: none; }
+  body.menu-open { cursor: default; }
+  canvas {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block;
+    transition: opacity 2s ease;
+  }
   #hint, #debug {
-    position: fixed; font: 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    position: fixed; font: 18px/1.4 Roboto, "Segoe UI", system-ui, sans-serif;
     color: rgba(255, 255, 255, 0.75); pointer-events: none;
   }
   #hint {
-    left: 0; right: 0; bottom: 6vh; text-align: center; letter-spacing: 0.04em;
+    left: 0; right: 0; top: 6vh; text-align: center; letter-spacing: 0.04em; font-weight: 300;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); transition: opacity 1.5s ease;
   }
   #debug {
     left: 12px; top: 10px; font-size: 14px; background: rgba(0, 0, 0, 0.55);
-    padding: 4px 8px; border-radius: 4px; white-space: pre; display: none;
+    padding: 4px 8px; border-radius: 4px; white-space: pre; display: none; z-index: 5;
   }
+
+  /* Clock, date and weather: light weights, soft tinted off-white, a faint shadow so they read over bright strokes. */
+  #info {
+    position: fixed; bottom: 7vh; left: 5vw; color: #f4ece4; pointer-events: none;
+    font-family: Roboto, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    text-shadow: 0 0 1.6vh rgba(0, 0, 0, 0.55), 0 0.15vh 0.4vh rgba(0, 0, 0, 0.45);
+    opacity: 0; transition: opacity 2s ease, color 3s ease;
+  }
+  #info.right { left: auto; right: 5vw; text-align: right; }
+  #time { font-size: 13vh; font-weight: 300; line-height: 1; letter-spacing: -0.01em; }
+  #ampm { font-size: 4vh; font-weight: 300; margin-left: 0.8vh; opacity: 0.7; letter-spacing: 0.08em; }
+  #date { font-size: 3.6vh; font-weight: 300; margin-top: 1.4vh; opacity: 0.85; letter-spacing: 0.03em; }
+  #weather { font-size: 3.2vh; font-weight: 300; margin-top: 1vh; opacity: 0.75; letter-spacing: 0.02em; display: none; }
+  #weather svg { width: 3.6vh; height: 3.6vh; vertical-align: -0.8vh; margin-right: 1vh; }
+  #weather .lo { opacity: 0.7; }
+
+  /* Settings panel: solid translucent card (no blur, which is expensive on a TV), big targets for a remote. */
+  #menu {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 84vw; max-width: 1100px; max-height: 92vh; overflow: hidden; box-sizing: border-box;
+    padding: 3vh 3.2vw 2.4vh; border-radius: 2.6vh; background: rgba(14, 16, 22, 0.9);
+    box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.5); color: #efe7df;
+    font-family: Roboto, "Segoe UI", "Helvetica Neue", system-ui, sans-serif; font-weight: 300;
+    opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; z-index: 10;
+  }
+  #menu.open { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
+  .mtitle { font-size: 4.2vh; margin-bottom: 1.2vh; letter-spacing: 0.02em; }
+  .mrow { display: flex; align-items: flex-start; padding: 0.9vh 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .mrow:first-child { border-top: 0; }
+  .mlabel { flex: 0 0 21%; font-size: 2.6vh; opacity: 0.65; padding-top: 1.3vh; }
+  .mopts { flex: 1; display: flex; flex-wrap: wrap; }
+  .mrow.actions { border-top: 0; padding-top: 1.6vh; }
+  .mrow.actions .mopts { justify-content: flex-end; }
+  .mbtn {
+    font: inherit; font-size: 2.6vh; color: inherit; background: rgba(255, 255, 255, 0.06);
+    border: 0.3vh solid transparent; border-radius: 99px; padding: 0.9vh 1.5vw; margin: 0.5vh 0.8vw 0.5vh 0;
+    cursor: pointer; outline: none; display: inline-flex; align-items: center; letter-spacing: 0.02em;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .mbtn.on { background: rgba(244, 230, 214, 0.22); color: #fff8f0; }
+  .mbtn:focus { border-color: rgba(255, 244, 232, 0.85); transform: scale(1.06); }
+  .mbtn .dot { width: 2vh; height: 2vh; border-radius: 50%; margin-right: 0.7vw; display: inline-block; }
+  .mbtn.tog::before {
+    content: ''; width: 1.5vh; height: 1.5vh; border-radius: 50%; border: 0.25vh solid currentColor;
+    margin-right: 0.7vw; opacity: 0.6; box-sizing: border-box;
+  }
+  .mbtn.tog.on::before { background: currentColor; opacity: 1; }
+  .mfoot { font-size: 2vh; opacity: 0.45; margin-top: 0.6vh; }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hint">Press OK for full screen &nbsp;·&nbsp; Right arrow for a new painting</div>
+<div id="hint">Press OK for settings</div>
 <div id="debug"></div>
+<div id="info">
+  <div id="timeRow"><span id="time"></span><span id="ampm"></span></div>
+  <div id="date"></div>
+  <div id="weather"></div>
+</div>
+<div id="menu" role="dialog" aria-label="Settings">
+  <div class="mtitle">Settings</div>
+  <div id="rows"></div>
+  <div class="mfoot">Arrows to move, OK to choose, Back to close</div>
+</div>
 <script>
 (function () {
   'use strict';
 
+  // ==== options and saved settings ============================================================
   var params = new URLSearchParams(location.search);
   var DEBUG = params.has('debug');
   var USER_SCALE = clamp(parseFloat(params.get('scale')) || 1, 0.3, 1);
-  var USER_MINUTES = parseFloat(params.get('minutes')) || 0;
+  var URL_MINUTES = parseFloat(params.get('minutes')) || 0;
+  var URL_NO_CLOCK = params.get('clock') === '0';
+  var LAT = parseFloat(params.get('lat')) || 42.42;    // ZIP 48240, Redford, MI
+  var LON = parseFloat(params.get('lon')) || -83.30;
+
+  var STORE_KEY = 'drift-screensaver-settings';
+  var DEFAULTS = { saver: 'drift', color: 'any', time: true, date: true, weather: true, period: 2, bright: 1 };
+  var settings = loadSettings();
+
+  function loadSettings() {
+    var s = {}, saved = null, k;
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { saved = null; }
+    for (k in DEFAULTS) s[k] = (saved && Object.prototype.hasOwnProperty.call(saved, k)) ? saved[k] : DEFAULTS[k];
+    return s;
+  }
+  function saveSettings() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch (e) { /* private mode: keep for this visit */ }
+  }
+  function showTime() { return settings.time && !URL_NO_CLOCK; }
+  function showDate() { return settings.date && !URL_NO_CLOCK; }
+  function showWeather() { return settings.weather && !URL_NO_CLOCK; }
+  function periodMs() { return (URL_MINUTES > 0 ? URL_MINUTES : settings.period) * 60000; }
 
   var TAU = Math.PI * 2;
-  var FADE_MS = 7000;
+  var FADE_MS = 2200;
   var MAXP = 8000;
 
   var canvas = document.getElementById('c');
@@ -55,42 +149,7 @@
   var hintEl = document.getElementById('hint');
   var debugEl = document.getElementById('debug');
 
-  var PALETTES = [
-    { name: 'Koi',      bg: '#0b0d17', c: ['#f2a65a', '#e85d4a', '#f7e1b5', '#3a7ca5'] },
-    { name: 'Aurora',   bg: '#050a10', c: ['#2de1c2', '#7b5cff', '#b4f8c8', '#1e88e5'] },
-    { name: 'Ember',    bg: '#120806', c: ['#ff6b35', '#f7c59f', '#d7263d', '#ffd23f'] },
-    { name: 'Deep sea', bg: '#02111b', c: ['#3f88c5', '#44bba4', '#e7e5df', '#f4d06f'] },
-    { name: 'Orchid',   bg: '#140a1a', c: ['#e0aaff', '#c77dff', '#9d4edd', '#ffd6ff'] },
-    { name: 'Moss',     bg: '#0e1109', c: ['#a3b18a', '#dad7cd', '#e9c46a', '#588157'] },
-    { name: 'Neon',     bg: '#07060f', c: ['#ff2e88', '#00e5ff', '#ffe600', '#7a00ff'] },
-    { name: 'Glacier',  bg: '#0a1418', c: ['#cfe8ef', '#85c7de', '#5b8e7d', '#f1f7ed'] },
-    { name: 'Dusk',     bg: '#0f0c1d', c: ['#ff9e7a', '#c06c84', '#6c5b7b', '#f8b195'] }
-  ];
-
-  // Brush styles: how particles are drawn. base = particles at 1920x1080.
-  var STYLES = [
-    { name: 'thread', weight: 4,   base: 2600, comp: 'source-over', lw: [0.7, 1.4], alpha: [0.07, 0.16], speed: [1.0, 1.8], life: [80, 400] },
-    { name: 'glow',   weight: 2.5, base: 2200, comp: 'lighter',     lw: [0.8, 1.3], alpha: [0.025, 0.05], speed: [1.0, 1.6], life: [60, 300] },
-    { name: 'brush',  weight: 2,   base: 1100, comp: 'source-over', lw: [3.0, 6.0], alpha: [0.03, 0.06], speed: [1.4, 2.4], life: [60, 220] },
-    { name: 'dots',   weight: 1.5, base: 1800, comp: 'source-over', lw: [1.6, 2.6], alpha: [0.10, 0.22], speed: [2.0, 3.2], life: [40, 160] }
-  ];
-
-  // ---- state -------------------------------------------------------------------------------
-  var W = 0, H = 0, unit = 1, CELL = 8, GW = 0, GH = 0;
-  var fieldA = null, fieldB = null;
-  var px = new Float32Array(MAXP), py = new Float32Array(MAXP);
-  var ox = new Float32Array(MAXP), oy = new Float32Array(MAXP);
-  var life = new Int16Array(MAXP), col = new Uint8Array(MAXP);
-
-  var sc = null;               // current scene
-  var phase = 'draw';          // 'draw' or 'fade'
-  var sceneStart = 0, fadeStart = 0;
-  var lastPalette = -1;
-  var autoScale = 1, perfFactor = 1, needScaleDown = false, slowSeconds = 0;
-  var lastT = 0, avgDt = 16.7, adaptTimer = 0, debugTimer = 0, count = 0;
-  var wakeState = 'not requested';
-
-  // ---- helpers -----------------------------------------------------------------------------
+  // ==== small helpers ==========================================================================
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function between(r, range) { return range[0] + r() * (range[1] - range[0]); }
 
@@ -127,195 +186,550 @@
       return nx0 + v * (nx1 - nx0);
     };
   }
-
   function fbm(noise, x, y) {
     return (noise(x, y) + 0.5 * noise(x * 2.03 + 17.1, y * 2.03 + 3.7) + 0.25 * noise(x * 4.01 + 41.3, y * 4.01 + 9.2)) / 1.75;
   }
 
-  // ---- canvas ------------------------------------------------------------------------------
-  function setupCanvas() {
-    var dpr = window.devicePixelRatio || 1;
-    var cssW = Math.max(1, window.innerWidth), cssH = Math.max(1, window.innerHeight);
-    var w = Math.min(cssW * dpr, 1920) * USER_SCALE * autoScale;
-    W = Math.max(160, Math.round(w));
-    H = Math.max(90, Math.round(W * cssH / cssW));
-    canvas.width = W; canvas.height = H;
-    unit = Math.min(W / 1920, H / 1080);
-    CELL = Math.max(4, Math.round(8 * unit));
-    GW = Math.ceil(W / CELL); GH = Math.ceil(H / CELL);
-    fieldA = new Float32Array(GW * GH * 2);
-    fieldB = new Float32Array(GW * GH * 2);
+  // ---- colour ----
+  function hexRgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgbHex(c) { return '#' + ((1 << 24) + (c[0] << 16) + (c[1] << 8) + c[2]).toString(16).slice(1); }
+  function lum(c) { return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function mix(a, b, k) {
+    var x = hexRgb(a), y = hexRgb(b);
+    return rgbHex([Math.round(x[0] + (y[0] - x[0]) * k), Math.round(x[1] + (y[1] - x[1]) * k), Math.round(x[2] + (y[2] - x[2]) * k)]);
   }
-
-  // ---- flow fields: one unit vector per grid cell -------------------------------------------
-  function buildField(rand, noise, kind, out) {
-    var i = 0, gx, gy, u, v, a, vx, vy, len, k;
-    var asp = W / H, step = CELL / H;
-    if (kind === 'noise') {
-      var f = 1 + rand() * 3, twist = 1 + rand() * 2.5, base = rand() * TAU, ox1 = rand() * 100, oy1 = rand() * 100;
-      for (gy = 0; gy < GH; gy++) {
-        v = gy * step;
-        for (gx = 0; gx < GW; gx++) {
-          u = gx * step;
-          a = fbm(noise, u * f + ox1, v * f + oy1) * TAU * twist + base;
-          out[i++] = Math.cos(a); out[i++] = Math.sin(a);
-        }
-      }
-    } else if (kind === 'vortex') {
-      var m = 3 + Math.floor(rand() * 5), cx = [], cy = [], cs = [], cr = [];
-      for (k = 0; k < m; k++) {
-        cx.push(rand() * asp); cy.push(rand());
-        cs.push((rand() < 0.5 ? -1 : 1) * (0.4 + rand()));
-        cr.push((rand() - 0.5) * 0.8);                      // spiral in or out
-      }
-      var soft = 0.01 + rand() * 0.04, jitter = 0.2 + rand() * 0.6, f2 = 2 + rand() * 3, ox2 = rand() * 100;
-      var drift = rand() * TAU, dvx = Math.cos(drift) * 0.4, dvy = Math.sin(drift) * 0.4;
-      for (gy = 0; gy < GH; gy++) {
-        v = gy * step;
-        for (gx = 0; gx < GW; gx++) {
-          u = gx * step;
-          vx = dvx; vy = dvy;
-          for (k = 0; k < m; k++) {
-            var dx = u - cx[k], dy = v - cy[k], s = cs[k] * 0.05 / (dx * dx + dy * dy + soft);
-            vx += (-dy + dx * cr[k]) * s;
-            vy += (dx + dy * cr[k]) * s;
-          }
-          a = noise(u * f2 + ox2, v * f2) * TAU;
-          vx += Math.cos(a) * jitter; vy += Math.sin(a) * jitter;
-          len = Math.sqrt(vx * vx + vy * vy) + 1e-6;
-          out[i++] = vx / len; out[i++] = vy / len;
-        }
-      }
-    } else { // waves
-      var a1 = 2 + rand() * 6, a2 = 2 + rand() * 6, k1 = 0.8 + rand() * 1.6, k2 = 0.8 + rand() * 1.6;
-      var warp = 0.5 + rand() * 2, f3 = 1 + rand() * 2, base3 = rand() * TAU, ox3 = rand() * 100;
-      for (gy = 0; gy < GH; gy++) {
-        v = gy * step;
-        for (gx = 0; gx < GW; gx++) {
-          u = gx * step;
-          a = base3 + Math.sin(u * a1 + fbm(noise, u * f3 + ox3, v * f3) * warp * 3) * k1 + Math.cos(v * a2 + u * 0.5) * k2;
-          out[i++] = Math.cos(a); out[i++] = Math.sin(a);
-        }
-      }
+  function rgba(hex, a) { var c = hexRgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function hsl(h, s, l) {
+    h = (((h % 360) + 360) % 360) / 360; s = clamp(s, 0, 100) / 100; l = clamp(l, 0, 100) / 100;
+    var q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    function f(t) {
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
     }
+    return rgbHex([Math.round(f(h + 1 / 3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1 / 3) * 255)]);
   }
 
-  // ---- scenes ------------------------------------------------------------------------------
-  function pickStyle(rand) {
-    var total = 0, i, r;
-    for (i = 0; i < STYLES.length; i++) total += STYLES[i].weight;
-    r = rand() * total;
-    for (i = 0; i < STYLES.length; i++) { r -= STYLES[i].weight; if (r <= 0) return STYLES[i]; }
-    return STYLES[0];
+  // Hand-picked palettes, used when the colour setting is "Any".
+  var PALETTES = [
+    { name: 'Koi',      bg: '#0b0d17', c: ['#f2a65a', '#e85d4a', '#f7e1b5', '#3a7ca5'] },
+    { name: 'Aurora',   bg: '#050a10', c: ['#2de1c2', '#7b5cff', '#b4f8c8', '#1e88e5'] },
+    { name: 'Ember',    bg: '#120806', c: ['#ff6b35', '#f7c59f', '#d7263d', '#ffd23f'] },
+    { name: 'Deep sea', bg: '#02111b', c: ['#3f88c5', '#44bba4', '#e7e5df', '#f4d06f'] },
+    { name: 'Orchid',   bg: '#140a1a', c: ['#e0aaff', '#c77dff', '#9d4edd', '#ffd6ff'] },
+    { name: 'Moss',     bg: '#0e1109', c: ['#a3b18a', '#dad7cd', '#e9c46a', '#588157'] },
+    { name: 'Neon',     bg: '#07060f', c: ['#ff2e88', '#00e5ff', '#ffe600', '#7a00ff'] },
+    { name: 'Glacier',  bg: '#0a1418', c: ['#cfe8ef', '#85c7de', '#5b8e7d', '#f1f7ed'] },
+    { name: 'Dusk',     bg: '#0f0c1d', c: ['#ff9e7a', '#c06c84', '#6c5b7b', '#f8b195'] }
+  ];
+
+  // Focus colours for the Color setting: every picture is then built from shades of one hue.
+  var COLORS = [
+    { id: 'any',    name: 'Any',    sw: 'linear-gradient(135deg, #f2a65a, #e85d4a 35%, #7b5cff 65%, #2de1c2)' },
+    { id: 'blue',   name: 'Blue',   hue: 214 },
+    { id: 'teal',   name: 'Teal',   hue: 178 },
+    { id: 'green',  name: 'Green',  hue: 138 },
+    { id: 'gold',   name: 'Gold',   hue: 44 },
+    { id: 'orange', name: 'Orange', hue: 24 },
+    { id: 'red',    name: 'Red',    hue: 356 },
+    { id: 'pink',   name: 'Pink',   hue: 330 },
+    { id: 'purple', name: 'Purple', hue: 272 },
+    { id: 'silver', name: 'Silver', hue: 215, mono: true, sw: 'linear-gradient(135deg, #eceef2, #8a9099)' }
+  ];
+  function colorById(id) {
+    for (var i = 0; i < COLORS.length; i++) if (COLORS[i].id === id) return COLORS[i];
+    return COLORS[0];
   }
 
-  function newScene() {
-    var rand = mulberry32((Math.random() * 4294967296) >>> 0);
-    var noise = makeNoise(rand);
-    var pi;
-    do { pi = Math.floor(rand() * PALETTES.length); } while (pi === lastPalette);
-    lastPalette = pi;
-    var kinds = ['noise', 'vortex', 'waves'];
-    var kindA = kinds[Math.floor(rand() * 3)];
-    var kindB = rand() < 0.6 ? kindA : kinds[Math.floor(rand() * 3)];
-    buildField(rand, noise, kindA, fieldA);
-    buildField(rand, noise, kindB, fieldB);   // the current slowly morphs from A to B
-    var st = pickStyle(rand);
-    var minutes = USER_MINUTES > 0 ? USER_MINUTES : 1.5 + rand();
-    var pal = PALETTES[pi];
+  var lastPalette = -1;
+  function makePalette(rand) {
+    var col = colorById(settings.color);
+    if (col.hue === undefined) {
+      var pi;
+      do { pi = Math.floor(rand() * PALETTES.length); } while (pi === lastPalette);
+      lastPalette = pi;
+      return PALETTES[pi];
+    }
+    // Four shades around the chosen hue, jittered a little so pictures still differ.
+    var h = col.hue + (rand() - 0.5) * 14;
+    function j() { return (rand() - 0.5) * 10; }
+    function s(v) { return col.mono ? 3 + rand() * 6 : v; }
     return {
-      label: pal.name + ' / ' + kindA + (kindB !== kindA ? '>' + kindB : '') + ' / ' + st.name,
-      pal: pal, style: st, noise: noise,
-      target: Math.min(MAXP, Math.round(st.base * (W * H) / (1920 * 1080))),
-      lw: between(rand, st.lw) * unit,
-      alpha: between(rand, st.alpha),
-      speed: between(rand, st.speed) * unit * 1.5,
-      lifeMin: st.life[0], lifeRange: st.life[1] - st.life[0],
-      colorFreq: 0.8 + rand() * 2.2, colorOff: rand() * 100,
-      dur: minutes * 60000
+      name: col.name,
+      bg: hsl(h, s(42), 5 + rand() * 2),
+      c: [hsl(h - 22 + j(), s(70), 52 + j()), hsl(h + j(), s(85), 64 + j()),
+          hsl(h + 24 + j(), s(60), 42 + j()), hsl(h + 8, s(45), 84)]
     };
   }
 
-  function spawn(i) {
-    var x = Math.random() * W, y = Math.random() * H, nc = sc.pal.c.length;
-    px[i] = ox[i] = x; py[i] = oy[i] = y;
-    life[i] = (sc.lifeMin + Math.random() * sc.lifeRange) | 0;
-    // Colour comes from a second noise map, so regions of the painting share a colour.
-    var t = sc.noise(x / H * sc.colorFreq + sc.colorOff, y / H * sc.colorFreq + sc.colorOff) * 0.9 + 0.5;
-    if (Math.random() < 0.08) t = Math.random();
-    col[i] = (clamp(t, 0, 0.999) * nc) | 0;
+  // A soft round sprite (drawn once per picture, then stamped with drawImage, which is cheap).
+  function makeSprite(hex, size, stops) {
+    var c = document.createElement('canvas'), r = size / 2, g, gr, i;
+    c.width = c.height = size;
+    g = c.getContext('2d');
+    gr = g.createRadialGradient(r, r, 0, r, r, r);
+    for (i = 0; i < stops.length; i++) gr.addColorStop(stops[i][0], rgba(hex, stops[i][1]));
+    g.fillStyle = gr;
+    g.fillRect(0, 0, size, size);
+    return c;
+  }
+  // A full-size background drawn once per picture: a vertical gradient plus anything extra.
+  function makeBackdrop(top, bottom, extra) {
+    var c = document.createElement('canvas'), g, gr;
+    c.width = W; c.height = H;
+    g = c.getContext('2d');
+    gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, top); gr.addColorStop(1, bottom);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, W, H);
+    if (extra) extra(g);
+    return c;
   }
 
-  function beginScene(t) {
-    if (!sc) sc = newScene();
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = sc.pal.bg;
-    ctx.fillRect(0, 0, W, H);
-    for (var i = 0; i < MAXP; i++) life[i] = 0;
-    count = Math.max(50, Math.round(sc.target * perfFactor));
-    sceneStart = t; phase = 'draw'; slowSeconds = 0;
+  // ==== canvas =================================================================================
+  var W = 0, H = 0, unit = 1, curRes = 0;
+  var autoScale = 1, perf = 1;          // perf: 0.2..1, how many particles/objects the TV can afford
+
+  // res: 1 draws up to 1920 wide; the soft screensavers use less and let the TV scale it up.
+  function setupCanvas(res) {
+    var dpr = window.devicePixelRatio || 1;
+    var cssW = Math.max(1, window.innerWidth), cssH = Math.max(1, window.innerHeight);
+    W = Math.max(160, Math.round(Math.min(cssW * dpr, 1920) * res * USER_SCALE * autoScale));
+    H = Math.max(90, Math.round(W * cssH / cssW));
+    canvas.width = W; canvas.height = H;
+    unit = Math.min(W / 1920, H / 1080);
+    curRes = res;
   }
 
-  function startFade(t) {
-    if (needScaleDown && autoScale > 0.5) {
-      // Too slow even with few particles: drop the resolution and cut straight to the next painting.
-      needScaleDown = false;
-      autoScale = Math.max(0.5, autoScale * 0.75);
-      perfFactor = Math.max(perfFactor, 0.6);
-      setupCanvas();
-      sc = newScene();
-      beginScene(t);
-      return;
+  // ==== screensaver: Drift =====================================================================
+  var Drift = (function () {
+    var STYLES = [
+      { name: 'thread', weight: 4,   base: 2600, comp: 'source-over', lw: [0.7, 1.4], alpha: [0.07, 0.16], speed: [1.0, 1.8], life: [80, 400] },
+      { name: 'glow',   weight: 2.5, base: 2200, comp: 'lighter',     lw: [0.8, 1.3], alpha: [0.025, 0.05], speed: [1.0, 1.6], life: [60, 300] },
+      { name: 'brush',  weight: 2,   base: 1100, comp: 'source-over', lw: [3.0, 6.0], alpha: [0.03, 0.06], speed: [1.4, 2.4], life: [60, 220] },
+      { name: 'dots',   weight: 1.5, base: 1800, comp: 'source-over', lw: [1.6, 2.6], alpha: [0.10, 0.22], speed: [2.0, 3.2], life: [40, 160] }
+    ];
+    var CELL = 8, GW = 0, GH = 0, fieldA = null, fieldB = null, s = null;
+    var px = new Float32Array(MAXP), py = new Float32Array(MAXP);
+    var ox = new Float32Array(MAXP), oy = new Float32Array(MAXP);
+    var life = new Int16Array(MAXP), col = new Uint8Array(MAXP);
+
+    function pickStyle(rand) {
+      var total = 0, i, r;
+      for (i = 0; i < STYLES.length; i++) total += STYLES[i].weight;
+      r = rand() * total;
+      for (i = 0; i < STYLES.length; i++) { r -= STYLES[i].weight; if (r <= 0) return STYLES[i]; }
+      return STYLES[0];
     }
-    sc = newScene();           // safe to rebuild the fields now: nothing is drawn while fading
-    phase = 'fade'; fadeStart = t;
-  }
 
-  // ---- per frame ---------------------------------------------------------------------------
-  function step(n, m) {
-    var A = fieldA, B = fieldB, im = 1 - m, sp = sc.speed, i, j, x, y, vx, vy, len;
-    for (i = 0; i < n; i++) {
-      if (life[i] <= 0) { spawn(i); continue; }
-      x = px[i]; y = py[i]; ox[i] = x; oy[i] = y;
-      j = (((y / CELL) | 0) * GW + ((x / CELL) | 0)) * 2;
-      vx = A[j] * im + B[j] * m; vy = A[j + 1] * im + B[j + 1] * m;
-      len = Math.sqrt(vx * vx + vy * vy) + 1e-6;
-      x += vx / len * sp; y += vy / len * sp;
-      px[i] = x; py[i] = y;
-      if (x < 0 || y < 0 || x >= W || y >= H) life[i] = 0; else life[i]--;
-    }
-  }
-
-  function draw(n) {
-    var c, i, cols = sc.pal.c, dots = sc.style.name === 'dots', s = sc.lw, h = s / 2;
-    ctx.globalCompositeOperation = sc.style.comp;
-    ctx.globalAlpha = sc.alpha;
-    ctx.lineWidth = s;
-    for (c = 0; c < cols.length; c++) {
-      ctx.beginPath();
-      if (dots) {
-        for (i = 0; i < n; i++) if (col[i] === c) ctx.rect(px[i] - h, py[i] - h, s, s);
-        ctx.fillStyle = cols[c]; ctx.fill();
+    // One unit vector per grid cell.
+    function buildField(rand, noise, kind, out) {
+      var i = 0, gx, gy, u, v, a, vx, vy, len, k;
+      var asp = W / H, step = CELL / H;
+      if (kind === 'noise') {
+        var f = 1 + rand() * 3, twist = 1 + rand() * 2.5, base = rand() * TAU, ox1 = rand() * 100, oy1 = rand() * 100;
+        for (gy = 0; gy < GH; gy++) {
+          v = gy * step;
+          for (gx = 0; gx < GW; gx++) {
+            u = gx * step;
+            a = fbm(noise, u * f + ox1, v * f + oy1) * TAU * twist + base;
+            out[i++] = Math.cos(a); out[i++] = Math.sin(a);
+          }
+        }
+      } else if (kind === 'vortex') {
+        var m = 3 + Math.floor(rand() * 5), cx = [], cy = [], cs = [], cr = [];
+        for (k = 0; k < m; k++) {
+          cx.push(rand() * asp); cy.push(rand());
+          cs.push((rand() < 0.5 ? -1 : 1) * (0.4 + rand()));
+          cr.push((rand() - 0.5) * 0.8);
+        }
+        var soft = 0.01 + rand() * 0.04, jitter = 0.2 + rand() * 0.6, f2 = 2 + rand() * 3, ox2 = rand() * 100;
+        var drift = rand() * TAU, dvx = Math.cos(drift) * 0.4, dvy = Math.sin(drift) * 0.4;
+        for (gy = 0; gy < GH; gy++) {
+          v = gy * step;
+          for (gx = 0; gx < GW; gx++) {
+            u = gx * step;
+            vx = dvx; vy = dvy;
+            for (k = 0; k < m; k++) {
+              var dx = u - cx[k], dy = v - cy[k], sv = cs[k] * 0.05 / (dx * dx + dy * dy + soft);
+              vx += (-dy + dx * cr[k]) * sv;
+              vy += (dx + dy * cr[k]) * sv;
+            }
+            a = noise(u * f2 + ox2, v * f2) * TAU;
+            vx += Math.cos(a) * jitter; vy += Math.sin(a) * jitter;
+            len = Math.sqrt(vx * vx + vy * vy) + 1e-6;
+            out[i++] = vx / len; out[i++] = vy / len;
+          }
+        }
       } else {
-        for (i = 0; i < n; i++) if (col[i] === c) { ctx.moveTo(ox[i], oy[i]); ctx.lineTo(px[i], py[i]); }
-        ctx.strokeStyle = cols[c]; ctx.stroke();
+        var a1 = 2 + rand() * 6, a2 = 2 + rand() * 6, k1 = 0.8 + rand() * 1.6, k2 = 0.8 + rand() * 1.6;
+        var warp = 0.5 + rand() * 2, f3 = 1 + rand() * 2, base3 = rand() * TAU, ox3 = rand() * 100;
+        for (gy = 0; gy < GH; gy++) {
+          v = gy * step;
+          for (gx = 0; gx < GW; gx++) {
+            u = gx * step;
+            a = base3 + Math.sin(u * a1 + fbm(noise, u * f3 + ox3, v * f3) * warp * 3) * k1 + Math.cos(v * a2 + u * 0.5) * k2;
+            out[i++] = Math.cos(a); out[i++] = Math.sin(a);
+          }
+        }
       }
     }
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.globalAlpha = 1;
+
+    function spawn(i) {
+      var x = Math.random() * W, y = Math.random() * H, nc = s.pal.c.length;
+      px[i] = ox[i] = x; py[i] = oy[i] = y;
+      life[i] = (s.lifeMin + Math.random() * s.lifeRange) | 0;
+      var t = s.noise(x / H * s.colorFreq + s.colorOff, y / H * s.colorFreq + s.colorOff) * 0.9 + 0.5;
+      if (Math.random() < 0.08) t = Math.random();
+      col[i] = (clamp(t, 0, 0.999) * nc) | 0;
+    }
+
+    function step(n, m) {
+      var A = fieldA, B = fieldB, im = 1 - m, sp = s.speed, i, j, x, y, vx, vy, len;
+      for (i = 0; i < n; i++) {
+        if (life[i] <= 0) { spawn(i); continue; }
+        x = px[i]; y = py[i]; ox[i] = x; oy[i] = y;
+        j = (((y / CELL) | 0) * GW + ((x / CELL) | 0)) * 2;
+        vx = A[j] * im + B[j] * m; vy = A[j + 1] * im + B[j + 1] * m;
+        len = Math.sqrt(vx * vx + vy * vy) + 1e-6;
+        x += vx / len * sp; y += vy / len * sp;
+        px[i] = x; py[i] = y;
+        if (x < 0 || y < 0 || x >= W || y >= H) life[i] = 0; else life[i]--;
+      }
+    }
+
+    function draw(n) {
+      var c, i, cols = s.pal.c, dots = s.style.name === 'dots', w = s.lw, h = w / 2;
+      ctx.globalCompositeOperation = s.style.comp;
+      ctx.globalAlpha = s.alpha;
+      ctx.lineWidth = w;
+      for (c = 0; c < cols.length; c++) {
+        ctx.beginPath();
+        if (dots) {
+          for (i = 0; i < n; i++) if (col[i] === c) ctx.rect(px[i] - h, py[i] - h, w, w);
+          ctx.fillStyle = cols[c]; ctx.fill();
+        } else {
+          for (i = 0; i < n; i++) if (col[i] === c) { ctx.moveTo(ox[i], oy[i]); ctx.lineTo(px[i], py[i]); }
+          ctx.strokeStyle = cols[c]; ctx.stroke();
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    }
+
+    return {
+      id: 'drift', name: 'Drift', res: 1,
+      start: function (pal, rand) {
+        CELL = Math.max(4, Math.round(8 * unit));
+        GW = Math.ceil(W / CELL); GH = Math.ceil(H / CELL);
+        if (!fieldA || fieldA.length !== GW * GH * 2) {
+          fieldA = new Float32Array(GW * GH * 2);
+          fieldB = new Float32Array(GW * GH * 2);
+        }
+        var noise = makeNoise(rand), kinds = ['noise', 'vortex', 'waves'];
+        var kindA = kinds[Math.floor(rand() * 3)];
+        var kindB = rand() < 0.6 ? kindA : kinds[Math.floor(rand() * 3)];
+        buildField(rand, noise, kindA, fieldA);
+        buildField(rand, noise, kindB, fieldB);   // the current slowly morphs from A to B
+        var st = pickStyle(rand);
+        s = {
+          pal: pal, style: st, noise: noise,
+          label: kindA + (kindB !== kindA ? '>' + kindB : '') + ' / ' + st.name,
+          target: Math.min(MAXP, Math.round(st.base * (W * H) / (1920 * 1080))),
+          lw: between(rand, st.lw) * unit,
+          alpha: between(rand, st.alpha),
+          speed: between(rand, st.speed) * unit * 1.5,
+          lifeMin: st.life[0], lifeRange: st.life[1] - st.life[0],
+          colorFreq: 0.8 + rand() * 2.2, colorOff: rand() * 100
+        };
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, W, H);
+        for (var i = 0; i < MAXP; i++) life[i] = 0;
+      },
+      frame: function (t) {
+        var m = clamp((t - picStart) / picDur, 0, 1);
+        m = m * m * (3 - 2 * m);
+        var n = Math.max(50, Math.round(s.target * perf));
+        step(n, m);
+        draw(n);
+        return n;
+      },
+      label: function () { return s ? s.label : ''; }
+    };
+  })();
+
+  // ==== screensaver: Glow (soft drifting orbs of light) ========================================
+  var Glow = (function () {
+    var bg = null, sprites = [], orbs = [];
+    return {
+      id: 'glow', name: 'Glow', res: 0.5,
+      start: function (pal, rand) {
+        var i, k, big = makeSprite(pal.c[1], 128, [[0, 1], [1, 0]]);
+        bg = makeBackdrop(mix(pal.bg, pal.c[1], 0.08), pal.bg, function (g) {
+          // A few huge, very faint glows give the background depth.
+          g.globalCompositeOperation = 'lighter';
+          for (k = 0; k < 3; k++) {
+            var r = H * (0.5 + rand() * 0.5);
+            g.globalAlpha = 0.06 + rand() * 0.05;
+            g.drawImage(big, rand() * W - r, rand() * H - r, r * 2, r * 2);
+          }
+          g.globalAlpha = 1;
+          g.globalCompositeOperation = 'source-over';
+        });
+        sprites = [];
+        for (i = 0; i < pal.c.length; i++) sprites.push(makeSprite(pal.c[i], 128, [[0, 0.85], [0.5, 0.6], [0.8, 0.22], [1, 0]]));
+        var n = Math.max(10, Math.round(36 * perf)), dir = rand() * TAU;
+        orbs = [];
+        for (i = 0; i < n; i++) {
+          var z = 0.3 + rand() * 0.7, a = dir + (rand() - 0.5) * 1.2, sp = (8 + rand() * 16) * z * unit;
+          orbs.push({
+            z: z, x: rand() * W, y: rand() * H,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            r: (0.025 + z * z * 0.11 + rand() * 0.03) * H,
+            a: (0.18 + rand() * 0.3) * (1.1 - z * 0.5),
+            c: Math.floor(rand() * pal.c.length),
+            wa: (10 + rand() * 20) * unit, wf: (0.05 + rand() * 0.1) * TAU / 1000,
+            bf: (0.03 + rand() * 0.08) * TAU / 1000, ph: rand() * TAU
+          });
+        }
+        orbs.sort(function (p, q) { return p.z - q.z; });   // far ones first
+      },
+      frame: function (t, dt) {
+        var k = dt / 1000, i, o, m, x, y;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bg, 0, 0);
+        ctx.globalCompositeOperation = 'lighter';
+        for (i = 0; i < orbs.length; i++) {
+          o = orbs[i]; m = o.r * 2;
+          o.x += o.vx * k; o.y += o.vy * k;
+          if (o.x < -m) o.x += W + 2 * m; else if (o.x > W + m) o.x -= W + 2 * m;
+          if (o.y < -m) o.y += H + 2 * m; else if (o.y > H + m) o.y -= H + 2 * m;
+          x = o.x + Math.sin(t * o.wf + o.ph) * o.wa;
+          y = o.y + Math.cos(t * o.wf * 0.8 + o.ph) * o.wa;
+          ctx.globalAlpha = o.a * (0.75 + 0.25 * Math.sin(t * o.bf + o.ph));
+          ctx.drawImage(sprites[o.c], x - o.r, y - o.r, m, m);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        return orbs.length;
+      },
+      label: function () { return ''; }
+    };
+  })();
+
+  // ==== screensaver: Constellations ============================================================
+  var Stars = (function () {
+    var bg = null, glow = [], pts = [], D = 100, lineColor = '#fff', lineW = 1;
+    return {
+      id: 'stars', name: 'Constellations', res: 0.75,
+      start: function (pal, rand) {
+        var i, n;
+        bg = makeBackdrop(pal.bg, mix(pal.bg, pal.c[0], 0.14), function (g) {
+          // Faint fixed stars, drawn once.
+          var count = Math.round(260 * W * H / (1440 * 810)), sz = Math.max(1, Math.round(unit * 1.4));
+          for (var k = 0; k < count; k++) {
+            g.globalAlpha = 0.08 + rand() * 0.45;
+            g.fillStyle = rand() < 0.7 ? '#ffffff' : pal.c[3];
+            g.fillRect(rand() * W, rand() * H, rand() < 0.9 ? sz : sz * 2, rand() < 0.9 ? sz : sz * 2);
+          }
+          g.globalAlpha = 1;
+        });
+        glow = [];
+        for (i = 0; i < pal.c.length; i++) glow.push(makeSprite(mix(pal.c[i], '#ffffff', 0.25), 64, [[0, 1], [0.12, 0.9], [0.35, 0.25], [1, 0]]));
+        n = Math.max(25, Math.round(80 * perf));
+        pts = [];
+        for (i = 0; i < n; i++) {
+          var a = rand() * TAU, sp = (10 + rand() * 22) * unit;
+          pts.push({
+            x: rand() * W, y: rand() * H, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            r: (7 + rand() * 9) * unit, c: Math.floor(rand() * pal.c.length),
+            tf: (0.1 + rand() * 0.3) * TAU / 1000, ph: rand() * TAU
+          });
+        }
+        D = H * 0.2;
+        lineColor = mix(pal.c[3], pal.c[1], 0.3);
+        lineW = Math.max(1, 1.3 * unit);
+      },
+      frame: function (t, dt) {
+        var k = dt / 1000, i, j, p, q, dx, dy, d2, D2 = D * D, f, n = pts.length;
+        var b0 = new Path2D(), b1 = new Path2D(), b2 = new Path2D();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bg, 0, 0);
+        for (i = 0; i < n; i++) {
+          p = pts[i];
+          p.x += p.vx * k; p.y += p.vy * k;
+          if (p.x < 0) { p.x = 0; p.vx = -p.vx; } else if (p.x > W) { p.x = W; p.vx = -p.vx; }
+          if (p.y < 0) { p.y = 0; p.vy = -p.vy; } else if (p.y > H) { p.y = H; p.vy = -p.vy; }
+        }
+        // Lines between near neighbours, sorted into three strengths so they take three strokes in all.
+        for (i = 0; i < n; i++) {
+          p = pts[i];
+          for (j = i + 1; j < n; j++) {
+            q = pts[j]; dx = q.x - p.x; dy = q.y - p.y;
+            if (dx > D || dx < -D || dy > D || dy < -D) continue;
+            d2 = dx * dx + dy * dy;
+            if (d2 >= D2) continue;
+            f = 1 - Math.sqrt(d2) / D;
+            var b = f > 0.66 ? b2 : f > 0.33 ? b1 : b0;
+            b.moveTo(p.x, p.y); b.lineTo(q.x, q.y);
+          }
+        }
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = lineW;
+        ctx.globalAlpha = 0.10; ctx.stroke(b0);
+        ctx.globalAlpha = 0.22; ctx.stroke(b1);
+        ctx.globalAlpha = 0.38; ctx.stroke(b2);
+        ctx.globalCompositeOperation = 'lighter';
+        for (i = 0; i < n; i++) {
+          p = pts[i];
+          ctx.globalAlpha = 0.65 + 0.35 * Math.sin(t * p.tf + p.ph);
+          ctx.drawImage(glow[p.c], p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        return n;
+      },
+      label: function () { return ''; }
+    };
+  })();
+
+  // ==== screensaver: Tides (layered rolling waves under a moon) ================================
+  var Tides = (function () {
+    var bg = null, layers = [], K = 64, ys = new Float32Array(65), ridgeW = 1;
+    return {
+      id: 'tides', name: 'Tides', res: 0.5,
+      start: function (pal, rand) {
+        var i, j, L = 6 + Math.floor(rand() * 3);
+        var horizon = mix(pal.bg, pal.c[0], 0.22);
+        bg = makeBackdrop(pal.bg, horizon, function (g) {
+          var moon = makeSprite(mix(pal.c[3], '#ffffff', 0.3), 256,
+            [[0, 0.95], [0.17, 0.9], [0.2, 0.35], [0.45, 0.08], [1, 0]]);
+          var mr = H * (0.045 + rand() * 0.03), mx = W * (0.15 + rand() * 0.7), my = H * (0.12 + rand() * 0.18);
+          g.globalCompositeOperation = 'lighter';
+          g.drawImage(moon, mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
+          g.globalCompositeOperation = 'source-over';
+        });
+        layers = [];
+        for (i = 0; i < L; i++) {
+          var t = i / (L - 1), waves = [];
+          for (j = 0; j < 3; j++) {
+            waves.push({
+              k: (1 + rand() * 2.5) * (1 + (1 - t)) * (j + 1) * TAU,
+              ph: rand() * TAU,
+              sp: (0.04 + rand() * 0.1) * (0.5 + t) * (rand() < 0.5 ? -1 : 1),
+              w: [0.62, 0.28, 0.12][j]
+            });
+          }
+          // Far layers: a hazy, moonlit version of the palette; near layers: almost the background.
+          var fill = mix(mix(pal.c[1], pal.bg, 0.62), mix(pal.c[2], pal.bg, 0.88), t);
+          layers.push({
+            base: H * (0.42 + 0.5 * Math.pow(t, 0.9)),
+            amp: H * (0.025 + 0.06 * t) * (0.7 + rand() * 0.6),
+            fill: fill, ridge: mix(fill, pal.c[3], 0.4), waves: waves
+          });
+        }
+        ridgeW = Math.max(1, 1.4 * unit);
+      },
+      frame: function (t) {
+        var T = t / 1000, i, j, l, x, y, wv, step = W / K;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bg, 0, 0);
+        ctx.lineWidth = ridgeW;
+        for (i = 0; i < layers.length; i++) {
+          l = layers[i];
+          for (j = 0; j <= K; j++) {
+            x = j / K; y = 0;
+            wv = l.waves[0]; y += Math.sin(x * wv.k + wv.ph + wv.sp * T) * wv.w;
+            wv = l.waves[1]; y += Math.sin(x * wv.k + wv.ph + wv.sp * T) * wv.w;
+            wv = l.waves[2]; y += Math.sin(x * wv.k + wv.ph + wv.sp * T) * wv.w;
+            ys[j] = l.base + y * l.amp;
+          }
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          for (j = 0; j <= K; j++) ctx.lineTo(j * step, ys[j]);
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fillStyle = l.fill;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(0, ys[0]);
+          for (j = 1; j <= K; j++) ctx.lineTo(j * step, ys[j]);
+          ctx.globalAlpha = 0.35;
+          ctx.strokeStyle = l.ridge;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        return layers.length;
+      },
+      label: function () { return ''; }
+    };
+  })();
+
+  var SAVERS = { drift: Drift, glow: Glow, stars: Stars, tides: Tides };
+  var SAVER_IDS = ['drift', 'glow', 'stars', 'tides'];
+
+  // ==== picture cycle ===========================================================================
+  var active = null, pal = PALETTES[0];
+  var picStart = 0, picDur = 120000, fading = false, fadeStart = 0;
+  var needScaleDown = false, slowSeconds = 0;
+  var lastT = 0, avgDt = 16.7, avgWork = 2, adaptTimer = 0, debugTimer = 0, drawn = 0;
+
+  function chooseSaver() {
+    if (settings.saver !== 'shuffle') return SAVERS[settings.saver] || Drift;
+    var ids = [], i;
+    for (i = 0; i < SAVER_IDS.length; i++) if (!active || SAVER_IDS[i] !== active.id) ids.push(SAVER_IDS[i]);
+    return SAVERS[ids[Math.floor(Math.random() * ids.length)]];
   }
 
-  // Fewer particles when the TV can't keep up, more when it can.
+  function newPicture(t) {
+    var sv = chooseSaver();
+    if (needScaleDown) {
+      // Too slow even with few particles: drop the resolution for the next pictures.
+      needScaleDown = false;
+      autoScale = Math.max(0.5, autoScale * 0.75);
+      perf = Math.max(perf, 0.6);
+      curRes = 0;
+    }
+    if (sv !== active || sv.res !== curRes) { active = sv; setupCanvas(sv.res); }
+    var rand = mulberry32((Math.random() * 4294967296) >>> 0);
+    pal = makePalette(rand);
+    picStart = t;
+    picDur = periodMs() * (0.85 + rand() * 0.3);
+    active.start(pal, rand, t);
+    slowSeconds = 0;
+    canvas.style.opacity = settings.bright;
+    showInfo(pal);
+  }
+
+  // Fade out (2 s), then the next picture fades in.
+  function nextPicture(t) {
+    if (fading) return;
+    fading = true; fadeStart = t;
+    canvas.style.opacity = 0;
+    hideInfo();
+  }
+
+  // Fewer particles/objects when the TV can't keep up, more when it can.
   function adapt(t, dt) {
     adaptTimer += dt;
     if (adaptTimer < 1000) return;
     adaptTimer = 0;
-    if (phase !== 'draw' || t - sceneStart < 3000) return;   // building a scene causes one slow frame
-    if (avgDt > 24 && perfFactor > 0.2) perfFactor = Math.max(0.2, perfFactor * 0.85);
-    else if (avgDt < 18 && perfFactor < 1) perfFactor = Math.min(1, perfFactor * 1.05);
-    count = Math.max(50, Math.round(sc.target * perfFactor));
-    if (perfFactor <= 0.2 && avgDt > 28) { if (++slowSeconds > 10) needScaleDown = true; } else slowSeconds = 0;
+    if (fading || t - picStart < 3000) return;     // building a picture causes one slow frame
+    // Some TVs run the page at 30 frames a second however light it is: 33 ms frames with little work
+    // per frame are that cap, not slowness, so only cut back when the frames are long AND the work is
+    // heavy, or when frames are very long whatever the reason.
+    var slow = avgDt > 40 || (avgDt > 24 && avgWork > 8);
+    var roomy = avgDt < 18 || (avgDt < 36 && avgWork < 5);
+    if (slow && perf > 0.2) perf = Math.max(0.2, perf * 0.85);
+    else if (roomy && perf < 1) perf = Math.min(1, perf * 1.05);
+    if (perf <= 0.2 && slow) { if (++slowSeconds > 10) needScaleDown = true; } else slowSeconds = 0;
   }
 
   function frame(t) {
@@ -324,17 +738,12 @@
     lastT = t;
     if (dt > 0 && dt < 250) avgDt = avgDt * 0.95 + dt * 0.05;
 
-    if (phase === 'draw') {
-      var m = (t - sceneStart) / sc.dur;
-      if (m >= 1) startFade(t);
-      else { m = m * m * (3 - 2 * m); step(count, m); draw(count); }
-    } else {
-      ctx.globalAlpha = 0.07;
-      ctx.fillStyle = sc.pal.bg;
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalAlpha = 1;
-      if (t - fadeStart > FADE_MS) beginScene(t);
-    }
+    if (fading) { if (t - fadeStart > FADE_MS) { fading = false; newPicture(t); } }
+    else if (t - picStart > picDur) nextPicture(t);
+
+    var w0 = performance.now();
+    drawn = active.frame(t, Math.min(dt, 100));
+    avgWork = avgWork * 0.95 + (performance.now() - w0) * 0.05;
 
     adapt(t, dt);
     if (DEBUG) {
@@ -342,15 +751,304 @@
       if (debugTimer > 500) {
         debugTimer = 0;
         debugEl.textContent =
-          'fps ' + Math.round(1000 / avgDt) + '   particles ' + count + '   ' + W + 'x' + H +
-          '\n' + sc.label + (phase === 'fade' ? '   (fading)' : '   next in ' + Math.max(0, Math.round((sc.dur - (t - sceneStart)) / 1000)) + 's') +
-          '\nkeep awake: ' + wakeState;
+          'fps ' + Math.round(1000 / avgDt) + '   work ' + avgWork.toFixed(1) + ' ms   objects ' + drawn + '   ' + W + 'x' + H +
+          '\n' + active.name + ' / ' + pal.name + (active.label() ? ' / ' + active.label() : '') +
+          (fading ? '   (fading)' : '   next in ' + Math.max(0, Math.round((picDur - (t - picStart)) / 1000)) + 's') +
+          '\nkeep awake: ' + wakeState + '\nweather: ' + (showWeather() ? weatherState : 'off');
       }
     }
   }
 
-  // ---- keeping the TV awake ----------------------------------------------------------------
-  var videoKeepAwake = null;
+  // ==== clock, date and weather =================================================================
+  var infoEl = document.getElementById('info'), timeRow = document.getElementById('timeRow');
+  var timeEl = document.getElementById('time'), ampmEl = document.getElementById('ampm');
+  var dateEl = document.getElementById('date'), weatherEl = document.getElementById('weather');
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+    'October', 'November', 'December'];
+  var infoRight = false, infoVisible = false, weatherAt = 0, weatherRunning = false, weatherState = 'off';
+
+  function updateClock() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    timeEl.textContent = ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m;
+    ampmEl.textContent = h < 12 ? 'AM' : 'PM';
+    dateEl.textContent = DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+    applyInfo();
+    // Only once a minute, on the minute: the text layer is redrawn as rarely as possible.
+    setTimeout(updateClock, 60000 - d.getSeconds() * 1000 - d.getMilliseconds() + 50);
+  }
+
+  // Soft line icons, drawn in the text colour.
+  var CLOUD = 'M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11.2 3.5 3.5 0 0 0 7 18z';
+  var ICONS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    moon: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+    partly: '<circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2.5v1.3M2.5 8.5h1.3M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M9 20h8a3.5 3.5 0 0 0 .4-6.97A5 5 0 0 0 8 14.2 3 3 0 0 0 9 20z"/>',
+    cloud: '<path d="' + CLOUD + '"/>',
+    fog: '<path d="M4 9h16M6 13h12M4 17h16"/>',
+    rain: '<g transform="translate(0 -3)"><path d="' + CLOUD + '"/></g><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
+    snow: '<g transform="translate(0 -3)"><path d="' + CLOUD + '"/></g><path d="M9 19.5h.01M13 21h.01M17 19.5h.01" stroke-width="2.4"/>',
+    storm: '<g transform="translate(0 -3)"><path d="' + CLOUD + '"/></g><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>'
+  };
+
+  function describe(code, day) {
+    if (code === 0) return [day ? 'Clear' : 'Clear night', day ? 'sun' : 'moon'];
+    if (code === 1) return ['Mostly clear', day ? 'sun' : 'moon'];
+    if (code === 2) return ['Partly cloudy', day ? 'partly' : 'cloud'];
+    if (code === 3) return ['Cloudy', 'cloud'];
+    if (code === 45 || code === 48) return ['Fog', 'fog'];
+    if (code >= 51 && code <= 57) return ['Drizzle', 'rain'];
+    if (code === 66 || code === 67) return ['Freezing rain', 'rain'];
+    if (code >= 61 && code <= 65) return [code === 65 ? 'Heavy rain' : 'Rain', 'rain'];
+    if (code >= 71 && code <= 77) return [code === 75 ? 'Heavy snow' : 'Snow', 'snow'];
+    if (code >= 80 && code <= 82) return ['Showers', 'rain'];
+    if (code === 85 || code === 86) return ['Snow showers', 'snow'];
+    if (code >= 95) return ['Thunderstorms', 'storm'];
+    return ['', 'cloud'];
+  }
+
+  // Runs every 15 minutes while Weather is on; stops by itself when it is switched off.
+  function updateWeather() {
+    if (!showWeather()) { weatherRunning = false; weatherState = 'off'; return; }
+    weatherRunning = true;
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
+      '&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min' +
+      '&temperature_unit=fahrenheit&timezone=auto&forecast_days=1';
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var cur = j.current, d = describe(cur.weather_code, cur.is_day === 1);
+      var hi = Math.round(j.daily.temperature_2m_max[0]), lo = Math.round(j.daily.temperature_2m_min[0]);
+      weatherEl.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+        ICONS[d[1]] + '</svg>' + Math.round(cur.temperature_2m) + '°' + (d[0] ? '&nbsp; ' + d[0] : '') +
+        '&nbsp; <span class="lo">· &nbsp;' + hi + '° / ' + lo + '°</span>';
+      weatherAt = Date.now();
+      weatherState = 'ok ' + new Date().toTimeString().slice(0, 5);
+      applyInfo();
+      setTimeout(updateWeather, 15 * 60000);
+    }).catch(function (e) {
+      weatherState = 'failed (' + (e && e.message ? e.message : e) + '), retry in 5 min';
+      setTimeout(updateWeather, 5 * 60000);
+    });
+  }
+
+  // Which lines show, from the settings.
+  function applyInfo() {
+    var weatherFresh = weatherAt && Date.now() - weatherAt < 2 * 3600000;
+    timeRow.style.display = showTime() ? '' : 'none';
+    dateEl.style.display = showDate() ? '' : 'none';
+    weatherEl.style.display = showWeather() && weatherFresh ? 'block' : 'none';
+    if (showWeather() && !weatherRunning) { weatherState = 'loading'; updateWeather(); }
+    var any = showTime() || showDate() || (showWeather() && weatherFresh);
+    infoEl.style.opacity = infoVisible && any ? Math.max(0.55, settings.bright) : 0;
+  }
+
+  // Each picture gets its own tint: its lightest colour, mostly washed into a warm white.
+  function showInfo(p) {
+    var best = null, i, c, warm = [246, 238, 230], k = 0.35;
+    for (i = 0; i < p.c.length; i++) { c = hexRgb(p.c[i]); if (!best || lum(c) > lum(best)) best = c; }
+    infoEl.style.color = 'rgb(' + Math.round(warm[0] + (best[0] - warm[0]) * k) + ',' +
+      Math.round(warm[1] + (best[1] - warm[1]) * k) + ',' + Math.round(warm[2] + (best[2] - warm[2]) * k) + ')';
+    infoEl.className = infoRight ? 'right' : '';
+    infoVisible = true;
+    applyInfo();
+  }
+  function hideInfo() {
+    infoVisible = false;
+    infoEl.style.opacity = 0;
+    infoRight = !infoRight;      // the next picture gets the other corner (moved while hidden)
+  }
+
+  // ==== settings menu ===========================================================================
+  var menuEl = document.getElementById('menu'), rowsEl = document.getElementById('rows');
+  var menuOpen = false, menuTimer = 0, menuButtons = [];
+
+  function now() { return performance.now(); }
+  function choice(key, value, label, sw, after) {
+    return {
+      label: label, sw: sw,
+      on: function () { return settings[key] === value; },
+      act: function () { if (settings[key] === value) return; settings[key] = value; saveSettings(); after(); }
+    };
+  }
+  function toggle(key, label) {
+    return {
+      label: label, tog: true,
+      on: function () { return !!settings[key]; },
+      act: function () { settings[key] = !settings[key]; saveSettings(); applyInfo(); }
+    };
+  }
+  function freshPicture() { nextPicture(now()); }
+
+  var ROWS = [
+    { label: 'Screensaver', items: [
+      choice('saver', 'drift', 'Drift', null, freshPicture),
+      choice('saver', 'glow', 'Glow', null, freshPicture),
+      choice('saver', 'stars', 'Constellations', null, freshPicture),
+      choice('saver', 'tides', 'Tides', null, freshPicture),
+      choice('saver', 'shuffle', 'Shuffle', null, freshPicture)
+    ] },
+    { label: 'Color', items: COLORS.map(function (c) {
+      return choice('color', c.id, c.name, c.sw || hsl(c.hue, 70, 60), freshPicture);
+    }) },
+    { label: 'Show', items: [toggle('time', 'Time'), toggle('date', 'Date'), toggle('weather', 'Weather')] },
+    { label: 'New picture every', items: [[1, '1 min'], [2, '2 min'], [5, '5 min'], [10, '10 min']].map(function (o) {
+      return choice('period', o[0], o[1], null, function () { picDur = periodMs(); });
+    }) },
+    { label: 'Brightness', items: [[0.45, 'Dim'], [0.7, 'Soft'], [1, 'Full']].map(function (o) {
+      return choice('bright', o[0], o[1], null, function () { if (!fading) canvas.style.opacity = settings.bright; applyInfo(); });
+    }) },
+    { label: '', actions: true, items: [
+      { label: 'New picture', act: function () { closeMenu(); freshPicture(); } },
+      { label: 'Full screen', act: function () { goFull(); } },
+      { label: 'Done', act: function () { closeMenu(); } }
+    ] }
+  ];
+
+  function buildMenu() {
+    rowsEl.innerHTML = '';
+    menuButtons = [];
+    ROWS.forEach(function (row) {
+      var r = document.createElement('div'), opts = document.createElement('div');
+      r.className = 'mrow' + (row.actions ? ' actions' : '');
+      if (row.label) {
+        var l = document.createElement('div');
+        l.className = 'mlabel'; l.textContent = row.label;
+        r.appendChild(l);
+      }
+      opts.className = 'mopts';
+      row.items.forEach(function (it) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mbtn' + (it.tog ? ' tog' : '');
+        if (it.sw) {
+          var dot = document.createElement('span');
+          dot.className = 'dot'; dot.style.background = it.sw;
+          b.appendChild(dot);
+        }
+        b.appendChild(document.createTextNode(it.label));
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          it.act();
+          refreshMenu();
+          if (menuOpen) pokeMenu();
+        });
+        b._item = it;
+        opts.appendChild(b);
+        menuButtons.push(b);
+      });
+      r.appendChild(opts);
+      rowsEl.appendChild(r);
+    });
+  }
+
+  function refreshMenu() {
+    for (var i = 0; i < menuButtons.length; i++) {
+      var b = menuButtons[i], on = b._item.on ? b._item.on() : false;
+      b.className = b.className.replace(/\s?\bon\b/g, '') + (on ? ' on' : '');
+    }
+  }
+
+  function focusDefault() {
+    for (var i = 0; i < menuButtons.length; i++) if (/\bon\b/.test(menuButtons[i].className)) { menuButtons[i].focus(); return; }
+    if (menuButtons[0]) menuButtons[0].focus();
+  }
+
+  // Arrow keys move to the nearest button in that direction.
+  function moveFocus(dir) {
+    var cur = document.activeElement;
+    if (menuButtons.indexOf(cur) < 0) { focusDefault(); return; }
+    var a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    var best = null, bestScore = 1e9, i, b, r, dx, dy, score, tol = a.height * 0.6;
+    for (i = 0; i < menuButtons.length; i++) {
+      b = menuButtons[i];
+      if (b === cur) continue;
+      r = b.getBoundingClientRect();
+      dx = r.left + r.width / 2 - ax; dy = r.top + r.height / 2 - ay;
+      if (dir === 'left' || dir === 'right') {
+        if (Math.abs(dy) > tol) continue;
+        if (dir === 'left' ? dx >= -1 : dx <= 1) continue;
+        score = Math.abs(dx);
+      } else {
+        if (dir === 'up' ? dy >= -tol : dy <= tol) continue;
+        score = Math.abs(dy) * 2 + Math.abs(dx);
+      }
+      if (score < bestScore) { bestScore = score; best = b; }
+    }
+    if (best) best.focus();
+  }
+
+  function pokeMenu() {
+    clearTimeout(menuTimer);
+    menuTimer = setTimeout(function () { closeMenu(); }, 60000);   // closes itself after a minute untouched
+  }
+
+  function openMenu() {
+    if (menuOpen) return;
+    menuOpen = true;
+    refreshMenu();
+    menuEl.className = 'open';
+    document.body.className = 'menu-open';
+    hideHint();
+    // The remote's Back button goes back in the browser's history: give it a step to go back to,
+    // so Back closes the menu instead of leaving the page.
+    try { history.pushState({ driftMenu: 1 }, ''); } catch (e) { /* not allowed here */ }
+    setTimeout(focusDefault, 120);   // after the OK press that opened it has finished
+    pokeMenu();
+  }
+
+  function closeMenu(fromHistory) {
+    if (!menuOpen) return;
+    menuOpen = false;
+    menuEl.className = '';
+    document.body.className = '';
+    clearTimeout(menuTimer);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (!fromHistory) {
+      try { if (history.state && history.state.driftMenu) history.back(); } catch (e) { /* ignore */ }
+    }
+  }
+  window.addEventListener('popstate', function () { if (menuOpen) closeMenu(true); });
+
+  // ==== full screen, remote and keeping the TV awake ===========================================
+  function hideHint() { hintEl.style.opacity = '0'; }
+
+  function goFull() {
+    var el = document.documentElement;
+    var isFull = document.fullscreenElement || document.webkitFullscreenElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!isFull && req) {
+      try { var r = req.call(el); if (r && r.catch) r.catch(function () {}); } catch (e) { /* not allowed here */ }
+    }
+    requestWake();
+  }
+
+  window.addEventListener('click', function (e) {
+    if (menuOpen) { if (!menuEl.contains(e.target)) closeMenu(); return; }
+    goFull();
+    openMenu();
+  });
+
+  window.addEventListener('keydown', function (e) {
+    var k = e.key, code = e.keyCode;
+    if (menuOpen) {
+      pokeMenu();
+      if (k === 'ArrowLeft' || code === 37) { moveFocus('left'); e.preventDefault(); }
+      else if (k === 'ArrowRight' || code === 39) { moveFocus('right'); e.preventDefault(); }
+      else if (k === 'ArrowUp' || code === 38) { moveFocus('up'); e.preventDefault(); }
+      else if (k === 'ArrowDown' || code === 40) { moveFocus('down'); e.preventDefault(); }
+      else if (k === 'Escape' || k === 'Backspace' || code === 27 || code === 8) { closeMenu(); e.preventDefault(); }
+      else if ((k === 'Enter' || code === 13 || code === 23) && menuButtons.indexOf(document.activeElement) < 0) { focusDefault(); e.preventDefault(); }
+      // Enter on a focused button: the button's own click does the work.
+      return;
+    }
+    if (k === 'Enter' || k === ' ' || code === 13 || code === 23) { goFull(); openMenu(); e.preventDefault(); }
+    else if (k === 'ArrowRight' || code === 39) { nextPicture(now()); e.preventDefault(); }
+  });
+
+  var wakeState = 'not requested', videoKeepAwake = null;
   function startVideoKeepAwake() {
     // Fallback where the Wake Lock API is missing: a tiny, nearly invisible playing video, which
     // Android browsers usually treat as "keep the screen on".
@@ -391,42 +1089,21 @@
     if (document.visibilityState === 'visible') { lastT = 0; requestWake(); }
   });
 
-  // ---- full screen and remote ------------------------------------------------------------
-  function hideHint() { hintEl.style.opacity = '0'; }
-
-  function goFull() {
-    var el = document.documentElement;
-    var isFull = document.fullscreenElement || document.webkitFullscreenElement;
-    var req = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (!isFull && req) {
-      try { var r = req.call(el); if (r && r.catch) r.catch(function () {}); } catch (e) { /* not allowed here */ }
-    }
-    hideHint();
-    requestWake();
-  }
-
-  window.addEventListener('click', goFull);
-  window.addEventListener('keydown', function (e) {
-    var k = e.key, code = e.keyCode;
-    if (k === 'Enter' || k === ' ' || code === 13 || code === 23) { goFull(); e.preventDefault(); }
-    else if (k === 'ArrowRight' || code === 39) { if (phase === 'draw') startFade(performance.now()); e.preventDefault(); }
-  });
-
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      setupCanvas();
-      sc = newScene();
-      beginScene(performance.now());
+      fading = false;
+      curRes = 0;
+      newPicture(now());
     }, 400);
   });
 
-  // ---- start -------------------------------------------------------------------------------
+  // ==== start ==================================================================================
   if (DEBUG) debugEl.style.display = 'block';
-  setupCanvas();
-  sc = newScene();
-  beginScene(performance.now());
+  buildMenu();
+  updateClock();
+  newPicture(now());
   requestWake();
   setTimeout(hideHint, 8000);
   requestAnimationFrame(frame);
