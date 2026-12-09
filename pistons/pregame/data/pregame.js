@@ -1,21 +1,130 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-02T05:55:00-05:00",
+  "updated": "2026-12-05T18:55:00-05:00",
   "games": [
+    {
+      "id": "g20261205",
+      "date": "2026-12-05",
+      "phase": "NBA Cup",
+      "headline": "Pistons host Boston in an NBA Cup quarterfinal",
+      "dek": "Detroit (14-7) hosts Boston (14-8) at 7:30 p.m. ET on Prime Video with a spot in the Cup semifinals on the line, still without Cade Cunningham and Jalen Duren.",
+      "keys": [
+        {
+          "title": "Short-handed again, with a semifinal on the line",
+          "text": "Cunningham (knee, out until at least Dec. 13) misses a sixth straight game, with Duren (ankle sprain, Dec. 13) and Prince (knee surgery, Dec. 26) also out. ESPN's list no longer shows Okorie (oblique), whom CBS Sports has as a game-time decision; Boston lists no one. DraftKings has BOS -5.5 with a 205.5 total, and the Pistons are +171 on the moneyline."
+        },
+        {
+          "title": "Detroit already beat them once",
+          "text": "The Pistons won the first meeting 121-113 on Oct. 20. Both teams are on two days' rest after wins on Dec. 2 (DET 97-89 over Memphis, BOS 105-99 over Charlotte). Per the Detroit News, a win sends Detroit to the Cup semifinals against Atlanta or Philadelphia."
+        },
+        {
+          "title": "Boston shoots more threes, wins the glass",
+          "text": "Boston makes 16.0 threes a game to Detroit's 13.1, and rebounds more (44.6 vs. 42.0) with more offensive boards (13.2 vs. 11.3). Detroit forces more steals (9.8 vs. 8.4) and has held its last two opponents to 89 and 99 points."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "13.8 PTS · 4.4 AST · 37.3% 3PT",
+          "sub": "2026-27 season (21 games); lead guard with Cade out",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "11.8 PTS · 5.4 REB · 43.8% 3PT",
+          "sub": "2026-27 season (21 games); projected near 12 points"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "10.8 PTS · 8.0 REB · 5.5 AST",
+          "sub": "2026-27 season (20 games)"
+        },
+        {
+          "team": "BOS",
+          "name": "Jayson Tatum",
+          "line": "26.0 PTS · 7.2 REB · 6.9 AST",
+          "sub": "2026-27 season (20 games); Boston's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "BOS",
+          "name": "Paul George",
+          "line": "19.3 PTS · 5.0 REB · 41.1% 3PT",
+          "sub": "2026-27 season (18 games)"
+        }
+      ],
+      "talkingPoints": [
+        "We're 14-7 and 3rd in the East, with Detroit 4-1 without Cade.",
+        "We beat Boston 121-113 back on Oct. 20, so we lead the season series 1-0.",
+        "Cade and Duren are both out until Dec. 13 per ESPN, so it's the depth guys again.",
+        "Boston is 14-8, second in the Atlantic, 3 games behind Philadelphia.",
+        "DraftKings has Boston -5.5, which makes Detroit the home underdog (total 205.5).",
+        "It's an NBA Cup quarterfinal: win and we're in the semifinals."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Saturday, Dec. 5, 7:30 p.m. ET at Little Caesars Arena"
+        },
+        {
+          "label": "Broadcast",
+          "text": "Prime Video (national)"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and Celtics meet again Dec. 20"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "32 min as the lead guard with Cade out; last five run lower",
+        "Duncan Robinson": "28 min; points projected below his 16.2 average",
+        "Isaiah Joe": "22 min with Duren, Cade, Okorie out; role is an estimate",
+        "Ausar Thompson": "Assists projected well under his 5.5 average",
+        "Elijah Harkless": "17 min; role is an estimate, few games played"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Prince (out), Okorie, Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -5.5, total 205.5) implies about 100 Detroit points. Okorie (3 min) isn't projected; ESPN no longer lists him, CBS has him a game-time decision.",
+      "ouNotes": {
+        "Ausar Thompson": "Recent assist rate is below his season average",
+        "Duncan Robinson": "Projected for fewer minutes than his 29.8 average"
+      },
+      "pick": {
+        "call": "Celtics by 4",
+        "text": "Just for fun: Detroit is thin, but home and on equal rest, and they won the first one. A close one. Celtics 104, Pistons 100."
+      },
+      "share": "Pistons (14-7) host the Celtics (14-8) tonight, 7:30 ET on Prime, in the NBA Cup quarterfinals. Cade and Duren out; BOS -5.5, total 205.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401909452"
+        },
+        {
+          "title": "ESPN: Cunningham ruled out for NBA Cup game vs. Celtics",
+          "url": "https://www.espn.com/nba/story/_/id/50687378/pistons-cade-cunningham-nba-cup-game-vs-celtics"
+        },
+        {
+          "title": "The Detroit News: Pistons ready for battle with Celtics",
+          "url": "https://sports.yahoo.com/nba/articles/pistons-ready-battle-celtics-nba-210448393.html"
+        }
+      ],
+      "injuryNote": "As of the 6:50 p.m. check, ESPN's list shows only Cunningham, Duren and Prince out; CBS Sports lists Okorie a game-time decision. Cunningham is out until at least Dec. 13 per CBS and ESPN. Sources: ESPN, CBS Sports."
+    },
     {
       "id": "g20261202",
       "date": "2026-12-02",
       "phase": "Regular season",
-      "headline": "Pistons host a banged-up Memphis as 7.5-pt favorites",
-      "dek": "First-place Detroit (13-7) hosts Memphis (15-7, L2) at 7:00 p.m. ET as a 7.5-point favorite, with Cade Cunningham and Jalen Duren still listed out and the Grizzlies short five rotation players.",
+      "headline": "Pistons host tired Memphis; Cade listed out",
+      "dek": "First-place Detroit (13-7) hosts Memphis (15-7, L2) at 7:00 p.m. ET as a 3.5-point favorite, with ESPN now listing Cade Cunningham out and Jalen Duren out again.",
       "keys": [
         {
           "title": "Memphis is on the second night of a back-to-back",
-          "text": "The Grizzlies lost 103-97 at Philadelphia on Tuesday and have dropped two straight after beating the Clippers and Timberwolves. They are 10-2 on the road but only 5-5 at home; Detroit is 5-4 at LCA, and DraftKings has DET -7.5 with a 216.5 total."
+          "text": "The Grizzlies lost 103-97 at Philadelphia on Tuesday and have dropped two straight after beating the Clippers and Timberwolves. They are 10-2 on the road but only 5-5 at home; Detroit is 5-4 at LCA, and DraftKings now has DET -3.5 with a 215.5 total (the line was -6.5 earlier today)."
         },
         {
           "title": "Injuries on both sides",
-          "text": "ESPN lists Duren (hamstring, Dec. 13) and Okorie (oblique, Dec. 13) out, and Cunningham (knee) is listed out with a Dec. 2 return date. Reed (wrist) and Huerter (calf) are day-to-day. Memphis lists Zach Edey (ankle, Dec. 2), Jerami Grant, Scotty Pippen Jr., Cameron Boozer and GG Jackson out."
+          "text": "ESPN lists Duren (hamstring, then a sprained ankle in a Monday workout; Dec. 13) and Okorie (oblique, Dec. 13) out; Duren will miss a 19th straight game. Cunningham (knee) was questionable per the Detroit Free Press this morning, but ESPN's list was updated this afternoon to show him out (return date Dec. 5), and Bickerstaff has said the team won't rush him. Reed (wrist) and Huerter (calf) are day-to-day. ESPN lists Memphis without Jerami Grant, Scotty Pippen Jr., Cameron Boozer and GG Jackson out."
         },
         {
           "title": "Collins and the threes",
@@ -34,7 +143,7 @@ window.PISTONS_PREGAME = {
           "team": "DET",
           "name": "Daniss Jenkins",
           "line": "13.3 PTS · 4.4 AST · 38.2% 3PT",
-          "sub": "2026-27 season (20 games); runs the offense if Cade sits"
+          "sub": "2026-27 season (20 games); runs the offense with Cade out"
         },
         {
           "team": "DET",
@@ -56,14 +165,14 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (20 games)"
         }
       ],
-      "injuryNote": "ESPN's list (refreshed Dec. 1, 5:22-6:53 p.m. ET): Detroit has Duren and Okorie out, Cunningham listed out with a Dec. 2 return date, and Reed and Huerter day-to-day. Memphis has Edey (Dec. 2), Pippen, Boozer, Grant and Jackson out. A morning news search found nothing newer, so check final status near tip.",
+      "injuryNote": "Newer than the morning report: ESPN's list (updated about 1:05 p.m. ET) now shows Cunningham out, after the Detroit Free Press had him questionable. Duren is out for a 19th straight, with ESPN noting an ankle sprain while rehabbing the hamstring. The spread moved from DET -6.5 to -3.5 on DraftKings. The projections assume Cade sits; confirm near tip.",
       "talkingPoints": [
         "We're 13-7 and still first in the Central, 4.5 games clear of Cleveland.",
         "Memphis is on the second night of a back-to-back and has lost two in a row.",
         "The Grizzlies are 10-2 on the road, so don't sleep on them.",
         "Collins dropped 33 on Denver; he's shooting 45.7% from three this season.",
-        "Cade and Duren are still listed out, so the depth guys have to keep delivering.",
-        "DET -7.5, total 216.5 on DraftKings; Memphis is missing Grant, Boozer, Pippen and Jackson."
+        "ESPN now has Cade out and Duren out again, so the depth guys have to keep delivering.",
+        "DET -3.5, total 215.5 on DraftKings; Memphis is missing Grant, Boozer, Pippen and Jackson."
       ],
       "facts": [
         {
@@ -87,7 +196,7 @@ window.PISTONS_PREGAME = {
         "Kevin Huerter": "26 min if he plays; calf bruise, day-to-day",
         "Ausar Thompson": "Assists projected well under his 5.5 average"
       },
-      "projNote": "Not projected: Cunningham, Duren, Okorie (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). Reed and Huerter are day-to-day. The line (DET -7.5, total 216.5) implies about 112 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren, Okorie (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). Reed and Huerter are day-to-day. The line (DET -3.5, total 215.5) implies about 109.5 Detroit points. Cunningham is out per ESPN's latest update (questionable per the morning Free Press report); if he plays, these minutes shift.",
       "ouNotes": {
         "Ausar Thompson": "Recent assist rate is below his season average",
         "Duncan Robinson": "Projected for fewer minutes than his 29.8 average"
@@ -96,11 +205,15 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 7",
         "text": "Just for fun: Detroit is home against a tired, short-handed Memphis, and the threes keep falling. Pistons 112, Grizzlies 105."
       },
-      "share": "Pistons (13-7) host the Grizzlies (15-7) tonight, 7:00 ET. Cade, Duren out per ESPN; Memphis missing Grant, Boozer. DET -7.5, total 216.5.",
+      "share": "Pistons (13-7) host the Grizzlies (15-7) tonight, 7:00 ET. Cade listed out, Duren out; Memphis missing Grant, Boozer. DET -3.5, total 215.5.",
       "sources": [
         {
           "title": "ESPN game page",
           "url": "https://www.espn.com/nba/game/_/gameId/401910076"
+        },
+        {
+          "title": "Cade Cunningham injury update (Detroit Free Press via Yahoo Sports)",
+          "url": "https://sports.yahoo.com/nba/articles/cade-cunningham-injury-pistons-star-100840549.html"
         }
       ]
     },
@@ -263,7 +376,7 @@ window.PISTONS_PREGAME = {
         "Orlando is 1-6 at home but 7-4 on the road, so this is a game they can steal.",
         "Still no Cade, Duren or Robinson; the depth guys have to deliver again.",
         "Franz Wagner is averaging 24.2 and 8.0 assists, and with Banchero out he is the one to watch.",
-        "DET is -3.5 on DraftKings (it was -4.5 earlier) with a 206.5 total, and Banchero is out for Orlando."
+        "DET is -3.5 on DraftKings (it was -4.5 earlier) with a 205.5 total, and Banchero is out for Orlando."
       ],
       "facts": [
         {
@@ -283,7 +396,7 @@ window.PISTONS_PREGAME = {
         "John Collins": "27 min; frontcourt thin without Duren, Robinson",
         "Isaiah Joe": "21 min; role is an estimate on a thin roster"
       },
-      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -3.5, total 206.5) implies about 105 Detroit points.",
+      "projNote": "Not projected: Cunningham, Robinson, Duren, Okorie, Prince (out), Isaac Jones, Chaz Lanier, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -3.5, total 205.5) implies about 105 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Extra minutes help, but his recent assist rate is below his season average",
         "Kevin Huerter": "Starters out lift his minutes to about 31 in the projection"
@@ -292,7 +405,7 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 5",
         "text": "Just for fun: Detroit is at home, beat Orlando by 18 last week and faces a team on the second night of a back-to-back. Pistons 107, Magic 102."
       },
-      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out; Banchero out for ORL. DET -3.5, total 206.5.",
+      "share": "Pistons (12-6) host the Magic (8-10) tonight, 6:00 ET. Cade, Duren, Robinson out; Banchero out for ORL. DET -3.5, total 205.5.",
       "sources": [
         {
           "title": "ESPN game page",
