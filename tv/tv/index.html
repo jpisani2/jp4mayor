@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift</title>
+<!--
+  Drift: a generative screensaver for a TV browser (made for Silk on a Fire TV).
+  Everything is in this one file: no images, no libraries, nothing fetched.
+
+  Each "painting" is drawn by a few thousand particles following an invisible current. It builds up for
+  a couple of minutes, then fades into a new one with a different palette, current and brush.
+
+  Remote / keyboard:  OK (or a click) = full screen.  Right arrow = next painting.
+  Address options:    ?debug  shows speed and details in a corner
+                      ?scale=0.75  draws at a lower resolution (faster on a slow TV)
+                      ?minutes=3  how long each painting builds (default 1.5 to 2.5)
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+  canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block; }
+  #hint, #debug {
+    position: fixed; font: 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: rgba(255, 255, 255, 0.75); pointer-events: none;
+  }
+  #hint {
+    left: 0; right: 0; bottom: 6vh; text-align: center; letter-spacing: 0.04em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9); transition: opacity 1.5s ease;
+  }
+  #debug {
+    left: 12px; top: 10px; font-size: 14px; background: rgba(0, 0, 0, 0.55);
+    padding: 4px 8px; border-radius: 4px; white-space: pre; display: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">Press OK for full screen &nbsp;·&nbsp; Right arrow for a new painting</div>
+<div id="debug"></div>
+<script>
+(function () {
+  'use strict';
+
+  var params = new URLSearchParams(location.search);
+  var DEBUG = params.has('debug');
+  var USER_SCALE = clamp(parseFloat(params.get('scale')) || 1, 0.3, 1);
+  var USER_MINUTES = parseFloat(params.get('minutes')) || 0;
+
+  var TAU = Math.PI * 2;
+  var FADE_MS = 7000;
+  var MAXP = 8000;
+
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d', { alpha: false });
+  var hintEl = document.getElementById('hint');
+  var debugEl = document.getElementById('debug');
+
+  var PALETTES = [
+    { name: 'Koi',      bg: '#0b0d17', c: ['#f2a65a', '#e85d4a', '#f7e1b5', '#3a7ca5'] },
+    { name: 'Aurora',   bg: '#050a10', c: ['#2de1c2', '#7b5cff', '#b4f8c8', '#1e88e5'] },
+    { name: 'Ember',    bg: '#120806', c: ['#ff6b35', '#f7c59f', '#d7263d', '#ffd23f'] },
+    { name: 'Deep sea', bg: '#02111b', c: ['#3f88c5', '#44bba4', '#e7e5df', '#f4d06f'] },
+    { name: 'Orchid',   bg: '#140a1a', c: ['#e0aaff', '#c77dff', '#9d4edd', '#ffd6ff'] },
+    { name: 'Moss',     bg: '#0e1109', c: ['#a3b18a', '#dad7cd', '#e9c46a', '#588157'] },
+    { name: 'Neon',     bg: '#07060f', c: ['#ff2e88', '#00e5ff', '#ffe600', '#7a00ff'] },
+    { name: 'Glacier',  bg: '#0a1418', c: ['#cfe8ef', '#85c7de', '#5b8e7d', '#f1f7ed'] },
+    { name: 'Dusk',     bg: '#0f0c1d', c: ['#ff9e7a', '#c06c84', '#6c5b7b', '#f8b195'] }
+  ];
+
+  // Brush styles: how particles are drawn. base = particles at 1920x1080.
+  var STYLES = [
+    { name: 'thread', weight: 4,   base: 2600, comp: 'source-over', lw: [0.7, 1.4], alpha: [0.07, 0.16], speed: [1.0, 1.8], life: [80, 400] },
+    { name: 'glow',   weight: 2.5, base: 2200, comp: 'lighter',     lw: [0.8, 1.3], alpha: [0.025, 0.05], speed: [1.0, 1.6], life: [60, 300] },
+    { name: 'brush',  weight: 2,   base: 1100, comp: 'source-over', lw: [3.0, 6.0], alpha: [0.03, 0.06], speed: [1.4, 2.4], life: [60, 220] },
+    { name: 'dots',   weight: 1.5, base: 1800, comp: 'source-over', lw: [1.6, 2.6], alpha: [0.10, 0.22], speed: [2.0, 3.2], life: [40, 160] }
+  ];
+
+  // ---- state -------------------------------------------------------------------------------
+  var W = 0, H = 0, unit = 1, CELL = 8, GW = 0, GH = 0;
+  var fieldA = null, fieldB = null;
+  var px = new Float32Array(MAXP), py = new Float32Array(MAXP);
+  var ox = new Float32Array(MAXP), oy = new Float32Array(MAXP);
+  var life = new Int16Array(MAXP), col = new Uint8Array(MAXP);
+
+  var sc = null;               // current scene
+  var phase = 'draw';          // 'draw' or 'fade'
+  var sceneStart = 0, fadeStart = 0;
+  var lastPalette = -1;
+  var autoScale = 1, perfFactor = 1, needScaleDown = false, slowSeconds = 0;
+  var lastT = 0, avgDt = 16.7, adaptTimer = 0, debugTimer = 0, count = 0;
+  var wakeState = 'not requested';
+
+  // ---- helpers -----------------------------------------------------------------------------
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function between(r, range) { return range[0] + r() * (range[1] - range[0]); }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // Seeded 2D Perlin noise, roughly -1..1.
+  function makeNoise(rand) {
+    var p = new Uint8Array(512), perm = [], i, j, t;
+    for (i = 0; i < 256; i++) perm[i] = i;
+    for (i = 255; i > 0; i--) { j = Math.floor(rand() * (i + 1)); t = perm[i]; perm[i] = perm[j]; perm[j] = t; }
+    for (i = 0; i < 512; i++) p[i] = perm[i & 255];
+    function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+    function grad(h, x, y) {
+      switch (h & 7) {
+        case 0: return x + y; case 1: return -x + y; case 2: return x - y; case 3: return -x - y;
+        case 4: return x; case 5: return -x; case 6: return y; default: return -y;
+      }
+    }
+    return function (x, y) {
+      var X = Math.floor(x), Y = Math.floor(y);
+      x -= X; y -= Y; X &= 255; Y &= 255;
+      var u = fade(x), v = fade(y);
+      var a = p[X] + Y, b = p[X + 1] + Y;
+      var n00 = grad(p[a], x, y), n10 = grad(p[b], x - 1, y);
+      var n01 = grad(p[a + 1], x, y - 1), n11 = grad(p[b + 1], x - 1, y - 1);
+      var nx0 = n00 + u * (n10 - n00), nx1 = n01 + u * (n11 - n01);
+      return nx0 + v * (nx1 - nx0);
+    };
+  }
+
+  function fbm(noise, x, y) {
+    return (noise(x, y) + 0.5 * noise(x * 2.03 + 17.1, y * 2.03 + 3.7) + 0.25 * noise(x * 4.01 + 41.3, y * 4.01 + 9.2)) / 1.75;
+  }
+
+  // ---- canvas ------------------------------------------------------------------------------
+  function setupCanvas() {
+    var dpr = window.devicePixelRatio || 1;
+    var cssW = Math.max(1, window.innerWidth), cssH = Math.max(1, window.innerHeight);
+    var w = Math.min(cssW * dpr, 1920) * USER_SCALE * autoScale;
+    W = Math.max(160, Math.round(w));
+    H = Math.max(90, Math.round(W * cssH / cssW));
+    canvas.width = W; canvas.height = H;
+    unit = Math.min(W / 1920, H / 1080);
+    CELL = Math.max(4, Math.round(8 * unit));
+    GW = Math.ceil(W / CELL); GH = Math.ceil(H / CELL);
+    fieldA = new Float32Array(GW * GH * 2);
+    fieldB = new Float32Array(GW * GH * 2);
+  }
+
+  // ---- flow fields: one unit vector per grid cell -------------------------------------------
+  function buildField(rand, noise, kind, out) {
+    var i = 0, gx, gy, u, v, a, vx, vy, len, k;
+    var asp = W / H, step = CELL / H;
+    if (kind === 'noise') {
+      var f = 1 + rand() * 3, twist = 1 + rand() * 2.5, base = rand() * TAU, ox1 = rand() * 100, oy1 = rand() * 100;
+      for (gy = 0; gy < GH; gy++) {
+        v = gy * step;
+        for (gx = 0; gx < GW; gx++) {
+          u = gx * step;
+          a = fbm(noise, u * f + ox1, v * f + oy1) * TAU * twist + base;
+          out[i++] = Math.cos(a); out[i++] = Math.sin(a);
+        }
+      }
+    } else if (kind === 'vortex') {
+      var m = 3 + Math.floor(rand() * 5), cx = [], cy = [], cs = [], cr = [];
+      for (k = 0; k < m; k++) {
+        cx.push(rand() * asp); cy.push(rand());
+        cs.push((rand() < 0.5 ? -1 : 1) * (0.4 + rand()));
+        cr.push((rand() - 0.5) * 0.8);                      // spiral in or out
+      }
+      var soft = 0.01 + rand() * 0.04, jitter = 0.2 + rand() * 0.6, f2 = 2 + rand() * 3, ox2 = rand() * 100;
+      var drift = rand() * TAU, dvx = Math.cos(drift) * 0.4, dvy = Math.sin(drift) * 0.4;
+      for (gy = 0; gy < GH; gy++) {
+        v = gy * step;
+        for (gx = 0; gx < GW; gx++) {
+          u = gx * step;
+          vx = dvx; vy = dvy;
+          for (k = 0; k < m; k++) {
+            var dx = u - cx[k], dy = v - cy[k], s = cs[k] * 0.05 / (dx * dx + dy * dy + soft);
+            vx += (-dy + dx * cr[k]) * s;
+            vy += (dx + dy * cr[k]) * s;
+          }
+          a = noise(u * f2 + ox2, v * f2) * TAU;
+          vx += Math.cos(a) * jitter; vy += Math.sin(a) * jitter;
+          len = Math.sqrt(vx * vx + vy * vy) + 1e-6;
+          out[i++] = vx / len; out[i++] = vy / len;
+        }
+      }
+    } else { // waves
+      var a1 = 2 + rand() * 6, a2 = 2 + rand() * 6, k1 = 0.8 + rand() * 1.6, k2 = 0.8 + rand() * 1.6;
+      var warp = 0.5 + rand() * 2, f3 = 1 + rand() * 2, base3 = rand() * TAU, ox3 = rand() * 100;
+      for (gy = 0; gy < GH; gy++) {
+        v = gy * step;
+        for (gx = 0; gx < GW; gx++) {
+          u = gx * step;
+          a = base3 + Math.sin(u * a1 + fbm(noise, u * f3 + ox3, v * f3) * warp * 3) * k1 + Math.cos(v * a2 + u * 0.5) * k2;
+          out[i++] = Math.cos(a); out[i++] = Math.sin(a);
+        }
+      }
+    }
+  }
+
+  // ---- scenes ------------------------------------------------------------------------------
+  function pickStyle(rand) {
+    var total = 0, i, r;
+    for (i = 0; i < STYLES.length; i++) total += STYLES[i].weight;
+    r = rand() * total;
+    for (i = 0; i < STYLES.length; i++) { r -= STYLES[i].weight; if (r <= 0) return STYLES[i]; }
+    return STYLES[0];
+  }
+
+  function newScene() {
+    var rand = mulberry32((Math.random() * 4294967296) >>> 0);
+    var noise = makeNoise(rand);
+    var pi;
+    do { pi = Math.floor(rand() * PALETTES.length); } while (pi === lastPalette);
+    lastPalette = pi;
+    var kinds = ['noise', 'vortex', 'waves'];
+    var kindA = kinds[Math.floor(rand() * 3)];
+    var kindB = rand() < 0.6 ? kindA : kinds[Math.floor(rand() * 3)];
+    buildField(rand, noise, kindA, fieldA);
+    buildField(rand, noise, kindB, fieldB);   // the current slowly morphs from A to B
+    var st = pickStyle(rand);
+    var minutes = USER_MINUTES > 0 ? USER_MINUTES : 1.5 + rand();
+    var pal = PALETTES[pi];
+    return {
+      label: pal.name + ' / ' + kindA + (kindB !== kindA ? '>' + kindB : '') + ' / ' + st.name,
+      pal: pal, style: st, noise: noise,
+      target: Math.min(MAXP, Math.round(st.base * (W * H) / (1920 * 1080))),
+      lw: between(rand, st.lw) * unit,
+      alpha: between(rand, st.alpha),
+      speed: between(rand, st.speed) * unit * 1.5,
+      lifeMin: st.life[0], lifeRange: st.life[1] - st.life[0],
+      colorFreq: 0.8 + rand() * 2.2, colorOff: rand() * 100,
+      dur: minutes * 60000
+    };
+  }
+
+  function spawn(i) {
+    var x = Math.random() * W, y = Math.random() * H, nc = sc.pal.c.length;
+    px[i] = ox[i] = x; py[i] = oy[i] = y;
+    life[i] = (sc.lifeMin + Math.random() * sc.lifeRange) | 0;
+    // Colour comes from a second noise map, so regions of the painting share a colour.
+    var t = sc.noise(x / H * sc.colorFreq + sc.colorOff, y / H * sc.colorFreq + sc.colorOff) * 0.9 + 0.5;
+    if (Math.random() < 0.08) t = Math.random();
+    col[i] = (clamp(t, 0, 0.999) * nc) | 0;
+  }
+
+  function beginScene(t) {
+    if (!sc) sc = newScene();
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = sc.pal.bg;
+    ctx.fillRect(0, 0, W, H);
+    for (var i = 0; i < MAXP; i++) life[i] = 0;
+    count = Math.max(50, Math.round(sc.target * perfFactor));
+    sceneStart = t; phase = 'draw'; slowSeconds = 0;
+  }
+
+  function startFade(t) {
+    if (needScaleDown && autoScale > 0.5) {
+      // Too slow even with few particles: drop the resolution and cut straight to the next painting.
+      needScaleDown = false;
+      autoScale = Math.max(0.5, autoScale * 0.75);
+      perfFactor = Math.max(perfFactor, 0.6);
+      setupCanvas();
+      sc = newScene();
+      beginScene(t);
+      return;
+    }
+    sc = newScene();           // safe to rebuild the fields now: nothing is drawn while fading
+    phase = 'fade'; fadeStart = t;
+  }
+
+  // ---- per frame ---------------------------------------------------------------------------
+  function step(n, m) {
+    var A = fieldA, B = fieldB, im = 1 - m, sp = sc.speed, i, j, x, y, vx, vy, len;
+    for (i = 0; i < n; i++) {
+      if (life[i] <= 0) { spawn(i); continue; }
+      x = px[i]; y = py[i]; ox[i] = x; oy[i] = y;
+      j = (((y / CELL) | 0) * GW + ((x / CELL) | 0)) * 2;
+      vx = A[j] * im + B[j] * m; vy = A[j + 1] * im + B[j + 1] * m;
+      len = Math.sqrt(vx * vx + vy * vy) + 1e-6;
+      x += vx / len * sp; y += vy / len * sp;
+      px[i] = x; py[i] = y;
+      if (x < 0 || y < 0 || x >= W || y >= H) life[i] = 0; else life[i]--;
+    }
+  }
+
+  function draw(n) {
+    var c, i, cols = sc.pal.c, dots = sc.style.name === 'dots', s = sc.lw, h = s / 2;
+    ctx.globalCompositeOperation = sc.style.comp;
+    ctx.globalAlpha = sc.alpha;
+    ctx.lineWidth = s;
+    for (c = 0; c < cols.length; c++) {
+      ctx.beginPath();
+      if (dots) {
+        for (i = 0; i < n; i++) if (col[i] === c) ctx.rect(px[i] - h, py[i] - h, s, s);
+        ctx.fillStyle = cols[c]; ctx.fill();
+      } else {
+        for (i = 0; i < n; i++) if (col[i] === c) { ctx.moveTo(ox[i], oy[i]); ctx.lineTo(px[i], py[i]); }
+        ctx.strokeStyle = cols[c]; ctx.stroke();
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  }
+
+  // Fewer particles when the TV can't keep up, more when it can.
+  function adapt(t, dt) {
+    adaptTimer += dt;
+    if (adaptTimer < 1000) return;
+    adaptTimer = 0;
+    if (phase !== 'draw' || t - sceneStart < 3000) return;   // building a scene causes one slow frame
+    if (avgDt > 24 && perfFactor > 0.2) perfFactor = Math.max(0.2, perfFactor * 0.85);
+    else if (avgDt < 18 && perfFactor < 1) perfFactor = Math.min(1, perfFactor * 1.05);
+    count = Math.max(50, Math.round(sc.target * perfFactor));
+    if (perfFactor <= 0.2 && avgDt > 28) { if (++slowSeconds > 10) needScaleDown = true; } else slowSeconds = 0;
+  }
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = lastT ? t - lastT : 16.7;
+    lastT = t;
+    if (dt > 0 && dt < 250) avgDt = avgDt * 0.95 + dt * 0.05;
+
+    if (phase === 'draw') {
+      var m = (t - sceneStart) / sc.dur;
+      if (m >= 1) startFade(t);
+      else { m = m * m * (3 - 2 * m); step(count, m); draw(count); }
+    } else {
+      ctx.globalAlpha = 0.07;
+      ctx.fillStyle = sc.pal.bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+      if (t - fadeStart > FADE_MS) beginScene(t);
+    }
+
+    adapt(t, dt);
+    if (DEBUG) {
+      debugTimer += dt;
+      if (debugTimer > 500) {
+        debugTimer = 0;
+        debugEl.textContent =
+          'fps ' + Math.round(1000 / avgDt) + '   particles ' + count + '   ' + W + 'x' + H +
+          '\n' + sc.label + (phase === 'fade' ? '   (fading)' : '   next in ' + Math.max(0, Math.round((sc.dur - (t - sceneStart)) / 1000)) + 's') +
+          '\nkeep awake: ' + wakeState;
+      }
+    }
+  }
+
+  // ---- keeping the TV awake ----------------------------------------------------------------
+  var videoKeepAwake = null;
+  function startVideoKeepAwake() {
+    // Fallback where the Wake Lock API is missing: a tiny, nearly invisible playing video, which
+    // Android browsers usually treat as "keep the screen on".
+    if (videoKeepAwake || !HTMLCanvasElement.prototype.captureStream) return;
+    var small = document.createElement('canvas');
+    small.width = small.height = 16;
+    var sctx = small.getContext('2d'), flip = false;
+    setInterval(function () { flip = !flip; sctx.fillStyle = flip ? '#010101' : '#020202'; sctx.fillRect(0, 0, 16, 16); }, 500);
+    var v = document.createElement('video');
+    v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.style.cssText = 'position:fixed;right:0;bottom:0;width:4px;height:4px;opacity:0.01;pointer-events:none';
+    v.srcObject = small.captureStream(2);
+    document.body.appendChild(v);
+    var p = v.play();
+    if (p && p.then) p.then(function () { wakeState = 'video fallback playing'; }, function () { wakeState = 'video fallback blocked (press OK)'; });
+    videoKeepAwake = v;
+  }
+
+  function requestWake() {
+    if ('wakeLock' in navigator && window.isSecureContext) {
+      navigator.wakeLock.request('screen').then(function (lock) {
+        wakeState = 'wake lock held';
+        lock.addEventListener('release', function () { wakeState = 'wake lock released'; });
+      }, function () {
+        wakeState = 'wake lock refused';
+        startVideoKeepAwake();
+      });
+    } else {
+      startVideoKeepAwake();
+    }
+    if (videoKeepAwake && videoKeepAwake.paused) {
+      var p = videoKeepAwake.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { lastT = 0; requestWake(); }
+  });
+
+  // ---- full screen and remote ------------------------------------------------------------
+  function hideHint() { hintEl.style.opacity = '0'; }
+
+  function goFull() {
+    var el = document.documentElement;
+    var isFull = document.fullscreenElement || document.webkitFullscreenElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!isFull && req) {
+      try { var r = req.call(el); if (r && r.catch) r.catch(function () {}); } catch (e) { /* not allowed here */ }
+    }
+    hideHint();
+    requestWake();
+  }
+
+  window.addEventListener('click', goFull);
+  window.addEventListener('keydown', function (e) {
+    var k = e.key, code = e.keyCode;
+    if (k === 'Enter' || k === ' ' || code === 13 || code === 23) { goFull(); e.preventDefault(); }
+    else if (k === 'ArrowRight' || code === 39) { if (phase === 'draw') startFade(performance.now()); e.preventDefault(); }
+  });
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      setupCanvas();
+      sc = newScene();
+      beginScene(performance.now());
+    }, 400);
+  });
+
+  // ---- start -------------------------------------------------------------------------------
+  if (DEBUG) debugEl.style.display = 'block';
+  setupCanvas();
+  sc = newScene();
+  beginScene(performance.now());
+  requestWake();
+  setTimeout(hideHint, 8000);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
