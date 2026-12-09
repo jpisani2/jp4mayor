@@ -13,7 +13,13 @@
     Glow            soft out-of-focus orbs of light drifting slowly
     Constellations  drifting stars that link up with faint lines when they come close
     Tides           layered rolling waves under a glowing moon
+    Real sky        the sky over the weather location right now: sun, moon (in its real phase), stars, dusk colours
+    Weather scene   the same sky with the real current weather: clouds, rain, snow, fog, lightning
+    Snowfall        soft snow at three depths, slowly piling up at the bottom
+    Rain on glass   drops gathering on a window and sliding down, over blurred city lights
     Shuffle         a different one with each new picture
+
+  Sun and moon positions, sunrise/sunset and night mode are calculated here, so they work without the internet.
 
   Remote / keyboard:  OK opens Settings (and goes full screen).  Arrows + OK change settings.
                       Back or Done closes it.  Right arrow (menu closed) = new picture.
@@ -22,8 +28,10 @@
   Address options:    ?debug  shows speed and details in a corner
                       ?scale=0.75  draws at a lower resolution (faster on a slow TV)
                       ?minutes=3  overrides "New picture every"
-                      ?clock=0  no clock, date or weather
-                      ?lat=42.42&lon=-83.30  weather for somewhere else (default ZIP 48240, Redford, MI)
+                      ?clock=0  no clock, date or weather text
+                      ?lat=42.42&lon=-83.30  weather and sky for somewhere else (default ZIP 48240, Redford, MI)
+                      ?skyhour=18.5  (testing) Real sky / Weather scene show this time of day today
+                      ?wxcode=73  (testing) Weather scene shows this weather code (61 rain, 73 snow, 45 fog, 95 storm)
 -->
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
@@ -46,53 +54,63 @@
     padding: 4px 8px; border-radius: 4px; white-space: pre; display: none; z-index: 5;
   }
 
-  /* Clock, date and weather: light weights, soft tinted off-white, a faint shadow so they read over bright strokes. */
+  /* Clock, date, weather and forecast: light weights, soft tinted off-white, a faint shadow for legibility. */
   #info {
-    position: fixed; bottom: 7vh; left: 5vw; color: #f4ece4; pointer-events: none;
-    font-family: Roboto, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    position: fixed; bottom: 6vh; left: 5vw; color: #f4ece4; pointer-events: none;
+    font-family: Roboto, "Segoe UI", "Helvetica Neue", system-ui, sans-serif; font-weight: 300;
     text-shadow: 0 0 1.6vh rgba(0, 0, 0, 0.55), 0 0.15vh 0.4vh rgba(0, 0, 0, 0.45);
     opacity: 0; transition: opacity 2s ease, color 3s ease;
   }
   #info.right { left: auto; right: 5vw; text-align: right; }
-  #time { font-size: 13vh; font-weight: 300; line-height: 1; letter-spacing: -0.01em; }
-  #ampm { font-size: 4vh; font-weight: 300; margin-left: 0.8vh; opacity: 0.7; letter-spacing: 0.08em; }
-  #date { font-size: 3.6vh; font-weight: 300; margin-top: 1.4vh; opacity: 0.85; letter-spacing: 0.03em; }
-  #weather { font-size: 3.2vh; font-weight: 300; margin-top: 1vh; opacity: 0.75; letter-spacing: 0.02em; display: none; }
-  #weather svg { width: 3.6vh; height: 3.6vh; vertical-align: -0.8vh; margin-right: 1vh; }
-  #weather .lo { opacity: 0.7; }
+  #time { font-size: 13vh; line-height: 1; letter-spacing: -0.01em; }
+  #ampm { font-size: 4vh; margin-left: 0.8vh; opacity: 0.7; letter-spacing: 0.08em; }
+  #date { font-size: 3.6vh; margin-top: 1.4vh; opacity: 0.85; letter-spacing: 0.03em; }
+  #weather, #suntimes { font-size: 3.2vh; margin-top: 1vh; opacity: 0.78; letter-spacing: 0.02em; display: none; }
+  #suntimes { font-size: 2.5vh; opacity: 0.62; }
+  #weather svg, #suntimes svg { width: 3.6vh; height: 3.6vh; vertical-align: -0.8vh; margin-right: 1vh; }
+  #suntimes svg { width: 2.8vh; height: 2.8vh; vertical-align: -0.6vh; margin-right: 0.6vh; }
+  #suntimes .gap { display: inline-block; width: 2.4vw; }
+  .lo { opacity: 0.65; }
+  .strip { display: none; margin-top: 1.8vh; }
+  #info.right .strip { justify-content: flex-end; }
+  .cell { text-align: center; margin-right: 2.4vw; min-width: 5.4vw; }
+  #info.right .cell { margin-right: 0; margin-left: 2.4vw; }
+  .cell .cl { font-size: 2vh; opacity: 0.62; letter-spacing: 0.03em; }
+  .cell svg { width: 3.4vh; height: 3.4vh; margin: 0.5vh 0 0.2vh; }
+  .cell .ct { font-size: 2.5vh; }
+  .cell .cp { font-size: 1.7vh; opacity: 0.55; min-height: 2vh; }
 
   /* Settings panel: solid translucent card (no blur, which is expensive on a TV), big targets for a remote. */
   #menu {
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: 84vw; max-width: 1100px; max-height: 92vh; overflow: hidden; box-sizing: border-box;
-    padding: 3vh 3.2vw 2.4vh; border-radius: 2.6vh; background: rgba(14, 16, 22, 0.9);
+    width: 90vw; max-width: 1200px; max-height: 94vh; overflow: hidden; box-sizing: border-box;
+    padding: 2.6vh 3vw 2vh; border-radius: 2.6vh; background: rgba(14, 16, 22, 0.9);
     box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.5); color: #efe7df;
     font-family: Roboto, "Segoe UI", "Helvetica Neue", system-ui, sans-serif; font-weight: 300;
     opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; z-index: 10;
   }
   #menu.open { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
-  .mtitle { font-size: 4.2vh; margin-bottom: 1.2vh; letter-spacing: 0.02em; }
-  .mrow { display: flex; align-items: flex-start; padding: 0.9vh 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-  .mrow:first-child { border-top: 0; }
-  .mlabel { flex: 0 0 21%; font-size: 2.6vh; opacity: 0.65; padding-top: 1.3vh; }
+  .mhead { display: flex; align-items: center; margin-bottom: 0.6vh; }
+  .mtitle { font-size: 4vh; letter-spacing: 0.02em; flex: 1; }
+  .mrow { display: flex; align-items: flex-start; padding: 0.7vh 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .mlabel { flex: 0 0 17%; font-size: 2.4vh; opacity: 0.65; padding-top: 1.1vh; }
   .mopts { flex: 1; display: flex; flex-wrap: wrap; }
-  .mrow.actions { border-top: 0; padding-top: 1.6vh; }
-  .mrow.actions .mopts { justify-content: flex-end; }
   .mbtn {
-    font: inherit; font-size: 2.6vh; color: inherit; background: rgba(255, 255, 255, 0.06);
-    border: 0.3vh solid transparent; border-radius: 99px; padding: 0.9vh 1.5vw; margin: 0.5vh 0.8vw 0.5vh 0;
+    font: inherit; font-size: 2.4vh; color: inherit; background: rgba(255, 255, 255, 0.06);
+    border: 0.3vh solid transparent; border-radius: 99px; padding: 0.7vh 1.3vw; margin: 0.4vh 0.7vw 0.4vh 0;
     cursor: pointer; outline: none; display: inline-flex; align-items: center; letter-spacing: 0.02em;
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
+  .mhead .mbtn { margin: 0 0 0 0.7vw; }
   .mbtn.on { background: rgba(244, 230, 214, 0.22); color: #fff8f0; }
   .mbtn:focus { border-color: rgba(255, 244, 232, 0.85); transform: scale(1.06); }
-  .mbtn .dot { width: 2vh; height: 2vh; border-radius: 50%; margin-right: 0.7vw; display: inline-block; }
+  .mbtn .dot { width: 1.9vh; height: 1.9vh; border-radius: 50%; margin-right: 0.6vw; display: inline-block; }
   .mbtn.tog::before {
-    content: ''; width: 1.5vh; height: 1.5vh; border-radius: 50%; border: 0.25vh solid currentColor;
-    margin-right: 0.7vw; opacity: 0.6; box-sizing: border-box;
+    content: ''; width: 1.4vh; height: 1.4vh; border-radius: 50%; border: 0.25vh solid currentColor;
+    margin-right: 0.6vw; opacity: 0.6; box-sizing: border-box;
   }
   .mbtn.tog.on::before { background: currentColor; opacity: 1; }
-  .mfoot { font-size: 2vh; opacity: 0.45; margin-top: 0.6vh; }
+  .mfoot { font-size: 1.9vh; opacity: 0.45; margin-top: 0.8vh; }
 </style>
 </head>
 <body>
@@ -103,11 +121,14 @@
   <div id="timeRow"><span id="time"></span><span id="ampm"></span></div>
   <div id="date"></div>
   <div id="weather"></div>
+  <div id="suntimes"></div>
+  <div id="hours" class="strip"></div>
+  <div id="days" class="strip"></div>
 </div>
 <div id="menu" role="dialog" aria-label="Settings">
-  <div class="mtitle">Settings</div>
+  <div class="mhead"><div class="mtitle">Settings</div><div id="mactions"></div></div>
   <div id="rows"></div>
-  <div class="mfoot">Arrows to move, OK to choose, Back to close</div>
+  <div class="mfoot">Arrows to move, OK to choose, Back to close. Real sky and Weather scene use the real sky's colours.</div>
 </div>
 <script>
 (function () {
@@ -121,9 +142,15 @@
   var URL_NO_CLOCK = params.get('clock') === '0';
   var LAT = parseFloat(params.get('lat')) || 42.42;    // ZIP 48240, Redford, MI
   var LON = parseFloat(params.get('lon')) || -83.30;
+  var SKY_HOUR = params.has('skyhour') ? parseFloat(params.get('skyhour')) : null;
+  var WX_CODE = params.has('wxcode') ? parseInt(params.get('wxcode'), 10) : null;   // testing: pretend weather
+  var LOADED = Date.now();
 
   var STORE_KEY = 'drift-screensaver-settings';
-  var DEFAULTS = { saver: 'drift', color: 'any', time: true, date: true, weather: true, period: 2, bright: 1 };
+  var DEFAULTS = {
+    saver: 'drift', color: 'any', time: true, date: true, weather: true, hours: true, days: true, sun: true,
+    period: 2, bright: 1, night: 'off'
+  };
   var settings = loadSettings();
 
   function loadSettings() {
@@ -135,12 +162,10 @@
   function saveSettings() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch (e) { /* private mode: keep for this visit */ }
   }
-  function showTime() { return settings.time && !URL_NO_CLOCK; }
-  function showDate() { return settings.date && !URL_NO_CLOCK; }
-  function showWeather() { return settings.weather && !URL_NO_CLOCK; }
+  function shown(key) { return !!settings[key] && !URL_NO_CLOCK; }
   function periodMs() { return (URL_MINUTES > 0 ? URL_MINUTES : settings.period) * 60000; }
 
-  var TAU = Math.PI * 2;
+  var TAU = Math.PI * 2, RAD = Math.PI / 180;
   var FADE_MS = 2200;
   var MAXP = 8000;
 
@@ -198,6 +223,7 @@
     var x = hexRgb(a), y = hexRgb(b);
     return rgbHex([Math.round(x[0] + (y[0] - x[0]) * k), Math.round(x[1] + (y[1] - x[1]) * k), Math.round(x[2] + (y[2] - x[2]) * k)]);
   }
+  function greyOf(hex) { var c = hexRgb(hex), l = Math.round(lum(c)); return rgbHex([l, l, Math.min(255, l + 6)]); }
   function rgba(hex, a) { var c = hexRgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   function hsl(h, s, l) {
     h = (((h % 360) + 360) % 360) / 360; s = clamp(s, 0, 100) / 100; l = clamp(l, 0, 100) / 100;
@@ -238,6 +264,7 @@
     { id: 'purple', name: 'Purple', hue: 272 },
     { id: 'silver', name: 'Silver', hue: 215, mono: true, sw: 'linear-gradient(135deg, #eceef2, #8a9099)' }
   ];
+  var NIGHT_COLOR = { id: 'night', name: 'Night amber', hue: 30, soft: true };
   function colorById(id) {
     for (var i = 0; i < COLORS.length; i++) if (COLORS[i].id === id) return COLORS[i];
     return COLORS[0];
@@ -245,7 +272,7 @@
 
   var lastPalette = -1;
   function makePalette(rand) {
-    var col = colorById(settings.color);
+    var col = nightOn ? NIGHT_COLOR : colorById(settings.color);
     if (col.hue === undefined) {
       var pi;
       do { pi = Math.floor(rand() * PALETTES.length); } while (pi === lastPalette);
@@ -255,7 +282,7 @@
     // Four shades around the chosen hue, jittered a little so pictures still differ.
     var h = col.hue + (rand() - 0.5) * 14;
     function j() { return (rand() - 0.5) * 10; }
-    function s(v) { return col.mono ? 3 + rand() * 6 : v; }
+    function s(v) { return col.mono ? 3 + rand() * 6 : col.soft ? v * 0.75 : v; }
     return {
       name: col.name,
       bg: hsl(h, s(42), 5 + rand() * 2),
@@ -264,7 +291,7 @@
     };
   }
 
-  // A soft round sprite (drawn once per picture, then stamped with drawImage, which is cheap).
+  // A soft round sprite (drawn once, then stamped with drawImage, which is cheap).
   function makeSprite(hex, size, stops) {
     var c = document.createElement('canvas'), r = size / 2, g, gr, i;
     c.width = c.height = size;
@@ -288,6 +315,59 @@
     return c;
   }
 
+  // ==== sun and moon (low-precision astronomy, good to a fraction of a degree) =================
+  function skyNow() {
+    if (SKY_HOUR === null || isNaN(SKY_HOUR)) return Date.now();
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d.getTime() + SKY_HOUR * 3600000 + (Date.now() - LOADED);
+  }
+  function daysJ2000(ms) { return ms / 86400000 - 10957.5; }
+  var OBLIQ = 23.4397 * RAD;
+  function sunRaDec(d) {
+    var g = (357.529 + 0.98560028 * d) * RAD;
+    var L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * RAD;
+    return { ra: Math.atan2(Math.cos(OBLIQ) * Math.sin(L), Math.cos(L)), dec: Math.asin(Math.sin(OBLIQ) * Math.sin(L)) };
+  }
+  function moonRaDec(d) {
+    var L = (218.316 + 13.176396 * d) * RAD, M = (134.963 + 13.064993 * d) * RAD, F = (93.272 + 13.229350 * d) * RAD;
+    var l = L + 6.289 * RAD * Math.sin(M), b = 5.128 * RAD * Math.sin(F);
+    return {
+      ra: Math.atan2(Math.sin(l) * Math.cos(OBLIQ) - Math.tan(b) * Math.sin(OBLIQ), Math.cos(l)),
+      dec: Math.asin(Math.sin(b) * Math.cos(OBLIQ) + Math.cos(b) * Math.sin(OBLIQ) * Math.sin(l)),
+      dist: 385001 - 20905 * Math.cos(M)
+    };
+  }
+  // Altitude above the horizon and azimuth (degrees from north, clockwise) for the weather location.
+  function altAz(ra, dec, d) {
+    var lst = (280.46061837 + 360.98564736629 * d + LON) * RAD, h = lst - ra, phi = LAT * RAD;
+    var alt = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(h));
+    var az = Math.atan2(-Math.sin(h), Math.tan(dec) * Math.cos(phi) - Math.sin(phi) * Math.cos(h));
+    return { alt: alt / RAD, az: ((az / RAD) + 360) % 360 };
+  }
+  function sunPosition(ms) { var d = daysJ2000(ms), s = sunRaDec(d); return altAz(s.ra, s.dec, d); }
+  function moonPosition(ms) {
+    var d = daysJ2000(ms), s = sunRaDec(d), m = moonRaDec(d), p = altAz(m.ra, m.dec, d), sd = 149598000;
+    var phi = Math.acos(Math.sin(s.dec) * Math.sin(m.dec) + Math.cos(s.dec) * Math.cos(m.dec) * Math.cos(s.ra - m.ra));
+    var inc = Math.atan2(sd * Math.sin(phi), m.dist - sd * Math.cos(phi));
+    var ang = Math.atan2(Math.cos(s.dec) * Math.sin(s.ra - m.ra),
+      Math.sin(s.dec) * Math.cos(m.dec) - Math.cos(s.dec) * Math.sin(m.dec) * Math.cos(s.ra - m.ra));
+    p.phase = 0.5 + 0.5 * inc * (ang < 0 ? -1 : 1) / Math.PI;   // 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter
+    return p;
+  }
+  // Sunrise and sunset for a local day (sun's upper edge on the horizon, with refraction).
+  function sunTimes(day) {
+    var start = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
+    var prev = sunPosition(start).alt + 0.833, rise = null, set = null, m, t, a;
+    for (m = 2; m <= 1440; m += 2) {
+      t = start + m * 60000; a = sunPosition(t).alt + 0.833;
+      if (prev < 0 && a >= 0 && !rise) rise = new Date(t - 120000 * a / (a - prev));
+      if (prev >= 0 && a < 0 && !set) set = new Date(t - 120000 * a / (a - prev));
+      prev = a;
+    }
+    return { rise: rise, set: set };
+  }
+
   // ==== canvas =================================================================================
   var W = 0, H = 0, unit = 1, curRes = 0;
   var autoScale = 1, perf = 1;          // perf: 0.2..1, how many particles/objects the TV can afford
@@ -301,6 +381,65 @@
     canvas.width = W; canvas.height = H;
     unit = Math.min(W / 1920, H / 1080);
     curRes = res;
+  }
+
+  // ==== shared effects: snow and rain ===========================================================
+  function makeSnow(n, color, rnd) {
+    var sprite = makeSprite(color, 32, [[0, 1], [0.35, 0.85], [1, 0]]), flakes = [], i;
+    function reset(p, anywhere) {
+      var z = rnd();
+      p.z = z; p.x = rnd() * W; p.y = anywhere ? rnd() * H : -10 * unit;
+      p.r = (1.2 + z * z * 4.5) * unit * 2;
+      p.vy = (0.035 + z * 0.065) * H;
+      p.sw = (5 + rnd() * 15) * unit * 2; p.sf = (0.2 + rnd() * 0.5) * TAU / 1000; p.ph = rnd() * TAU;
+      p.dx = p.x;
+      return p;
+    }
+    for (i = 0; i < n; i++) flakes.push(reset({}, true));
+    return {
+      // land(p) may return true when a flake settles (then it starts again at the top).
+      update: function (k, t, land) {
+        for (var i = 0; i < flakes.length; i++) {
+          var p = flakes[i];
+          p.y += p.vy * k;
+          p.dx = p.x + Math.sin(t * p.sf + p.ph) * p.sw;
+          if ((land && land(p)) || p.y > H + p.r) reset(p, false);
+        }
+      },
+      draw: function (zMin, zMax) {
+        for (var i = 0; i < flakes.length; i++) {
+          var p = flakes[i];
+          if (p.z < zMin || p.z >= zMax) continue;
+          ctx.globalAlpha = 0.45 + 0.55 * p.z;
+          ctx.drawImage(sprite, p.dx - p.r, p.y - p.r, p.r * 2, p.r * 2);
+        }
+        ctx.globalAlpha = 1;
+      }
+    };
+  }
+
+  function makeRain(n, rnd, color, alpha) {
+    var drops = [], wind = (rnd() - 0.5) * 0.3, i;
+    for (i = 0; i < n; i++) drops.push({ x: rnd() * W, y: rnd() * H, len: H * (0.02 + rnd() * 0.04), sp: H * (1.0 + rnd() * 0.8) });
+    return {
+      update: function (k) {
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+          d.y += d.sp * k; d.x += d.sp * wind * k;
+          if (d.y - d.len > H) { d.y = -rnd() * H * 0.2; d.x = rnd() * W * 1.2 - W * 0.1; }
+        }
+      },
+      draw: function () {
+        ctx.beginPath();
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+          ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.len * wind, d.y - d.len);
+        }
+        ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = Math.max(1, 1.4 * unit);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    };
   }
 
   // ==== screensaver: Drift =====================================================================
@@ -470,7 +609,6 @@
       start: function (pal, rand) {
         var i, k, big = makeSprite(pal.c[1], 128, [[0, 1], [1, 0]]);
         bg = makeBackdrop(mix(pal.bg, pal.c[1], 0.08), pal.bg, function (g) {
-          // A few huge, very faint glows give the background depth.
           g.globalCompositeOperation = 'lighter';
           for (k = 0; k < 3; k++) {
             var r = H * (0.5 + rand() * 0.5);
@@ -496,7 +634,7 @@
             bf: (0.03 + rand() * 0.08) * TAU / 1000, ph: rand() * TAU
           });
         }
-        orbs.sort(function (p, q) { return p.z - q.z; });   // far ones first
+        orbs.sort(function (p, q) { return p.z - q.z; });
       },
       frame: function (t, dt) {
         var k = dt / 1000, i, o, m, x, y;
@@ -530,7 +668,6 @@
       start: function (pal, rand) {
         var i, n;
         bg = makeBackdrop(pal.bg, mix(pal.bg, pal.c[0], 0.14), function (g) {
-          // Faint fixed stars, drawn once.
           var count = Math.round(260 * W * H / (1440 * 810)), sz = Math.max(1, Math.round(unit * 1.4));
           for (var k = 0; k < count; k++) {
             g.globalAlpha = 0.08 + rand() * 0.45;
@@ -567,7 +704,6 @@
           if (p.x < 0) { p.x = 0; p.vx = -p.vx; } else if (p.x > W) { p.x = W; p.vx = -p.vx; }
           if (p.y < 0) { p.y = 0; p.vy = -p.vy; } else if (p.y > H) { p.y = H; p.vy = -p.vy; }
         }
-        // Lines between near neighbours, sorted into three strengths so they take three strokes in all.
         for (i = 0; i < n; i++) {
           p = pts[i];
           for (j = i + 1; j < n; j++) {
@@ -672,8 +808,506 @@
     };
   })();
 
-  var SAVERS = { drift: Drift, glow: Glow, stars: Stars, tides: Tides };
-  var SAVER_IDS = ['drift', 'glow', 'stars', 'tides'];
+  // ==== screensavers: Real sky and Weather scene ===============================================
+  // Looking south over a quiet hilly horizon: east on the left, west on the right. The sky colour comes
+  // from the sun's real altitude; the sun, moon and stars sit where they really are (within the view).
+  // Weather scene adds the real current weather: cloud cover, rain, snow, fog, lightning.
+  var SKY_KEYS = [   // sun altitude, top, middle, horizon
+    [-90, '#02040a', '#04070f', '#070b16'],
+    [-18, '#03050c', '#060a16', '#0b1122'],
+    [-12, '#050a1a', '#0b1430', '#1b2244'],
+    [-6,  '#0a1430', '#1f2a52', '#4b3c62'],
+    [-2,  '#16264d', '#3f4f86', '#c26a5e'],
+    [2,   '#2b4a86', '#6a83b8', '#efa46a'],
+    [8,   '#3a68ae', '#7fa6d6', '#f0cfa2'],
+    [20,  '#3a73c0', '#7fb0e0', '#bcdaf2'],
+    [90,  '#2c64b2', '#6ea3da', '#a9d0f0']
+  ];
+  function skyColors(alt) {
+    var i = 0;
+    while (i < SKY_KEYS.length - 2 && alt > SKY_KEYS[i + 1][0]) i++;
+    var a = SKY_KEYS[i], b = SKY_KEYS[i + 1], k = clamp((alt - a[0]) / (b[0] - a[0]), 0, 1);
+    return { top: mix(a[1], b[1], k), mid: mix(a[2], b[2], k), horizon: mix(a[3], b[3], k) };
+  }
+
+  function weatherKind(code) {
+    if (code === null || code === undefined) return { kind: 'partly', amount: 0.5 };
+    if (code >= 95) return { kind: 'storm', amount: 1.2 };
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { kind: 'snow', amount: code === 75 || code === 86 ? 1.3 : code === 71 ? 0.6 : 0.9 };
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+      return { kind: 'rain', amount: code <= 57 ? 0.4 : (code === 65 || code === 82) ? 1.3 : (code === 63 || code === 81) ? 1 : 0.7 };
+    }
+    if (code === 45 || code === 48) return { kind: 'fog', amount: 1 };
+    if (code === 3) return { kind: 'overcast', amount: 1 };
+    if (code === 2) return { kind: 'partly', amount: 0.5 };
+    return { kind: 'clear', amount: 0 };
+  }
+
+  function makeSky(weatherMode) {
+    var back = null, bctx = null, stars = [], farHills = [], nearHills = [], trees = [], lights = [];
+    var clouds = [], cloudBases = [], cloudTinted = [], sunGlow = null, sunDisc = null, moonGlow = null, moonCanvas = null;
+    var rain = null, snow = null, fog = [], fogSprite = null, flash = 0, nextFlash = 0, shoot = null, nextShoot = 0;
+    var lastSky = -1e9, lastWxAt = -1, horizonY = 0, wk = { kind: 'clear', amount: 0 }, cover = 0, sunAlt = 0, moonPhase = -1;
+    var rnd = Math.random, K = 48;
+
+    function xOfAz(az) { return (az - 90) / 180 * W; }
+    function yOfAlt(alt) { return horizonY - clamp(alt, -12, 65) / 65 * (horizonY - H * 0.06); }
+
+    function makeCloudBase(r) {
+      var c = document.createElement('canvas'), g = c.getContext('2d'), i, b = makeSprite('#ffffff', 64, [[0, 0.9], [0.6, 0.55], [1, 0]]);
+      c.width = 256; c.height = 112;
+      // Every puff stays inside the canvas, so no cloud gets a straight cut edge.
+      for (i = 0; i < 9; i++) {
+        var w = 50 + r() * 60, h = w * 0.75, x = w / 2 + 2 + r() * (252 - w), y = 60 + r() * 12 - (i < 3 ? 10 : 0);
+        y = clamp(y, h / 2 + 1, 111 - h / 2);
+        g.globalAlpha = 0.55 + r() * 0.4;
+        g.drawImage(b, x - w / 2, y - h / 2, w, h);
+      }
+      return c;
+    }
+    function tintCloud(base, color) {
+      var c = document.createElement('canvas'), g = c.getContext('2d');
+      c.width = base.width; c.height = base.height;
+      g.drawImage(base, 0, 0);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = color;
+      g.fillRect(0, 0, c.width, c.height);
+      return c;
+    }
+    function drawMoon(phase, color) {
+      var s = 64, r = 28, c = moonCanvas || document.createElement('canvas'), g, k = Math.cos(TAU * phase);
+      c.width = c.height = s;
+      g = c.getContext('2d');
+      g.clearRect(0, 0, s, s);
+      g.fillStyle = color;
+      g.globalAlpha = 0.12;                 // the dark part, faintly lit by earthshine
+      g.beginPath(); g.arc(32, 32, r, 0, TAU); g.fill();
+      g.globalAlpha = 1;
+      g.save();
+      g.translate(32, 32);
+      if (phase > 0.5) g.scale(-1, 1);       // waning: lit on the left
+      g.beginPath();
+      g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);
+      g.ellipse(0, 0, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, k > 0);
+      g.fill();
+      g.restore();
+      moonCanvas = c;
+    }
+
+    function hillLine(base, amp, r) {
+      var pts = [], i, a1 = 1 + r() * 2, a2 = 3 + r() * 4, p1 = r() * TAU, p2 = r() * TAU;
+      for (i = 0; i <= K; i++) {
+        var x = i / K;
+        pts.push(base + (Math.sin(x * a1 * TAU + p1) * 0.65 + Math.sin(x * a2 * TAU + p2) * 0.35) * amp);
+      }
+      return pts;
+    }
+    function fillHills(g, pts, color) {
+      g.beginPath();
+      g.moveTo(0, H);
+      for (var i = 0; i <= K; i++) g.lineTo(i / K * W, pts[i]);
+      g.lineTo(W, H);
+      g.closePath();
+      g.fillStyle = color;
+      g.fill();
+    }
+    function hillY(pts, x) {
+      var f = clamp(x / W, 0, 1) * K, i = Math.min(K - 1, Math.floor(f));
+      return pts[i] + (pts[i + 1] - pts[i]) * (f - i);
+    }
+
+    // Reads the current weather (Weather scene) and sets up clouds and precipitation to match.
+    function setupWeather() {
+      var cur = wx && wx.cur, fake = WX_CODE !== null && !isNaN(WX_CODE);
+      wk = weatherMode ? weatherKind(fake ? WX_CODE : cur ? cur.code : null) : { kind: 'fair', amount: 0 };
+      cover = weatherMode ? (!fake && cur && cur.cloud !== null && cur.cloud !== undefined ? cur.cloud / 100 :
+        ({ clear: 0.1, partly: 0.45, overcast: 1, fog: 0.9, rain: 0.95, snow: 0.95, storm: 1 })[wk.kind]) : 0.15;
+      lastWxAt = wx ? wx.at : 0;
+      var n = weatherMode ? Math.round(2 + cover * 11) : 4, i;
+      clouds = [];
+      for (i = 0; i < n; i++) {
+        var w = H * (0.35 + rnd() * 0.5) * (1 + cover * 0.6);
+        clouds.push({
+          x: rnd() * (W + w) - w, y: H * 0.04 + rnd() * (horizonY - H * 0.2), w: w, h: w * 0.44,
+          sp: (5 + rnd() * 9) * unit, a: 0.45 + rnd() * 0.45, s: i % cloudBases.length
+        });
+      }
+      clouds.sort(function (p, q) { return p.w - q.w; });
+      rain = snow = null; fog = [];
+      var amt = wk.amount;
+      if (wk.kind === 'rain' || wk.kind === 'storm') rain = makeRain(Math.round(230 * amt * Math.max(perf, 0.4)), rnd, '#c8d4e6', 0.28);
+      if (wk.kind === 'snow') snow = makeSnow(Math.round(240 * amt * Math.max(perf, 0.4)), '#ffffff', rnd);
+      if (wk.kind === 'fog') {
+        for (i = 0; i < 5; i++) {
+          fog.push({ x: rnd() * W, y: horizonY - H * (0.1 - i * 0.05), w: W * (0.9 + rnd() * 0.6), h: H * (0.2 + rnd() * 0.15),
+            sp: (4 + rnd() * 8) * unit * (rnd() < 0.5 ? -1 : 1), a: 0.14 + rnd() * 0.12 });
+        }
+      }
+      nextFlash = performance.now() + 4000 + rnd() * 8000;
+      lastSky = -1e9;     // redraw the sky now
+    }
+
+    // Redraws the sky backdrop: every 30 seconds is plenty, the sun moves slowly.
+    function drawSky(t) {
+      var ms = skyNow(), sun = sunPosition(ms), moon = moonPosition(ms), g = bctx, i;
+      sunAlt = sun.alt;
+      var col = skyColors(sun.alt), dim = weatherMode ? cover : 0;
+      if (dim > 0) {
+        var grey = dim * 0.75;
+        col.top = mix(col.top, greyOf(col.top), grey);
+        col.mid = mix(col.mid, greyOf(col.mid), grey);
+        col.horizon = mix(col.horizon, greyOf(col.horizon), grey);
+        if (wk.kind === 'rain' || wk.kind === 'storm' || wk.kind === 'snow') {
+          col.top = mix(col.top, '#000000', 0.25); col.mid = mix(col.mid, '#000000', 0.2);
+        }
+      }
+      var gr = g.createLinearGradient(0, 0, 0, horizonY);
+      gr.addColorStop(0, col.top); gr.addColorStop(0.55, col.mid); gr.addColorStop(1, col.horizon);
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      g.fillStyle = gr; g.fillRect(0, 0, W, horizonY + 1);
+      g.fillStyle = col.horizon; g.fillRect(0, horizonY, W, H - horizonY);
+
+      // Stars, fading in through twilight and behind clouds.
+      var starA = clamp((-sun.alt - 4) / 10, 0, 1) * (1 - cover * 0.9);
+      if (starA > 0.01) {
+        g.fillStyle = '#ffffff';
+        for (i = 0; i < stars.length; i++) {
+          g.globalAlpha = stars[i].a * starA;
+          g.fillRect(stars[i].x, stars[i].y, stars[i].s, stars[i].s);
+        }
+        g.globalAlpha = 1;
+      }
+
+      g.globalCompositeOperation = 'lighter';
+      // The sun's glow (also below the horizon at dusk), then the disc.
+      if (sun.alt > -12) {
+        var sx = xOfAz(sun.az), sy = yOfAlt(sun.alt);
+        var ga = clamp((sun.alt + 12) / 12, 0, 1) * (1 - cover * 0.7) * 0.85, gr2 = H * (0.45 + clamp(-sun.alt, 0, 10) * 0.03);
+        g.globalAlpha = ga;
+        g.drawImage(sunGlow, sx - gr2 * 1.6, sy - gr2, gr2 * 3.2, gr2 * 2);
+        if (sun.alt > -1 && sx > -H && sx < W + H) {
+          var sr = H * 0.07;
+          g.globalAlpha = 1 - cover * 0.85;
+          g.drawImage(sunDisc, sx - sr, sy - sr, sr * 2, sr * 2);
+        }
+      }
+      // The moon, in its real phase; faint by day.
+      if (moon.alt > -1) {
+        var mx = xOfAz(moon.az), my = yOfAlt(moon.alt), mr = H * 0.035;
+        if (mx > -mr * 3 && mx < W + mr * 3) {
+          if (Math.abs(moon.phase - moonPhase) > 0.005) { drawMoon(moon.phase, '#f4efe2'); moonPhase = moon.phase; }
+          var ma = (sun.alt < -4 ? 1 : 0.35) * (1 - cover * 0.85);
+          g.globalAlpha = ma * 0.5 * (1 - Math.abs(moon.phase - 0.5) * 1.4);
+          g.drawImage(moonGlow, mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
+          g.globalCompositeOperation = 'source-over';
+          g.globalAlpha = ma;
+          g.drawImage(moonCanvas, mx - mr * 32 / 28, my - mr * 32 / 28, mr * 64 / 28, mr * 64 / 28);
+        }
+      }
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+
+      // Hills, trees and (after dark) a few warm windows.
+      var far = mix(mix(col.horizon, col.mid, 0.5), '#000000', 0.55), near = mix(col.mid, '#000000', 0.84);
+      fillHills(g, farHills, far);
+      fillHills(g, nearHills, near);
+      g.fillStyle = near;
+      g.beginPath();
+      for (i = 0; i < trees.length; i++) {
+        var tr = trees[i], ty = hillY(nearHills, tr.x) + 2;
+        g.moveTo(tr.x - tr.w, ty); g.lineTo(tr.x, ty - tr.h); g.lineTo(tr.x + tr.w, ty); g.closePath();
+      }
+      g.fill();
+      if (sun.alt < -3) {
+        g.fillStyle = '#ffcf8a';
+        g.globalAlpha = clamp((-sun.alt - 3) / 6, 0, 1) * 0.85;
+        for (i = 0; i < lights.length; i++) {
+          var lx = lights[i].x, ly = hillY(nearHills, lx) + lights[i].d;
+          g.fillRect(lx, ly, lights[i].s, lights[i].s * 0.8);
+        }
+        g.globalAlpha = 1;
+      }
+
+      // Clouds take the sky's light: white by day, pink at sunset, grey-blue at night.
+      var tint = sun.alt > 6 ? mix('#ffffff', col.horizon, 0.12) : sun.alt > -6 ? mix(col.horizon, '#ffffff', 0.35) : mix(col.mid, '#c8d0e0', 0.18);
+      if (cover > 0.6) tint = mix(tint, greyOf(tint), 0.6);
+      if (wk.kind === 'storm') tint = mix(tint, '#454b57', 0.6);
+      else if (wk.kind === 'rain') tint = mix(tint, '#5b626e', 0.45);
+      cloudTinted = [];
+      for (i = 0; i < cloudBases.length; i++) cloudTinted.push(tintCloud(cloudBases[i], tint));
+      lastSky = t;
+    }
+
+    return {
+      id: weatherMode ? 'weather' : 'sky', name: weatherMode ? 'Weather scene' : 'Real sky', res: 0.5, ownColors: true,
+      start: function (pal, rand) {
+        var i;
+        rnd = rand;
+        horizonY = H * 0.8;
+        back = document.createElement('canvas'); back.width = W; back.height = H; bctx = back.getContext('2d');
+        stars = [];
+        for (i = 0; i < 260; i++) stars.push({ x: rand() * W, y: rand() * horizonY, a: 0.15 + rand() * 0.75, s: rand() < 0.9 ? Math.max(1, unit * 2) : Math.max(1.5, unit * 3.5) });
+        farHills = hillLine(horizonY + H * 0.01, H * 0.025, rand);
+        nearHills = hillLine(H * 0.885, H * 0.035, rand);
+        trees = []; lights = [];
+        for (i = 0; i < 46; i++) trees.push({ x: rand() * W, h: H * (0.02 + rand() * 0.035), w: H * (0.006 + rand() * 0.006) });
+        for (i = 0; i < 7; i++) lights.push({ x: rand() * W, d: H * (0.02 + rand() * 0.05), s: Math.max(1.5, unit * 4) });
+        cloudBases = [makeCloudBase(rand), makeCloudBase(rand), makeCloudBase(rand)];
+        sunGlow = makeSprite('#ffb27a', 128, [[0, 0.75], [0.25, 0.35], [0.6, 0.1], [1, 0]]);
+        sunDisc = makeSprite('#fff6dc', 128, [[0, 1], [0.32, 1], [0.38, 0.35], [0.6, 0.08], [1, 0]]);
+        moonGlow = makeSprite('#e8ecf6', 128, [[0, 0.6], [0.3, 0.15], [1, 0]]);
+        fogSprite = makeSprite('#dfe3ea', 128, [[0, 0.9], [0.5, 0.45], [1, 0]]);
+        moonPhase = -1;
+        shoot = null; nextShoot = performance.now() + 15000 + rand() * 30000;
+        setupWeather();
+      },
+      frame: function (t, dt) {
+        var k = dt / 1000, i, c;
+        if (weatherMode && wx && wx.at !== lastWxAt) setupWeather();   // new weather came in
+        if (t - lastSky > 30000) drawSky(t);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(back, 0, 0);
+
+        var night = sunAlt < -6, ca = night ? 0.55 : 1;
+        for (i = 0; i < clouds.length; i++) {
+          c = clouds[i];
+          c.x += c.sp * k;
+          if (c.x > W) { c.x = -c.w - rnd() * W * 0.2; c.y = H * 0.04 + rnd() * (horizonY - H * 0.2); }
+          ctx.globalAlpha = c.a * ca;
+          ctx.drawImage(cloudTinted[c.s], c.x, c.y, c.w, c.h);
+        }
+        ctx.globalAlpha = 1;
+
+        // A shooting star now and then on a clear night.
+        if (night && cover < 0.4) {
+          if (!shoot && t > nextShoot) {
+            var a = (0.15 + rnd() * 0.25) * Math.PI;
+            shoot = { x: W * (0.1 + rnd() * 0.8), y: H * (0.05 + rnd() * 0.3), vx: Math.cos(a) * H * 0.9 * (rnd() < 0.5 ? -1 : 1), vy: Math.sin(a) * H * 0.9, life: 0 };
+            nextShoot = t + 25000 + rnd() * 50000;
+          }
+          if (shoot) {
+            shoot.life += k; shoot.x += shoot.vx * k; shoot.y += shoot.vy * k;
+            var la = Math.sin(clamp(shoot.life / 0.9, 0, 1) * Math.PI);
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1, 2 * unit); ctx.globalAlpha = la * 0.8;
+            ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(shoot.x - shoot.vx * 0.12, shoot.y - shoot.vy * 0.12); ctx.stroke();
+            ctx.globalAlpha = 1;
+            if (shoot.life > 0.9) shoot = null;
+          }
+        }
+
+        for (i = 0; i < fog.length; i++) {
+          c = fog[i];
+          c.x += c.sp * k;
+          if (c.x > W + c.w / 2) c.x = -c.w / 2; else if (c.x < -c.w / 2) c.x = W + c.w / 2;
+          ctx.globalAlpha = c.a * (night ? 0.5 : 1);
+          ctx.drawImage(fogSprite, c.x - c.w / 2, c.y - c.h / 2, c.w, c.h);
+        }
+        ctx.globalAlpha = 1;
+        if (rain) { rain.update(k); rain.draw(); }
+        if (snow) { snow.update(k, t); snow.draw(0, 1.01); }
+
+        // Lightning: a soft flash (sometimes two) every so often.
+        if (wk.kind === 'storm') {
+          if (t > nextFlash) { flash = 1; nextFlash = t + (rnd() < 0.35 ? 220 : 7000 + rnd() * 15000); }
+          if (flash > 0.02) {
+            ctx.fillStyle = '#e6ecff'; ctx.globalAlpha = flash * 0.22; ctx.fillRect(0, 0, W, H);
+            ctx.globalAlpha = 1;
+            flash *= 0.86;
+          }
+        }
+        return clouds.length + (rain ? 1 : 0);
+      },
+      label: function () { return wk.kind + ' / cover ' + Math.round(cover * 100) + '% / sun ' + sunAlt.toFixed(1) + '°'; }
+    };
+  }
+  var RealSky = makeSky(false);
+  var WeatherScene = makeSky(true);
+
+  // ==== screensaver: Snowfall ==================================================================
+  var Snowfall = (function () {
+    var bg = null, snow = null, pile = null, COLW = 3, cols = 0, pileMax = 0, pileGrad = null, pileTop = '#fff', smoothT = 0;
+    return {
+      id: 'snow', name: 'Snowfall', res: 0.5,
+      start: function (pal, rand) {
+        bg = makeBackdrop(pal.bg, mix(pal.bg, pal.c[1], 0.2), function (g) {
+          // A few far-off lamps glowing through the snow.
+          var lamp = makeSprite(mix(pal.c[0], '#ffd9a0', 0.4), 128, [[0, 0.9], [0.15, 0.4], [1, 0]]);
+          g.globalCompositeOperation = 'lighter';
+          for (var k = 0; k < 4; k++) {
+            var r = H * (0.12 + rand() * 0.15);
+            g.globalAlpha = 0.25 + rand() * 0.25;
+            g.drawImage(lamp, rand() * W - r, H * (0.45 + rand() * 0.35) - r, r * 2, r * 2);
+          }
+          g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+        });
+        snow = makeSnow(Math.max(80, Math.round(300 * perf)), mix(pal.c[3], '#ffffff', 0.7), rand);
+        COLW = Math.max(2, Math.round(6 * unit));
+        cols = Math.ceil(W / COLW) + 1;
+        pile = new Float32Array(cols);
+        pileMax = H * 0.16;
+        pileTop = mix(pal.c[3], '#ffffff', 0.55);
+        pileGrad = ctx.createLinearGradient(0, H - pileMax, 0, H);
+        pileGrad.addColorStop(0, mix(pileTop, pal.bg, 0.1));
+        pileGrad.addColorStop(1, mix(pileTop, pal.bg, 0.55));
+        smoothT = 0;
+      },
+      frame: function (t, dt) {
+        var k = dt / 1000, i;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bg, 0, 0);
+        // Near flakes settle on the pile; far ones fade out lower down, which gives depth.
+        snow.update(k, t, function (p) {
+          if (p.z < 0.45) return p.y > H * (0.86 + p.z * 0.2);
+          var c = clamp(Math.round(p.dx / COLW), 0, cols - 1);
+          if (p.y < H - pile[c]) return false;
+          // Grows so a soft drift has built up by the time the picture changes, however long that is.
+          var add = p.r * 1.5 * clamp(120000 / picDur, 0.2, 1.5), j;
+          for (j = -2; j <= 2; j++) {
+            var cc = c + j;
+            if (cc >= 0 && cc < cols && pile[cc] < pileMax) pile[cc] += add * (j === 0 ? 1 : Math.abs(j) === 1 ? 0.6 : 0.25);
+          }
+          return true;
+        });
+        smoothT += dt;
+        if (smoothT > 500) {        // let the pile settle into soft drifts
+          smoothT = 0;
+          for (i = 1; i < cols - 1; i++) pile[i] = pile[i] * 0.5 + (pile[i - 1] + pile[i + 1]) * 0.25;
+        }
+        snow.draw(0, 0.45);
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (i = 0; i < cols; i += 2) ctx.lineTo(i * COLW, H - pile[i]);
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fillStyle = pileGrad;
+        ctx.fill();
+        snow.draw(0.45, 1.01);
+        return 0;
+      },
+      label: function () { return ''; }
+    };
+  })();
+
+  // ==== screensaver: Rain on glass =============================================================
+  var RainGlass = (function () {
+    var bg = null, glass = null, gctx = null, drop = null, rain = null, sliders = [], addAcc = 0, evapT = 0, slideT = 0, rnd = Math.random;
+    function makeDrop() {
+      var c = document.createElement('canvas'), g = c.getContext('2d'), r = 32, gr;
+      c.width = c.height = 64;
+      gr = g.createRadialGradient(r * 0.85, r * 1.15, r * 0.1, r, r, r);
+      gr.addColorStop(0, 'rgba(255,255,255,0.3)');
+      gr.addColorStop(0.7, 'rgba(255,255,255,0.12)');
+      gr.addColorStop(0.86, 'rgba(0,0,0,0.42)');
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.arc(r, r, r, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.9)';
+      g.beginPath(); g.ellipse(r * 0.68, r * 0.6, r * 0.2, r * 0.13, -0.6, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.4)'; g.lineWidth = r * 0.1;
+      g.beginPath(); g.arc(r, r, r * 0.7, 0.3 * Math.PI, 0.75 * Math.PI); g.stroke();
+      return c;
+    }
+    function addDrop(x, y, r) { gctx.drawImage(drop, x - r, y - r, r * 2, r * 2); }
+    function smallR() { return H * (0.003 + rnd() * rnd() * 0.016); }
+    return {
+      id: 'glass', name: 'Rain on glass', res: 0.6,
+      start: function (pal, rand) {
+        rnd = rand;
+        bg = makeBackdrop(pal.bg, mix(pal.bg, pal.c[0], 0.16), function (g) {
+          // Blurred city lights behind the glass.
+          var i, sprites = [];
+          for (i = 0; i < pal.c.length; i++) sprites.push(makeSprite(pal.c[i], 128, [[0, 0.9], [0.5, 0.55], [0.8, 0.2], [1, 0]]));
+          sprites.push(makeSprite('#ffd9a0', 128, [[0, 0.9], [0.5, 0.55], [0.8, 0.2], [1, 0]]));
+          g.globalCompositeOperation = 'lighter';
+          for (i = 0; i < 70; i++) {
+            var r = H * (0.015 + rand() * rand() * 0.07);
+            g.globalAlpha = 0.12 + rand() * 0.35;
+            g.drawImage(sprites[Math.floor(rand() * sprites.length)], rand() * W - r, H * (0.3 + rand() * 0.7) - r, r * 2, r * 2);
+          }
+          g.globalCompositeOperation = 'source-over';
+          g.globalAlpha = 1;
+          g.fillStyle = 'rgba(200,210,225,0.04)';       // a little mist on the glass
+          g.fillRect(0, 0, W, H);
+        });
+        glass = document.createElement('canvas'); glass.width = W; glass.height = H; gctx = glass.getContext('2d');
+        drop = makeDrop();
+        rain = makeRain(Math.max(30, Math.round(70 * perf)), rand, mix(pal.c[3], '#ffffff', 0.5), 0.1);
+        sliders = []; addAcc = 0; evapT = 0; slideT = 0;
+        for (var i = 0; i < 240; i++) addDrop(rand() * W, rand() * H, smallR());
+      },
+      frame: function (t, dt) {
+        var k = dt / 1000, i, s;
+        // New small drops land on the glass.
+        addAcc += k * 14;
+        while (addAcc > 1) {
+          addAcc--;
+          addDrop(rnd() * W, rnd() * H, smallR());
+        }
+        // Slowly evaporate, so the glass never fills up.
+        evapT += dt;
+        if (evapT > 3000) {
+          evapT = 0;
+          gctx.globalCompositeOperation = 'destination-out';
+          gctx.fillStyle = 'rgba(0,0,0,0.07)';
+          gctx.fillRect(0, 0, W, H);
+          gctx.globalCompositeOperation = 'source-over';
+        }
+        // Now and then a heavy drop runs down, in stops and starts, clearing a path.
+        slideT -= dt;
+        if (slideT <= 0 && sliders.length < 6) {
+          slideT = 1500 + rnd() * 3000;
+          sliders.push({ x: rnd() * W, y: rnd() * H * 0.5, r: H * (0.018 + rnd() * 0.014), pause: 0, v: 0, trail: 0, ph: rnd() * TAU });
+        }
+        gctx.globalCompositeOperation = 'destination-out';
+        gctx.fillStyle = '#000';
+        for (i = sliders.length - 1; i >= 0; i--) {
+          s = sliders[i];
+          if (s.pause > 0) { s.pause -= dt; s.v *= 0.8; }
+          else { s.v = H * (0.12 + rnd() * 0.5); if (rnd() < 0.02) s.pause = 200 + rnd() * 900; }
+          var dy = s.v * k;
+          s.y += dy; s.x += Math.sin(t / 400 + s.ph) * 0.3 * unit;
+          gctx.beginPath(); gctx.arc(s.x, s.y, s.r * 0.95, 0, TAU); gctx.fill();
+          s.trail += dy;
+          if (s.trail > s.r * 2.5) {
+            s.trail = 0;
+            gctx.globalCompositeOperation = 'source-over';
+            addDrop(s.x + (rnd() - 0.5) * s.r * 0.4, s.y - s.r * 1.6, s.r * (0.2 + rnd() * 0.25));
+            gctx.globalCompositeOperation = 'destination-out';
+          }
+          if (s.y > H + s.r * 2) sliders.splice(i, 1);
+        }
+        gctx.globalCompositeOperation = 'source-over';
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bg, 0, 0);
+        rain.update(k); rain.draw();
+        ctx.drawImage(glass, 0, 0);
+        for (i = 0; i < sliders.length; i++) {
+          s = sliders[i];
+          ctx.drawImage(drop, s.x - s.r, s.y - s.r * 1.25, s.r * 2, s.r * 2.5);
+        }
+        return sliders.length;
+      },
+      label: function () { return ''; }
+    };
+  })();
+
+  var SAVERS = { drift: Drift, glow: Glow, stars: Stars, tides: Tides, sky: RealSky, weather: WeatherScene, snow: Snowfall, glass: RainGlass };
+  var SAVER_IDS = ['drift', 'glow', 'stars', 'tides', 'sky', 'weather', 'snow', 'glass'];
+
+  // ==== night mode =============================================================================
+  var nightOn = false;
+  function nightActive() {
+    var n = settings.night, h = new Date().getHours();
+    if (n === 'sun') return sunPosition(Date.now()).alt < -0.833;
+    if (n === '22') return h >= 22 || h < 7;
+    if (n === '23') return h >= 23 || h < 7;
+    return false;
+  }
+  function effBright() { return settings.bright * (nightOn ? 0.45 : 1); }
 
   // ==== picture cycle ===========================================================================
   var active = null, pal = PALETTES[0];
@@ -704,7 +1338,7 @@
     picDur = periodMs() * (0.85 + rand() * 0.3);
     active.start(pal, rand, t);
     slowSeconds = 0;
-    canvas.style.opacity = settings.bright;
+    canvas.style.opacity = effBright();
     showInfo(pal);
   }
 
@@ -721,7 +1355,7 @@
     adaptTimer += dt;
     if (adaptTimer < 1000) return;
     adaptTimer = 0;
-    if (fading || t - picStart < 3000) return;     // building a picture causes one slow frame
+    if (fading || t - picStart < 3000) return;
     // Some TVs run the page at 30 frames a second however light it is: 33 ms frames with little work
     // per frame are that cap, not slowness, so only cut back when the frames are long AND the work is
     // heavy, or when frames are very long whatever the reason.
@@ -752,27 +1386,43 @@
         debugTimer = 0;
         debugEl.textContent =
           'fps ' + Math.round(1000 / avgDt) + '   work ' + avgWork.toFixed(1) + ' ms   objects ' + drawn + '   ' + W + 'x' + H +
-          '\n' + active.name + ' / ' + pal.name + (active.label() ? ' / ' + active.label() : '') +
+          '\n' + active.name + (active.ownColors ? '' : ' / ' + pal.name) + (active.label() ? ' / ' + active.label() : '') +
           (fading ? '   (fading)' : '   next in ' + Math.max(0, Math.round((picDur - (t - picStart)) / 1000)) + 's') +
-          '\nkeep awake: ' + wakeState + '\nweather: ' + (showWeather() ? weatherState : 'off');
+          '\nnight mode: ' + (nightOn ? 'on' : 'off') + '   keep awake: ' + wakeState + '\nweather: ' + weatherState;
       }
     }
   }
 
-  // ==== clock, date and weather =================================================================
+  // ==== clock, date, weather, forecast, sunrise/sunset ==========================================
   var infoEl = document.getElementById('info'), timeRow = document.getElementById('timeRow');
   var timeEl = document.getElementById('time'), ampmEl = document.getElementById('ampm');
   var dateEl = document.getElementById('date'), weatherEl = document.getElementById('weather');
+  var sunEl = document.getElementById('suntimes'), hoursEl = document.getElementById('hours'), daysEl = document.getElementById('days');
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
     'October', 'November', 'December'];
-  var infoRight = false, infoVisible = false, weatherAt = 0, weatherRunning = false, weatherState = 'off';
+  var infoRight = false, infoVisible = false, weatherRunning = false, weatherState = 'off', wx = null, sunDay = '';
+
+  function clock12(d) {
+    var h = d.getHours(), m = d.getMinutes();
+    return ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM');
+  }
 
   function updateClock() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes();
     timeEl.textContent = ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m;
     ampmEl.textContent = h < 12 ? 'AM' : 'PM';
     dateEl.textContent = DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+    var key = d.toDateString();
+    if (key !== sunDay) {        // sunrise and sunset, once a day
+      sunDay = key;
+      var st = sunTimes(d);
+      sunEl.innerHTML = (st.rise ? iconSvg('sunrise') + clock12(st.rise) : '') + '<span class="gap"></span>' +
+        (st.set ? iconSvg('sunset') + clock12(st.set) : '');
+    }
+    if (wx) renderWeather();     // the hour strip moves on as time passes
+    var n = nightActive();
+    if (n !== nightOn) { nightOn = n; if (active) nextPicture(performance.now()); }
     applyInfo();
     // Only once a minute, on the minute: the text layer is redrawn as rarely as possible.
     setTimeout(updateClock, 60000 - d.getSeconds() * 1000 - d.getMilliseconds() + 50);
@@ -788,8 +1438,14 @@
     fog: '<path d="M4 9h16M6 13h12M4 17h16"/>',
     rain: '<g transform="translate(0 -3)"><path d="' + CLOUD + '"/></g><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
     snow: '<g transform="translate(0 -3)"><path d="' + CLOUD + '"/></g><path d="M9 19.5h.01M13 21h.01M17 19.5h.01" stroke-width="2.4"/>',
-    storm: '<g transform="translate(0 -3)"><path d="' + CLOUD + '"/></g><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>'
+    storm: '<g transform="translate(0 -3)"><path d="' + CLOUD + '"/></g><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>',
+    sunrise: '<path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 6.5L12 4l2.5 2.5"/>',
+    sunset: '<path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v6M9.5 7.5L12 10l2.5-2.5"/>'
   };
+  function iconSvg(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+      (ICONS[name] || ICONS.cloud) + '</svg>';
+  }
 
   function describe(code, day) {
     if (code === 0) return [day ? 'Clear' : 'Clear night', day ? 'sun' : 'moon'];
@@ -807,24 +1463,67 @@
     return ['', 'cloud'];
   }
 
-  // Runs every 15 minutes while Weather is on; stops by itself when it is switched off.
+  function cell(label, icon, temp, pop) {
+    return '<div class="cell"><div class="cl">' + label + '</div>' + iconSvg(icon) +
+      '<div class="ct">' + temp + '</div><div class="cp">' + (pop || '') + '</div></div>';
+  }
+  function hourLabel(unix) { var h = new Date(unix * 1000).getHours(); return ((h % 12) || 12) + ' ' + (h < 12 ? 'AM' : 'PM'); }
+
+  function renderWeather() {
+    var c = wx.cur, d = describe(c.code, c.isDay), today = wx.days[0], i, s, html = '';
+    weatherEl.innerHTML = iconSvg(d[1]) + Math.round(c.temp) + '°' + (d[0] ? '&nbsp; ' + d[0] : '') +
+      (today ? '&nbsp; <span class="lo">· &nbsp;' + Math.round(today.hi) + '° / ' + Math.round(today.lo) + '°</span>' : '');
+    // Next hours: five slots, two hours apart, starting with the next full hour.
+    var nowS = Date.now() / 1000, i0 = -1;
+    for (i = 0; i < wx.hours.length; i++) if (wx.hours[i].t > nowS) { i0 = i; break; }
+    if (i0 >= 0) {
+      for (s = 0; s < 5; s++) {
+        var h = wx.hours[i0 + s * 2];
+        if (!h) break;
+        html += cell(hourLabel(h.t), describe(h.code, h.day)[1], Math.round(h.temp) + '°', h.pop >= 20 ? h.pop + '%' : '');
+      }
+    }
+    hoursEl.innerHTML = html;
+    // Next days: tomorrow and the two after.
+    html = '';
+    for (i = 1; i <= 3 && i < wx.days.length; i++) {
+      var dd = wx.days[i];
+      html += cell(i === 1 ? 'Tomorrow' : DAYS[new Date(dd.t * 1000).getDay()].slice(0, 3), describe(dd.code, true)[1],
+        Math.round(dd.hi) + '° <span class="lo">' + Math.round(dd.lo) + '°</span>', dd.pop >= 20 ? dd.pop + '%' : '');
+    }
+    daysEl.innerHTML = html;
+  }
+
+  // Weather is fetched only while something uses it: the weather lines, or the Weather scene.
+  function weatherNeeded() {
+    return (!URL_NO_CLOCK && (settings.weather || settings.hours || settings.days)) ||
+      settings.saver === 'weather' || settings.saver === 'shuffle';
+  }
   function updateWeather() {
-    if (!showWeather()) { weatherRunning = false; weatherState = 'off'; return; }
+    if (!weatherNeeded()) { weatherRunning = false; weatherState = 'off'; return; }
     weatherRunning = true;
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
-      '&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min' +
-      '&temperature_unit=fahrenheit&timezone=auto&forecast_days=1';
+      '&current=temperature_2m,weather_code,is_day,cloud_cover' +
+      '&hourly=temperature_2m,weather_code,precipitation_probability,is_day' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+      '&temperature_unit=fahrenheit&timezone=auto&timeformat=unixtime&forecast_days=4';
     fetch(url).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      var cur = j.current, d = describe(cur.weather_code, cur.is_day === 1);
-      var hi = Math.round(j.daily.temperature_2m_max[0]), lo = Math.round(j.daily.temperature_2m_min[0]);
-      weatherEl.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
-        ICONS[d[1]] + '</svg>' + Math.round(cur.temperature_2m) + '°' + (d[0] ? '&nbsp; ' + d[0] : '') +
-        '&nbsp; <span class="lo">· &nbsp;' + hi + '° / ' + lo + '°</span>';
-      weatherAt = Date.now();
+      var i, hr = j.hourly, dl = j.daily, w = {
+        at: Date.now(),
+        cur: { temp: j.current.temperature_2m, code: j.current.weather_code, isDay: j.current.is_day === 1, cloud: j.current.cloud_cover },
+        hours: [], days: []
+      };
+      for (i = 0; i < hr.time.length; i++) {
+        w.hours.push({ t: hr.time[i], temp: hr.temperature_2m[i], code: hr.weather_code[i], pop: hr.precipitation_probability[i] || 0, day: hr.is_day[i] === 1 });
+      }
+      for (i = 0; i < dl.time.length; i++) {
+        w.days.push({ t: dl.time[i], code: dl.weather_code[i], hi: dl.temperature_2m_max[i], lo: dl.temperature_2m_min[i], pop: dl.precipitation_probability_max[i] || 0 });
+      }
+      wx = w;
+      renderWeather();
       weatherState = 'ok ' + new Date().toTimeString().slice(0, 5);
       applyInfo();
       setTimeout(updateWeather, 15 * 60000);
@@ -836,18 +1535,21 @@
 
   // Which lines show, from the settings.
   function applyInfo() {
-    var weatherFresh = weatherAt && Date.now() - weatherAt < 2 * 3600000;
-    timeRow.style.display = showTime() ? '' : 'none';
-    dateEl.style.display = showDate() ? '' : 'none';
-    weatherEl.style.display = showWeather() && weatherFresh ? 'block' : 'none';
-    if (showWeather() && !weatherRunning) { weatherState = 'loading'; updateWeather(); }
-    var any = showTime() || showDate() || (showWeather() && weatherFresh);
-    infoEl.style.opacity = infoVisible && any ? Math.max(0.55, settings.bright) : 0;
+    var fresh = wx && Date.now() - wx.at < 2 * 3600000;
+    timeRow.style.display = shown('time') ? '' : 'none';
+    dateEl.style.display = shown('date') ? '' : 'none';
+    weatherEl.style.display = shown('weather') && fresh ? 'block' : 'none';
+    sunEl.style.display = shown('sun') ? 'block' : 'none';
+    hoursEl.style.display = shown('hours') && fresh && hoursEl.innerHTML ? 'flex' : 'none';
+    daysEl.style.display = shown('days') && fresh && daysEl.innerHTML ? 'flex' : 'none';
+    if (weatherNeeded() && !weatherRunning) { weatherState = 'loading'; updateWeather(); }
+    var any = shown('time') || shown('date') || shown('sun') || (fresh && (shown('weather') || shown('hours') || shown('days')));
+    infoEl.style.opacity = infoVisible && any ? Math.max(nightOn ? 0.4 : 0.55, effBright()) : 0;
   }
 
   // Each picture gets its own tint: its lightest colour, mostly washed into a warm white.
   function showInfo(p) {
-    var best = null, i, c, warm = [246, 238, 230], k = 0.35;
+    var best = null, i, c, warm = nightOn ? [240, 214, 186] : [246, 238, 230], k = active && active.ownColors ? 0.1 : 0.35;
     for (i = 0; i < p.c.length; i++) { c = hexRgb(p.c[i]); if (!best || lum(c) > lum(best)) best = c; }
     infoEl.style.color = 'rgb(' + Math.round(warm[0] + (best[0] - warm[0]) * k) + ',' +
       Math.round(warm[1] + (best[1] - warm[1]) * k) + ',' + Math.round(warm[2] + (best[2] - warm[2]) * k) + ')';
@@ -862,7 +1564,7 @@
   }
 
   // ==== settings menu ===========================================================================
-  var menuEl = document.getElementById('menu'), rowsEl = document.getElementById('rows');
+  var menuEl = document.getElementById('menu'), rowsEl = document.getElementById('rows'), actionsEl = document.getElementById('mactions');
   var menuOpen = false, menuTimer = 0, menuButtons = [];
 
   function now() { return performance.now(); }
@@ -881,64 +1583,77 @@
     };
   }
   function freshPicture() { nextPicture(now()); }
+  function saverChanged() { applyInfo(); freshPicture(); }
+  function nightChanged() {
+    var n = nightActive();
+    if (n !== nightOn) { nightOn = n; freshPicture(); }
+  }
 
+  var ACTIONS = [
+    { label: 'New picture', act: function () { closeMenu(); freshPicture(); } },
+    { label: 'Full screen', act: function () { goFull(); } },
+    { label: 'Done', act: function () { closeMenu(); } }
+  ];
   var ROWS = [
     { label: 'Screensaver', items: [
-      choice('saver', 'drift', 'Drift', null, freshPicture),
-      choice('saver', 'glow', 'Glow', null, freshPicture),
-      choice('saver', 'stars', 'Constellations', null, freshPicture),
-      choice('saver', 'tides', 'Tides', null, freshPicture),
-      choice('saver', 'shuffle', 'Shuffle', null, freshPicture)
+      choice('saver', 'drift', 'Drift', null, saverChanged),
+      choice('saver', 'glow', 'Glow', null, saverChanged),
+      choice('saver', 'stars', 'Constellations', null, saverChanged),
+      choice('saver', 'tides', 'Tides', null, saverChanged),
+      choice('saver', 'sky', 'Real sky', null, saverChanged),
+      choice('saver', 'weather', 'Weather scene', null, saverChanged),
+      choice('saver', 'snow', 'Snowfall', null, saverChanged),
+      choice('saver', 'glass', 'Rain on glass', null, saverChanged),
+      choice('saver', 'shuffle', 'Shuffle', null, saverChanged)
     ] },
     { label: 'Color', items: COLORS.map(function (c) {
       return choice('color', c.id, c.name, c.sw || hsl(c.hue, 70, 60), freshPicture);
     }) },
-    { label: 'Show', items: [toggle('time', 'Time'), toggle('date', 'Date'), toggle('weather', 'Weather')] },
+    { label: 'Show', items: [toggle('time', 'Time'), toggle('date', 'Date'), toggle('weather', 'Weather'),
+      toggle('hours', 'Next hours'), toggle('days', 'Next days'), toggle('sun', 'Sunrise & sunset')] },
     { label: 'New picture every', items: [[1, '1 min'], [2, '2 min'], [5, '5 min'], [10, '10 min']].map(function (o) {
       return choice('period', o[0], o[1], null, function () { picDur = periodMs(); });
     }) },
     { label: 'Brightness', items: [[0.45, 'Dim'], [0.7, 'Soft'], [1, 'Full']].map(function (o) {
-      return choice('bright', o[0], o[1], null, function () { if (!fading) canvas.style.opacity = settings.bright; applyInfo(); });
+      return choice('bright', o[0], o[1], null, function () { if (!fading) canvas.style.opacity = effBright(); applyInfo(); });
     }) },
-    { label: '', actions: true, items: [
-      { label: 'New picture', act: function () { closeMenu(); freshPicture(); } },
-      { label: 'Full screen', act: function () { goFull(); } },
-      { label: 'Done', act: function () { closeMenu(); } }
-    ] }
+    { label: 'Night mode', items: [['off', 'Off'], ['sun', 'Sunset to sunrise'], ['22', '10 PM to 7 AM'], ['23', '11 PM to 7 AM']].map(function (o) {
+      return choice('night', o[0], o[1], null, nightChanged);
+    }) }
   ];
 
+  function makeButton(it) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mbtn' + (it.tog ? ' tog' : '');
+    if (it.sw) {
+      var dot = document.createElement('span');
+      dot.className = 'dot'; dot.style.background = it.sw;
+      b.appendChild(dot);
+    }
+    b.appendChild(document.createTextNode(it.label));
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      it.act();
+      refreshMenu();
+      if (menuOpen) pokeMenu();
+    });
+    b._item = it;
+    menuButtons.push(b);
+    return b;
+  }
+
   function buildMenu() {
-    rowsEl.innerHTML = '';
+    rowsEl.innerHTML = ''; actionsEl.innerHTML = '';
     menuButtons = [];
+    ACTIONS.forEach(function (it) { actionsEl.appendChild(makeButton(it)); });
     ROWS.forEach(function (row) {
-      var r = document.createElement('div'), opts = document.createElement('div');
-      r.className = 'mrow' + (row.actions ? ' actions' : '');
-      if (row.label) {
-        var l = document.createElement('div');
-        l.className = 'mlabel'; l.textContent = row.label;
-        r.appendChild(l);
-      }
+      var r = document.createElement('div'), l = document.createElement('div'), opts = document.createElement('div');
+      r.className = 'mrow';
+      l.className = 'mlabel'; l.textContent = row.label;
+      r.appendChild(l);
       opts.className = 'mopts';
-      row.items.forEach(function (it) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'mbtn' + (it.tog ? ' tog' : '');
-        if (it.sw) {
-          var dot = document.createElement('span');
-          dot.className = 'dot'; dot.style.background = it.sw;
-          b.appendChild(dot);
-        }
-        b.appendChild(document.createTextNode(it.label));
-        b.addEventListener('click', function (e) {
-          e.stopPropagation();
-          it.act();
-          refreshMenu();
-          if (menuOpen) pokeMenu();
-        });
-        b._item = it;
-        opts.appendChild(b);
-        menuButtons.push(b);
-      });
+      row.items.forEach(function (it) { opts.appendChild(makeButton(it)); });
       r.appendChild(opts);
       rowsEl.appendChild(r);
     });
@@ -995,7 +1710,7 @@
     // The remote's Back button goes back in the browser's history: give it a step to go back to,
     // so Back closes the menu instead of leaving the page.
     try { history.pushState({ driftMenu: 1 }, ''); } catch (e) { /* not allowed here */ }
-    setTimeout(focusDefault, 120);   // after the OK press that opened it has finished
+    setTimeout(focusDefault, 120);
     pokeMenu();
   }
 
@@ -1041,7 +1756,6 @@
       else if (k === 'ArrowDown' || code === 40) { moveFocus('down'); e.preventDefault(); }
       else if (k === 'Escape' || k === 'Backspace' || code === 27 || code === 8) { closeMenu(); e.preventDefault(); }
       else if ((k === 'Enter' || code === 13 || code === 23) && menuButtons.indexOf(document.activeElement) < 0) { focusDefault(); e.preventDefault(); }
-      // Enter on a focused button: the button's own click does the work.
       return;
     }
     if (k === 'Enter' || k === ' ' || code === 13 || code === 23) { goFull(); openMenu(); e.preventDefault(); }
@@ -1102,6 +1816,7 @@
   // ==== start ==================================================================================
   if (DEBUG) debugEl.style.display = 'block';
   buildMenu();
+  nightOn = nightActive();
   updateClock();
   newPicture(now());
   requestWake();
