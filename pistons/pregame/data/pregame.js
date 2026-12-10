@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-10T12:55:00-05:00",
+  "updated": "2026-12-10T16:55:00-05:00",
   "games": [
     {
       "id": "g20261210",
@@ -11,11 +11,11 @@ window.PISTONS_PREGAME = {
       "keys": [
         {
           "title": "Still without the stars",
-          "text": "ESPN lists Cunningham (knee), Duren (ankle sprain), Paul Reed (ankle) and Javonte Green (groin) out, with Prince (knee surgery) out until Dec. 26. Cunningham, Reed and Green are listed back around Dec. 13 and Duren Dec. 16, so none are expected tonight."
+          "text": "ESPN lists Cunningham (knee), Duren (ankle sprain), Paul Reed (ankle) and Javonte Green (groin) out. ESPN reports, citing sources, that Cunningham is expected to miss about two more weeks before his knee is reevaluated (listed back around Dec. 27). Reed and Green are listed back around Dec. 13, Duren Dec. 16 and Prince (knee surgery) Dec. 27."
         },
         {
           "title": "Philadelphia is thin too, but rested",
-          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and Adem Bona (back) is day-to-day. DraftKings has PHI -4.5 with a 214.5 total (moved from -5.5 and 213.5 this morning); Detroit is +164 on the moneyline."
+          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and Adem Bona (back) is day-to-day. DraftKings has PHI -4.5 with a 213.5 total; Detroit is +159 on the moneyline and Philadelphia -190."
         },
         {
           "title": "A split series with a rebound edge to claim",
@@ -58,11 +58,11 @@ window.PISTONS_PREGAME = {
       ],
       "talkingPoints": [
         "We're 14-8 and still first in the Central, but we've lost our last game (103-117 to Boston).",
-        "Cade, Duren, Reed and Green are all out again, so it's the depth guys.",
+        "Cade, Duren, Reed and Green are all out again, and ESPN says Cade is about two more weeks from a knee reevaluation.",
         "Philadelphia is 18-6 and first in the Atlantic, 2 games ahead of Boston.",
         "The season series is 1-1: we won 106-93 in October, they won 112-106 on Nov. 4.",
         "Jaylen Brown and Dean Wade are out for them too, until about Dec. 12.",
-        "DraftKings has the Sixers -4.5 with a 214.5 total, down a point from this morning."
+        "DraftKings has the Sixers -4.5 with a 213.5 total."
       ],
       "facts": [
         {
@@ -81,7 +81,7 @@ window.PISTONS_PREGAME = {
         "Kevin Huerter": "32 min with the roster this thin; points above his 9.9 average",
         "Elijah Harkless": "18 min; role is an estimate, no games played this season"
       },
-      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (PHI -4.5, total 214.5) implies about 105 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (PHI -4.5, total 213.5) implies about 104.5 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Recent assist rate is below his season average",
         "Daniss Jenkins": "Projected for 38 minutes against a 31.3 average"
@@ -90,11 +90,15 @@ window.PISTONS_PREGAME = {
         "call": "76ers by 6",
         "text": "Just for fun: Detroit is short-handed and on the road, but Philadelphia is missing Brown and Wade too. Sixers 110, Pistons 104."
       },
-      "share": "Pistons (14-8) visit the 76ers (18-6) tonight, 7:00 ET. Cade and Duren out; PHI -4.5, total 214.5. Series tied 1-1.",
+      "share": "Pistons (14-8) visit the 76ers (18-6) tonight, 7:00 ET. Cade (about 2 more weeks) and Duren out; PHI -4.5, total 213.5. Series tied 1-1.",
       "sources": [
         {
           "title": "ESPN game page",
           "url": "https://www.espn.com/nba/game/_/gameId/401938680"
+        },
+        {
+          "title": "ESPN: Cade Cunningham expected to miss two more weeks",
+          "url": "https://www.espn.com/nba/story/_/id/50744538/sources-pistons-cade-cunningham-set-miss-another-2-weeks"
         }
       ]
     },
