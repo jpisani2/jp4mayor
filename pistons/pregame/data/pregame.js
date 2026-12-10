@@ -1,7 +1,103 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-05T18:55:00-05:00",
+  "updated": "2026-12-10T06:10:00-05:00",
   "games": [
+    {
+      "id": "g20261210",
+      "date": "2026-12-10",
+      "phase": "Regular season",
+      "headline": "Short-handed Pistons visit first-place Philadelphia",
+      "dek": "Detroit (14-8) plays at Philadelphia (18-6) at 7:00 p.m. ET with Cade Cunningham and Jalen Duren still out, in a series tied 1-1.",
+      "keys": [
+        {
+          "title": "Still without the stars",
+          "text": "ESPN lists Cunningham (knee), Duren (ankle sprain), Paul Reed (ankle) and Javonte Green (groin) out, with Prince (knee surgery) out until Dec. 26. Cunningham, Reed and Green are listed back around Dec. 13 and Duren Dec. 16, so none are expected tonight."
+        },
+        {
+          "title": "Philadelphia is thin too, but rested",
+          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and Adem Bona (back) is day-to-day. DraftKings has PHI -5.5 with a 213.5 total; Detroit is +171 on the moneyline."
+        },
+        {
+          "title": "A split series with a rebound edge to claim",
+          "text": "Detroit won 106-93 on Oct. 25 and Philadelphia won 112-106 on Nov. 4. Detroit is 8-3 on the road this season and makes 13.1 threes a game to Philadelphia's 11.8, but Detroit turns it over more (13.3 vs. 11.3)."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.2 PTS \u00b7 4.4 AST \u00b7 38.5% 3PT",
+          "sub": "2026-27 season (22 games); projected for about 38 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.8 PTS \u00b7 3.4 3PM \u00b7 39.8% 3PT",
+          "sub": "2026-27 season (15 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.1 PTS \u00b7 8.2 REB \u00b7 5.7 AST",
+          "sub": "2026-27 season (21 games)"
+        },
+        {
+          "team": "PHI",
+          "name": "Tyrese Maxey",
+          "line": "24.7 PTS \u00b7 5.7 AST \u00b7 3.4 REB",
+          "sub": "2026-27 season (23 games); Philadelphia's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "PHI",
+          "name": "Joel Embiid",
+          "line": "19.9 PTS \u00b7 9.1 REB \u00b7 4.6 AST",
+          "sub": "2026-27 season (17 games)"
+        }
+      ],
+      "talkingPoints": [
+        "We're 14-8 and still first in the Central, but we've lost our last game (103-117 to Boston).",
+        "Cade, Duren, Reed and Green are all out again, so it's the depth guys.",
+        "Philadelphia is 18-6 and first in the Atlantic, 2 games ahead of Boston.",
+        "The season series is 1-1: we won 106-93 in October, they won 112-106 on Nov. 4.",
+        "Jaylen Brown and Dean Wade are out for them too, until about Dec. 12.",
+        "DraftKings has the Sixers -5.5 with a 213.5 total."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Thursday, Dec. 10, 7:00 p.m. ET at Xfinity Mobile Arena, Philadelphia"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and 76ers meet again Feb. 5 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "38 min as the lead guard with Cade out; last five run lower",
+        "Isaiah Joe": "29 min; played 12 games this season, role is an estimate",
+        "Ausar Thompson": "Assists projected under his 5.7 average",
+        "Kevin Huerter": "32 min with the roster this thin; points above his 9.9 average",
+        "Elijah Harkless": "18 min; role is an estimate, no games played this season"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (PHI -5.5, total 213.5) implies about 104 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Recent assist rate is below his season average",
+        "Daniss Jenkins": "Projected for 38 minutes against a 31.3 average"
+      },
+      "pick": {
+        "call": "76ers by 6",
+        "text": "Just for fun: Detroit is short-handed and on the road, but Philadelphia is missing Brown and Wade too. Sixers 110, Pistons 104."
+      },
+      "share": "Pistons (14-8) visit the 76ers (18-6) tonight, 7:00 ET. Cade and Duren out; PHI -5.5, total 213.5. Series tied 1-1.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401938680"
+        }
+      ]
+    },
     {
       "id": "g20261205",
       "date": "2026-12-05",
