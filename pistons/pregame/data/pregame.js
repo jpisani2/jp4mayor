@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-10T16:55:00-05:00",
+  "updated": "2026-12-10T17:55:00-05:00",
   "games": [
     {
       "id": "g20261210",
@@ -15,7 +15,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Philadelphia is thin too, but rested",
-          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and Adem Bona (back) is day-to-day. DraftKings has PHI -4.5 with a 213.5 total; Detroit is +159 on the moneyline and Philadelphia -190."
+          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and ESPN's list no longer shows Adem Bona (back) as injured. DraftKings has PHI -4.5 with a 213.5 total; Detroit is +159 on the moneyline and Philadelphia -190."
         },
         {
           "title": "A split series with a rebound edge to claim",
