@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-10T06:10:00-05:00",
+  "updated": "2026-12-10T12:55:00-05:00",
   "games": [
     {
       "id": "g20261210",
@@ -15,7 +15,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Philadelphia is thin too, but rested",
-          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and Adem Bona (back) is day-to-day. DraftKings has PHI -5.5 with a 213.5 total; Detroit is +171 on the moneyline."
+          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and Adem Bona (back) is day-to-day. DraftKings has PHI -4.5 with a 214.5 total (moved from -5.5 and 213.5 this morning); Detroit is +164 on the moneyline."
         },
         {
           "title": "A split series with a rebound edge to claim",
@@ -62,7 +62,7 @@ window.PISTONS_PREGAME = {
         "Philadelphia is 18-6 and first in the Atlantic, 2 games ahead of Boston.",
         "The season series is 1-1: we won 106-93 in October, they won 112-106 on Nov. 4.",
         "Jaylen Brown and Dean Wade are out for them too, until about Dec. 12.",
-        "DraftKings has the Sixers -5.5 with a 213.5 total."
+        "DraftKings has the Sixers -4.5 with a 214.5 total, down a point from this morning."
       ],
       "facts": [
         {
@@ -81,7 +81,7 @@ window.PISTONS_PREGAME = {
         "Kevin Huerter": "32 min with the roster this thin; points above his 9.9 average",
         "Elijah Harkless": "18 min; role is an estimate, no games played this season"
       },
-      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (PHI -5.5, total 213.5) implies about 104 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (PHI -4.5, total 214.5) implies about 105 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Recent assist rate is below his season average",
         "Daniss Jenkins": "Projected for 38 minutes against a 31.3 average"
@@ -90,7 +90,7 @@ window.PISTONS_PREGAME = {
         "call": "76ers by 6",
         "text": "Just for fun: Detroit is short-handed and on the road, but Philadelphia is missing Brown and Wade too. Sixers 110, Pistons 104."
       },
-      "share": "Pistons (14-8) visit the 76ers (18-6) tonight, 7:00 ET. Cade and Duren out; PHI -5.5, total 213.5. Series tied 1-1.",
+      "share": "Pistons (14-8) visit the 76ers (18-6) tonight, 7:00 ET. Cade and Duren out; PHI -4.5, total 214.5. Series tied 1-1.",
       "sources": [
         {
           "title": "ESPN game page",
