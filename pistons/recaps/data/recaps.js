@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-05T22:25:00-05:00",
+  "updated": "2026-12-10T21:35:00-05:00",
   "games": [
+    {
+      "id": "g20261210",
+      "date": "2026-12-10",
+      "phase": "Regular season",
+      "home": false,
+      "venue": "Xfinity Mobile Arena, Philadelphia",
+      "attendance": 20013,
+      "opp": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "short": "76ers",
+        "score": 93,
+        "quarters": [
+          24,
+          19,
+          28,
+          22
+        ]
+      },
+      "det": {
+        "score": 110,
+        "quarters": [
+          31,
+          34,
+          27,
+          18
+        ]
+      },
+      "result": "W",
+      "record": "15-8",
+      "headline": "Pistons build a 29-point lead, beat Sixers 110-93",
+      "dek": "Detroit took the lead for good in the first quarter, built a 29-point lead in the third quarter and won 110-93 in Philadelphia with five key players sidelined.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "20 PTS · 4-9 3PT · 6 AST",
+          "sub": "Game-high 20 on 8-for-17 shooting in 28 minutes, with a +26 mark",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "18 PTS · 4-6 3PT · 3 STL",
+          "sub": "6-for-8 from the field in 24 minutes, and a +8 mark"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "12 PTS · 11 REB · 7 AST",
+          "sub": "Double-double with 5 offensive boards and a team-best +29"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "12 PTS · 8 AST · 2 STL",
+          "sub": "Eight assists, the most of anyone in the game, and +27 in 31 minutes"
+        },
+        {
+          "team": "PHI",
+          "name": "Tyrese Maxey",
+          "line": "19 PTS · 7-8 FT · 4 AST",
+          "sub": "Led Philadelphia but shot 6-for-15 and 0-for-4 from three"
+        },
+        {
+          "team": "PHI",
+          "name": "Joel Embiid",
+          "line": "14 PTS · 8 REB · 8-8 FT",
+          "sub": "Perfect at the line, but the Sixers were outscored by 30 in his 27 minutes"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Jenkins' 20 points led the board among the day's player lines in the digest, with Maxey's 19 next. Thompson's 11 rebounds and Joe's 8 assists also led the games played so far today."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists the Pistons leading the regular-season series with the Sixers 2-1."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Jalen Duren, Javonte Green, Paul Reed and Taurean Prince; Philadelphia was missing Jaylen Brown, Dean Wade and Ariel Hukporti."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit took the lead for good at 7:11 of the first quarter; the biggest Sixers lead all night was 2.",
+        "A 29-point lead in the third quarter, with five rotation players out. That's depth.",
+        "Daniss Jenkins was the game's top scorer with 20 and had a +26.",
+        "Philadelphia shot 3-for-20 from three; Detroit made 14 and had 31 assists to their 17.",
+        "Detroit had 13 steals, scored 13 points off turnovers and won the fast-break battle 23-8.",
+        "At 15-8 the Pistons are 9-3 on the road."
+      ],
+      "notable": [
+        {
+          "stat": "29",
+          "label": "Largest DET lead",
+          "note": "Reached in the third quarter at 8:13"
+        },
+        {
+          "stat": "31-17",
+          "label": "Assist edge",
+          "note": "Detroit had 31 assists on 42 made field goals"
+        },
+        {
+          "stat": "3-20",
+          "label": "PHI from three",
+          "note": "Philadelphia made 15% from deep, while Detroit made 14 of 47"
+        },
+        {
+          "stat": "23-8",
+          "label": "Fast-break points",
+          "note": "A big edge for Detroit in transition"
+        },
+        {
+          "stat": "13",
+          "label": "DET steals",
+          "note": "Collins and Holland II had 3 apiece"
+        },
+        {
+          "stat": "18",
+          "label": "DET points in Q4",
+          "note": "Detroit's lowest quarter, with the game already decided"
+        }
+      ],
+      "story": [
+        "Detroit won the first quarter 31-24 and Isaiah Joe's 26-foot jumper at 7:11 gave it the lead for good. The Pistons outscored Philadelphia 34-19 in the second, including a 9-0 run from 6:01 to 4:05, and led 65-43 at halftime.",
+        "The third quarter pushed the lead to 29 at 8:13 and Detroit led 92-71 going into the fourth. The Sixers outscored Detroit 22-18 in the fourth, but the Pistons closed it out 110-93.",
+        "Jenkins scored 20, Collins added 18 on 6-for-8 shooting, and Thompson had 12 points, 11 rebounds and 7 assists. Detroit made 14 of 47 threes but had 31 assists, 13 steals and a 23-8 fast-break edge, and moved to 15-8 without Cade Cunningham, Jalen Duren and Taurean Prince."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "42-92 (46%)",
+          "opp": "34-75 (45%)"
+        },
+        {
+          "label": "3PT",
+          "det": "14-47 (30%)",
+          "opp": "3-20 (15%)"
+        },
+        {
+          "label": "FT",
+          "det": "12-18 (67%)",
+          "opp": "22-26 (85%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "43",
+          "opp": "42"
+        },
+        {
+          "label": "Assists",
+          "det": "31",
+          "opp": "17"
+        },
+        {
+          "label": "Steals",
+          "det": "13",
+          "opp": "5"
+        },
+        {
+          "label": "Blocks",
+          "det": "3",
+          "opp": "6"
+        },
+        {
+          "label": "Turnovers",
+          "det": "10",
+          "opp": "17"
+        },
+        {
+          "label": "Paint pts",
+          "det": "54",
+          "opp": "54"
+        }
+      ],
+      "share": "Pistons 110, 76ers 93. Detroit went up 29 and moved to 15-8 without Cade, Duren and Prince.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401938680"
+        }
+      ]
+    },
     {
       "id": "g20261205",
       "date": "2026-12-05",
