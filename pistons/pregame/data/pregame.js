@@ -1,7 +1,109 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-10T17:55:00-05:00",
+  "updated": "2026-12-13T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261213",
+      "date": "2026-12-13",
+      "phase": "Regular season",
+      "headline": "Thin Pistons visit the Pacers on Sunday",
+      "dek": "Detroit (15-8) plays at Indiana (9-15) at 5:00 p.m. ET with Cade Cunningham still out and Jalen Duren's status the one to watch.",
+      "keys": [
+        {
+          "title": "Still short-handed, with Duren the question",
+          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery, Dec. 27), Reed (ankle) and Green (groin) out, and Duren (ankle sprain) out with a Dec. 13 return date. One outlet says Duren could return in this game, so check the final report before tip."
+        },
+        {
+          "title": "Indiana is a slight home favorite and a little shaky",
+          "text": "DraftKings has IND -1.5 with a 218.5 total, which implies about 108.5 Detroit points. The Pacers (9-15) are 4-6 at home, beat Miami 138-110 on Dec. 7, then lost 105-106 at Washington on Dec. 10. Tyrese Haliburton is day-to-day with calf soreness and is questionable."
+        },
+        {
+          "title": "Detroit's road form against Indiana's offense",
+          "text": "The Pistons are 9-3 on the road and have won 4 of their last 5 (110-93 at Philadelphia on Dec. 10). Indiana scores 113.0 a game to Detroit's 111.0, but Detroit forces more steals (10.0 vs. 7.6) and shoots a better three-point percentage (36.0% vs. 34.0%). Both teams are on two days' rest."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.4 PTS · 4.4 AST · 38.9% 3PT",
+          "sub": "2026-27 season (23 games); projected for about 37 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.8 PTS · 3.4 3PM · 38.6% 3PT",
+          "sub": "2026-27 season (16 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.2 PTS · 8.3 REB · 5.8 AST",
+          "sub": "2026-27 season (22 games)"
+        },
+        {
+          "team": "IND",
+          "name": "Pascal Siakam",
+          "line": "22.6 PTS · 5.7 REB · 3.6 AST",
+          "sub": "2026-27 season (23 games); Indiana's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "IND",
+          "name": "Andrew Nembhard",
+          "line": "13.6 PTS · 7.2 AST · 2.4 REB",
+          "sub": "2026-27 season (20 games)"
+        }
+      ],
+      "injuryNote": "Per NBA.com's Pacers preview and other outlets, Duren could return in this game even though ESPN's list has him out, and sources disagree on whether Reed is out or day-to-day. Haliburton is questionable (calf or hamstring, depending on the outlet). Projections assume ESPN's list.",
+      "talkingPoints": [
+        "We're 15-8 and first in the Central, coming off a 110-93 win at Philadelphia.",
+        "Cade is still out with his knee, listed back around Dec. 27.",
+        "Duren is the one to watch: ESPN has him out, but he's listed with a Dec. 13 return date.",
+        "Indiana is 9-15 but beat Miami by 28 and lost to Washington by one this week.",
+        "Haliburton is questionable with a sore calf, so we may not see him.",
+        "DraftKings has the Pacers -1.5, total 218.5, and this is the first of four meetings."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Sunday, Dec. 13, 5:00 p.m. ET at Gainbridge Fieldhouse, Indianapolis (DAZN IND, local broadcast)"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and Pacers meet again Jan. 22 in Detroit (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "37 min as the lead guard with Cade out; points above his 14.4 average",
+        "Isaiah Joe": "30 min; no games on his DET line yet, role is an estimate",
+        "Kevin Huerter": "33 min with the roster this thin; points above his 9.8 average",
+        "Ausar Thompson": "35 min; 3-point volume stays near zero",
+        "Elijah Harkless": "18 min; role is an estimate, no games played this season"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (IND -1.5, total 218.5) implies about 108.5 Detroit points.",
+      "ouNotes": {
+        "Daniss Jenkins": "Projected for 37 minutes against a 31.3 average",
+        "Kevin Huerter": "Projected for 33 minutes against a 27.4 average",
+        "John Collins": "Projected for 28 minutes against a 25.7 average"
+      },
+      "pick": {
+        "call": "Pacers by 2",
+        "text": "Just for fun: Detroit is thin without Cade, but Indiana is 4-6 at home and Haliburton is questionable. Pacers 111, Pistons 109."
+      },
+      "share": "Pistons (15-8) visit the Pacers (9-15) today, 5:00 ET. Cade out, Duren a question; IND -1.5, total 218.5. First of four meetings.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910100"
+        },
+        {
+          "title": "NBA.com: Pacers vs. Pistons game preview",
+          "url": "https://www.nba.com/pacers/news/preview-pacers-pistons-261213"
+        }
+      ]
+    },
     {
       "id": "g20261210",
       "date": "2026-12-10",
@@ -26,33 +128,33 @@ window.PISTONS_PREGAME = {
         {
           "team": "DET",
           "name": "Daniss Jenkins",
-          "line": "14.2 PTS \u00b7 4.4 AST \u00b7 38.5% 3PT",
+          "line": "14.2 PTS · 4.4 AST · 38.5% 3PT",
           "sub": "2026-27 season (22 games); projected for about 38 minutes as the lead guard",
           "badge": "Star"
         },
         {
           "team": "DET",
           "name": "Duncan Robinson",
-          "line": "15.8 PTS \u00b7 3.4 3PM \u00b7 39.8% 3PT",
+          "line": "15.8 PTS · 3.4 3PM · 39.8% 3PT",
           "sub": "2026-27 season (15 games)"
         },
         {
           "team": "DET",
           "name": "Ausar Thompson",
-          "line": "11.1 PTS \u00b7 8.2 REB \u00b7 5.7 AST",
+          "line": "11.1 PTS · 8.2 REB · 5.7 AST",
           "sub": "2026-27 season (21 games)"
         },
         {
           "team": "PHI",
           "name": "Tyrese Maxey",
-          "line": "24.7 PTS \u00b7 5.7 AST \u00b7 3.4 REB",
+          "line": "24.7 PTS · 5.7 AST · 3.4 REB",
           "sub": "2026-27 season (23 games); Philadelphia's top scorer",
           "badge": "Star"
         },
         {
           "team": "PHI",
           "name": "Joel Embiid",
-          "line": "19.9 PTS \u00b7 9.1 REB \u00b7 4.6 AST",
+          "line": "19.9 PTS · 9.1 REB · 4.6 AST",
           "sub": "2026-27 season (17 games)"
         }
       ],
