@@ -1,21 +1,21 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-13T14:55:00-05:00",
+  "updated": "2026-12-13T15:55:00-05:00",
   "games": [
     {
       "id": "g20261213",
       "date": "2026-12-13",
       "phase": "Regular season",
-      "headline": "Thin Pistons visit the Pacers on Sunday",
-      "dek": "Detroit (15-8) plays at Indiana (9-15) at 5:00 p.m. ET with Cade Cunningham, Jalen Duren and Paul Reed all out and Tyrese Haliburton questionable.",
+      "headline": "Thin Pistons visit a Haliburton-less Pacers team",
+      "dek": "Detroit (15-8) plays at Indiana (9-15) at 5:00 p.m. ET with Cade Cunningham, Jalen Duren and Paul Reed out; ESPN now lists Tyrese Haliburton out too.",
       "keys": [
         {
           "title": "Still short-handed, with the centers out",
           "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery, Dec. 27), Reed (ankle) and Green (groin) out, and Duren (ankle sprain) out with Dec. 14 return dates for Duren, Reed and Green. The team ruled all three out for this game on Saturday, so John Collins and Tolu Smith should share the center minutes (Smith had 11 points and 10 rebounds in 24 minutes at Philadelphia)."
         },
         {
-          "title": "Indiana is a slight home favorite and a little shaky",
-          "text": "DraftKings has IND -2.5 (moved from -1.5 this morning) with a 218.5 total, which implies about 108 Detroit points. The Pacers (9-15) are 4-6 at home, beat Miami 138-110 on Dec. 7, then lost 105-106 at Washington on Dec. 10. Tyrese Haliburton is day-to-day with right calf soreness and Johnny Furphy is out."
+          "title": "The line flipped, and Haliburton is now listed out",
+          "text": "DraftKings now has Detroit -1.5 (it was Indiana -2.5 earlier today) with a 216.5 total. ESPN's list, updated about 3:27 p.m. ET, shows Tyrese Haliburton out (right calf soreness, listed back Dec. 16), along with Johnny Furphy (knee), Quenton Jackson and Ben Sheppard. The Pacers (9-15) are 4-6 at home, beat Miami 138-110 on Dec. 7 and lost 105-106 at Washington on Dec. 10."
         },
         {
           "title": "Detroit's road form against Indiana's offense",
@@ -56,14 +56,14 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (20 games)"
         }
       ],
-      "injuryNote": "ESPN's list (checked 2:50 p.m. ET; Furphy updated 11:16 a.m.) has Duren, Reed and Green out with Dec. 14 return dates, and Cunningham and Prince out until about Dec. 27. For Indiana, Haliburton is day-to-day (right calf soreness) and Johnny Furphy is out (knee, listed back Dec. 16). Quenton Jackson and Ben Sheppard are also out. Projections assume ESPN's list; check the final report before tip.",
+      "injuryNote": "ESPN's list (checked 3:50 p.m. ET) has Duren, Reed and Green out with Dec. 14 return dates, and Cunningham and Prince out until about Dec. 27. For Indiana, Haliburton moved from questionable to out (right calf soreness, ESPN update about 3:27 p.m. ET, listed back Dec. 16), and Johnny Furphy, Quenton Jackson and Ben Sheppard are out. Projections assume ESPN's list; check the final report before tip.",
       "talkingPoints": [
         "We're 15-8 and first in the Central, coming off a 110-93 win at Philadelphia.",
         "Cade is still out with his knee, listed back around Dec. 27.",
         "Duren, Reed and Green were all ruled out Saturday, so it's Collins and Tolu Smith at center again.",
         "Indiana is 9-15 but beat Miami by 28 and lost to Washington by one this week.",
-        "Haliburton is day-to-day with a sore calf, so we may not see him.",
-        "DraftKings has the Pacers -2.5, total 218.5, and this is the first of four meetings."
+        "Haliburton is now listed out with a sore calf, so Indiana is without its point guard.",
+        "DraftKings flipped to the Pistons -1.5, total 216.5, and this is the first of four meetings."
       ],
       "facts": [
         {
@@ -82,17 +82,17 @@ window.PISTONS_PREGAME = {
         "Ausar Thompson": "35 min; 3-point volume stays near zero",
         "Elijah Harkless": "18 min; role is an estimate, no games played this season"
       },
-      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (IND -2.5, total 218.5) implies about 108 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 216.5) implies about 109 Detroit points.",
       "ouNotes": {
         "Daniss Jenkins": "Projected for 37 minutes against a 31.3 average",
         "Kevin Huerter": "Projected for 33 minutes against a 27.4 average",
         "John Collins": "Projected for 28 minutes against a 25.7 average"
       },
       "pick": {
-        "call": "Pacers by 2",
-        "text": "Just for fun: Detroit is thin without Cade, but Indiana is 4-6 at home and Haliburton's calf is a question. Pacers 111, Pistons 109."
+        "call": "Pistons by 2",
+        "text": "Just for fun: Detroit is thin without Cade, but Indiana is 4-6 at home and now has no Haliburton. Pistons 110, Pacers 108."
       },
-      "share": "Pistons (15-8) visit the Pacers (9-15) today, 5:00 ET. Cade, Duren, Reed out; IND -2.5, total 218.5. First of four meetings.",
+      "share": "Pistons (15-8) visit the Pacers (9-15) today, 5:00 ET. Cade, Duren, Reed out; Haliburton now out for IND; DET -1.5, total 216.5.",
       "sources": [
         {
           "title": "ESPN game page",
