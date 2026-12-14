@@ -1,25 +1,25 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-14T12:55:00-05:00",
+  "updated": "2026-12-14T16:55:00-05:00",
   "games": [
     {
       "id": "g20261214",
       "date": "2026-12-14",
       "phase": "Regular season",
       "headline": "Pistons host the Nets on a back-to-back",
-      "dek": "Detroit (15-9) hosts Brooklyn (8-16) at 7:00 p.m. ET, one night after a 108-122 loss at Indiana, with Cade Cunningham and Jalen Duren out and Paul Reed and Javonte Green likely out too.",
+      "dek": "Detroit (15-9) hosts Brooklyn (8-16) at 7:00 p.m. ET, one night after a 108-122 loss at Indiana, with Cunningham, Duren, Reed and Green all out and new Net Trey Murphy III out too.",
       "keys": [
         {
           "title": "Back-to-back with a thin roster",
-          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery, Dec. 27) and Duren (ankle) out. Reed (ankle) and Green (groin) moved to day-to-day on ESPN's list this morning, but the AP preview lists both out, so the projections treat them as out. Both teams played Sunday, so there is no rest edge."
+          "text": "ESPN now lists Duren (ankle), Reed (ankle) and Green (groin) out, all with a Dec. 16 return date, along with Cunningham (knee, back around Dec. 27) and Prince (knee surgery, Dec. 27). Both teams played Sunday, so there is no rest edge."
         },
         {
           "title": "Detroit is the big favorite",
-          "text": "DraftKings has Detroit -8.5 with a 213.5 total (Pistons -325, Nets +262), which implies about 111 Detroit points. Brooklyn is 6-8 on the road and lost 105-115 to Boston on Sunday."
+          "text": "DraftKings has moved to Detroit -9.5 with a 213.5 total (Pistons -357, Nets +285). Brooklyn is 6-8 on the road and lost 105-115 to Boston on Sunday."
         },
         {
           "title": "Turnovers and the series",
-          "text": "Detroit won the first meeting 110-94 on Oct. 30 and leads the series 1-0. Brooklyn turns it over 16.6 times a game to Detroit's 13.2 and forces fewer steals (8.1 vs. 9.8), while the Nets make more threes (15.0 vs. 13.2). Trey Murphy III and Jordan Poole, added in a trade with New Orleans, debuted Sunday against Boston."
+          "text": "Detroit won the first meeting 110-94 on Oct. 30 and leads the series 1-0. Brooklyn turns it over 16.6 times a game to Detroit's 13.2 and forces fewer steals (8.1 vs. 9.8), while the Nets make more threes (15.0 vs. 13.2). Trey Murphy III, who debuted for Brooklyn Sunday, is now listed out with a knee issue (Dec. 16 return date) as of ESPN's 1:06 p.m. update."
         }
       ],
       "watch": [
@@ -51,20 +51,20 @@ window.PISTONS_PREGAME = {
         },
         {
           "team": "BKN",
-          "name": "Trey Murphy III",
-          "line": "16.9 PTS · 4.7 REB · 2.8 AST",
-          "sub": "2026-27 season (17 games); debuted for Brooklyn Sunday after the trade"
+          "name": "Jordan Poole",
+          "line": "12.2 PTS · 2.8 AST · 40.7% 3PT",
+          "sub": "2026-27 season (20 games); debuted for Brooklyn Sunday after the trade"
         }
       ],
-      "injuryNote": "ESPN's list (checked 12:50 p.m. ET Dec. 14) has Duren, Cunningham and Prince out, and Reed and Green day-to-day (updated about 10:09 a.m.). The AP game preview lists Cunningham, Duren, Reed, Green and Prince all out, so projections treat all five as out. For Brooklyn, Grant Nelson (ankle) is day-to-day, Moritz Wagner (knee, Dec. 18) and Nolan Traore (hamstring, Jan. 27) are out. Check the final report before tip.",
+      "injuryNote": "ESPN's list (checked 4:50 p.m. ET Dec. 14) has Duren, Reed, Green, Cunningham and Prince out for Detroit. For Brooklyn, Trey Murphy III (knee, Dec. 16), Moritz Wagner (knee, Dec. 18) and Nolan Traore (hamstring, Jan. 27) are out. Check the final report before tip.",
       "talkingPoints": [
         "We're 15-9 and first in the Central, but we lost 122-108 at Indiana last night.",
         "Cade is still out with his knee, listed back around Dec. 27.",
-        "ESPN has Reed and Green day-to-day, but the AP preview has Duren, Reed and Green out, so it's thin up front again.",
+        "ESPN now has Duren, Reed and Green all out, so it's thin up front again.",
         "Brooklyn is 8-16 and lost to Boston on Sunday, but won three of its previous four.",
-        "Murphy and Poole just got traded to Brooklyn and played their first game Sunday.",
+        "Murphy debuted for Brooklyn Sunday but is out tonight with a knee issue; Poole is the other new guy.",
         "We beat them 110-94 on Oct. 30 and lead the series 1-0.",
-        "DraftKings has the Pistons -8.5 with a 213.5 total."
+        "DraftKings has the Pistons -9.5 with a 213.5 total."
       ],
       "facts": [
         {
@@ -84,7 +84,7 @@ window.PISTONS_PREGAME = {
         "John Collins": "28 min at center-ish minutes with Duren, Reed out",
         "Elijah Harkless": "17 min; role is an estimate"
       },
-      "projNote": "Not projected: Cunningham, Duren, Prince (out), Reed and Green (treated as out per the AP preview; ESPN has them day-to-day), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -8.5, total 213.5) implies about 111 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren, Prince, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -9.5, total 213.5) implies about 111.5 Detroit points.",
       "ouNotes": {
         "Daniss Jenkins": "Projected for 35 minutes against a 31.3 average",
         "Kevin Huerter": "Projected for 30 minutes against a 27.3 average",
@@ -92,17 +92,13 @@ window.PISTONS_PREGAME = {
       },
       "pick": {
         "call": "Pistons by 9",
-        "text": "Just for fun: Detroit is thin without Cade but is a big home favorite against a Brooklyn team that is 8-16. Pistons 112, Nets 103."
+        "text": "Just for fun: Detroit is thin without Cade but is a big home favorite against a Brooklyn team that is 8-16 and missing Murphy. Pistons 112, Nets 103."
       },
-      "share": "Pistons (15-9) host the Nets (8-16) tonight, 7:00 ET. Cade, Duren out; Reed, Green likely out. DET -8.5, total 213.5.",
+      "share": "Pistons (15-9) host the Nets (8-16) tonight, 7:00 ET. Cade, Duren, Reed, Green out; Murphy out for BKN. DET -9.5, total 213.5.",
       "sources": [
         {
           "title": "ESPN game page",
           "url": "https://www.espn.com/nba/game/_/gameId/401910105"
-        },
-        {
-          "title": "AP preview: Brooklyn takes road win streak into matchup with Detroit",
-          "url": "https://abcnews.com/Sports/wireStory/brooklyn-takes-road-win-streak-matchup-detroit-138898410"
         }
       ]
     },
