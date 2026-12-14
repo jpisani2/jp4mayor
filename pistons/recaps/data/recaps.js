@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-10T21:35:00-05:00",
+  "updated": "2026-12-13T19:40:00-05:00",
   "games": [
+    {
+      "id": "g20261213",
+      "date": "2026-12-13",
+      "phase": "Regular season",
+      "home": false,
+      "venue": "Gainbridge Fieldhouse, Indianapolis",
+      "attendance": 17274,
+      "opp": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "short": "Pacers",
+        "score": 122,
+        "quarters": [
+          23,
+          41,
+          29,
+          29
+        ]
+      },
+      "det": {
+        "score": 108,
+        "quarters": [
+          24,
+          29,
+          28,
+          27
+        ]
+      },
+      "result": "L",
+      "record": "15-9",
+      "headline": "Pacers' 41-point second quarter sinks Pistons, 122-108",
+      "dek": "Indiana outscored Detroit 41-29 in the second quarter, led by as many as 17 and held off the Pistons' late push behind Aaron Nesmith's 32 and Ivica Zubac's 28 and 16.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "23 PTS \u00b7 5-9 3PT \u00b7 6-6 FT",
+          "sub": "Team-high 23 on 6-for-13 shooting in 33 minutes, plus 4 assists",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "19 PTS \u00b7 9 REB \u00b7 2 STL \u00b7 2 BLK",
+          "sub": "8-for-13 from the field in 33 minutes"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "18 PTS \u00b7 3-11 3PT \u00b7 7-8 FT",
+          "sub": "Shot 4-for-13 and was ejected with two technicals at 4:21 of the fourth"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "9 PTS \u00b7 8 REB \u00b7 5 BLK",
+          "sub": "Five blocks, but 4 turnovers and a team-worst -16"
+        },
+        {
+          "team": "IND",
+          "name": "Aaron Nesmith",
+          "line": "32 PTS \u00b7 6-8 3PT \u00b7 10-11 FT",
+          "sub": "8-for-14 from the field with no turnovers in 34 minutes"
+        },
+        {
+          "team": "IND",
+          "name": "Ivica Zubac",
+          "line": "28 PTS \u00b7 16 REB \u00b7 9 OREB",
+          "sub": "13-for-20 from the field with nine offensive rebounds, in 36 minutes"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Nesmith's 32 points were tied for second among the day's player lines in the digest, behind Jayson Tatum's 36 and level with Shai Gilgeous-Alexander. Jenkins' 23 ranked sixth. Zubac's 16 rebounds led the day and Nembhard's 10 assists were third."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists Indiana leading the regular-season series 1-0."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Jalen Duren, Javonte Green, Paul Reed and Taurean Prince; Indiana was missing Tyrese Haliburton, Johnny Furphy, Quenton Jackson and Ben Sheppard."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit led 24-23 after one, then Indiana won the second quarter 41-29 and led 64-53 at halftime.",
+        "Indiana's lead reached 17 in the third quarter, at 5:31.",
+        "Nesmith hit 6 of 8 threes, went 10-for-11 at the line and had zero turnovers.",
+        "Zubac grabbed nine offensive boards on his way to 28 points and 16 rebounds; Indiana had 16 offensive rebounds to Detroit's 10.",
+        "Indiana outscored Detroit 50-38 in the paint, and Detroit missed 10 free throws (25-for-35).",
+        "Duncan Robinson was ejected in the fourth after two technicals, in a game with 10 technical fouls and two flagrants."
+      ],
+      "notable": [
+        {
+          "stat": "41-29",
+          "label": "Second quarter",
+          "note": "Indiana turned a 24-23 deficit into a 64-53 halftime lead"
+        },
+        {
+          "stat": "17",
+          "label": "Largest IND lead",
+          "note": "Reached in the third quarter at 5:31; Detroit's largest lead was 4"
+        },
+        {
+          "stat": "16-10",
+          "label": "Offensive rebounds",
+          "note": "Zubac alone had 9 for Indiana"
+        },
+        {
+          "stat": "50-38",
+          "label": "Points in the paint",
+          "note": "Indiana had the edge inside"
+        },
+        {
+          "stat": "11-6",
+          "label": "Blocks",
+          "note": "Detroit had 11, with Thompson's 5 leading the way"
+        },
+        {
+          "stat": "23-24",
+          "label": "Indiana free throws",
+          "note": "The Pacers made 96% from the line; Detroit shot 25-for-35"
+        }
+      ],
+      "story": [
+        "Detroit led 24-23 after the first quarter, but Indiana opened the second with a 10-0 run and outscored the Pistons 41-29 in the period to lead 64-53 at the half. The Pacers stretched it to 93-81 after three, with a largest lead of 17 at 5:31 of the third.",
+        "Nesmith made 6 of 8 threes and 10 of 11 free throws for 32 points, and Zubac added 28 points and 16 rebounds, nine of them offensive. Indiana shot 15-for-33 from three, made 23 of 24 free throws and outscored Detroit 50-38 in the paint.",
+        "Jenkins led Detroit with 23 and Collins had 19 and 9, while Ebuka Okorie scored 13 in 15 minutes off the bench. The fourth quarter got heated: Robinson was ejected, the teams combined for 10 technical fouls on the night, and Detroit cut it to 115-107 at 1:29 before falling 122-108 and dropping to 15-9 without Cunningham, Duren and Prince."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "35-78 (45%)",
+          "opp": "42-93 (45%)"
+        },
+        {
+          "label": "3PT",
+          "det": "13-36 (36%)",
+          "opp": "15-33 (45%)"
+        },
+        {
+          "label": "FT",
+          "det": "25-35 (71%)",
+          "opp": "23-24 (96%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "40",
+          "opp": "46"
+        },
+        {
+          "label": "Assists",
+          "det": "23",
+          "opp": "29"
+        },
+        {
+          "label": "Steals",
+          "det": "6",
+          "opp": "12"
+        },
+        {
+          "label": "Blocks",
+          "det": "11",
+          "opp": "6"
+        },
+        {
+          "label": "Turnovers",
+          "det": "16",
+          "opp": "11"
+        },
+        {
+          "label": "Paint pts",
+          "det": "38",
+          "opp": "50"
+        }
+      ],
+      "share": "Pacers 122, Pistons 108: Indiana's 41-point second quarter and Aaron Nesmith's 32 doomed Detroit in Indy.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910100"
+        }
+      ]
+    },
     {
       "id": "g20261210",
       "date": "2026-12-10",
