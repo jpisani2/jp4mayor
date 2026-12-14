@@ -1,7 +1,105 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-13T15:55:00-05:00",
+  "updated": "2026-12-14T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261214",
+      "date": "2026-12-14",
+      "phase": "Regular season",
+      "headline": "Pistons host the Nets on a back-to-back",
+      "dek": "Detroit (15-9) hosts Brooklyn (8-16) at 7:00 p.m. ET, one night after a 108-122 loss at Indiana, with Cade Cunningham, Duren, Reed and Green listed out.",
+      "keys": [
+        {
+          "title": "Back-to-back with a thin roster",
+          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery, Dec. 27), Duren (ankle), Reed (ankle) and Green (groin) out; the last three carry Dec. 14 return dates, so check the final report before tip. Both teams played Sunday, so there is no rest edge."
+        },
+        {
+          "title": "Detroit is the big favorite",
+          "text": "DraftKings has Detroit -8.5 with a 213.5 total (Pistons -325, Nets +262), which implies about 111 Detroit points. Brooklyn is 6-8 on the road and lost 105-115 to Boston on Sunday."
+        },
+        {
+          "title": "Turnovers and the series",
+          "text": "Detroit won the first meeting 110-94 on Oct. 30 and leads the series 1-0. Brooklyn turns it over 16.5 times a game to Detroit's 13.1 and forces fewer steals (8.3 vs. 10.0), while the Nets make more threes (14.9 vs. 13.2)."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.4 PTS · 4.4 AST · 38.9% 3PT",
+          "sub": "2026-27 season (23 games); projected for about 37 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.8 PTS · 3.4 3PM · 38.6% 3PT",
+          "sub": "2026-27 season (16 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.2 PTS · 8.3 REB · 5.8 AST",
+          "sub": "2026-27 season (22 games)"
+        },
+        {
+          "team": "BKN",
+          "name": "Julius Randle",
+          "line": "22.4 PTS · 6.0 REB · 4.6 AST",
+          "sub": "2026-27 season (23 games); Brooklyn's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "BKN",
+          "name": "Trey Murphy III",
+          "line": "17.2 PTS · 4.8 REB · 2.8 AST",
+          "sub": "2026-27 season (16 games)"
+        }
+      ],
+      "injuryNote": "ESPN's list (checked 5:50 a.m. ET Dec. 14) has Duren, Reed and Green out with Dec. 14 return dates and Cunningham and Prince out until about Dec. 27. For Brooklyn, Grant Nelson (ankle, Dec. 14), Moritz Wagner (knee, Dec. 18) and Nolan Traore (hamstring, Jan. 27) are listed out. Projections assume ESPN's list; later updates may change them.",
+      "talkingPoints": [
+        "We're 15-9 and first in the Central, but we lost 122-108 at Indiana last night.",
+        "Cade is still out with his knee, listed back around Dec. 27.",
+        "Duren, Reed and Green are listed out with Dec. 14 return dates, so watch the final report.",
+        "Brooklyn is 8-16 and lost to Boston on Sunday, but won three of its previous four.",
+        "We beat them 110-94 on Oct. 30 and lead the series 1-0.",
+        "DraftKings has the Pistons -8.5 with a 213.5 total."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Monday, Dec. 14, 7:00 p.m. ET at Little Caesars Arena, Detroit (DAZN, YES for Brooklyn's away broadcast)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again March 13 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "37 min as the lead guard with Cade out; points above his 14.4 average",
+        "Isaiah Joe": "30 min; few games on his DET line, role is an estimate",
+        "Kevin Huerter": "33 min with the roster this thin; points above his 9.8 average",
+        "Ausar Thompson": "35 min; 3-point volume stays near zero",
+        "Elijah Harkless": "18 min; role is an estimate, no games played this season"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -8.5, total 213.5) implies about 111 Detroit points.",
+      "ouNotes": {
+        "Daniss Jenkins": "Projected for 37 minutes against a 31.3 average",
+        "Kevin Huerter": "Projected for 33 minutes against a 27.4 average",
+        "John Collins": "Projected for 28 minutes against a 25.7 average"
+      },
+      "pick": {
+        "call": "Pistons by 9",
+        "text": "Just for fun: Detroit is thin without Cade but is a big home favorite against a Brooklyn team that is 8-16. Pistons 112, Nets 103."
+      },
+      "share": "Pistons (15-9) host the Nets (8-16) tonight, 7:00 ET. Cade out; DET -8.5, total 213.5. We won the first meeting 110-94.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910105"
+        }
+      ]
+    },
     {
       "id": "g20261213",
       "date": "2026-12-13",
