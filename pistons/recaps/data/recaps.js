@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-13T19:40:00-05:00",
+  "updated": "2026-12-14T21:55:00-05:00",
   "games": [
+    {
+      "id": "g20261214",
+      "date": "2026-12-14",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 18962,
+      "opp": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "short": "Nets",
+        "score": 108,
+        "quarters": [
+          22,
+          30,
+          25,
+          31
+        ]
+      },
+      "det": {
+        "score": 106,
+        "quarters": [
+          28,
+          24,
+          29,
+          25
+        ]
+      },
+      "result": "L",
+      "record": "15-10",
+      "headline": "Randle's buzzer-beater lifts Nets past Pistons, 108-106",
+      "dek": "Julius Randle hit a 15-foot fadeaway with 0.3 seconds left, answering Daniss Jenkins' game-tying three from 27 feet with 1.8 seconds to go.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "21 PTS · 5-8 3PT · 8-14 FG",
+          "sub": "Hit the 27-foot game-tying three with 1.8 seconds left, but also had 4 turnovers",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "15 PTS · 7 AST · 3-6 3PT",
+          "sub": "Seven assists and 4-for-4 at the line in 35 minutes"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "12 PTS · 9 REB · 6 AST",
+          "sub": "5-for-8 from the field with 4 offensive rebounds and 2 steals"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "8 PTS · 4 TO · 5 PF",
+          "sub": "3-for-9 shooting in 18 minutes with five fouls and a fourth-quarter technical"
+        },
+        {
+          "team": "BKN",
+          "name": "Julius Randle",
+          "line": "25 PTS · 11 REB · 9-21 FG",
+          "sub": "Hit the 15-foot game-winner with 0.3 seconds left, despite 6 turnovers"
+        },
+        {
+          "team": "BKN",
+          "name": "Mikel Brown Jr.",
+          "line": "22 PTS · 8 AST · 3-7 3PT",
+          "sub": "8-for-16 from the field with 2 steals and no turnovers in 31 minutes"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Randle's 25 points were fourth among the day's player lines in the digest, and Jenkins' 21 was sixth, behind Scottie Barnes' 29 and Jalen Suggs and Joel Embiid at 26. Randle's 11 rebounds were tied for second, Brown's 8 assists were tied for the day's best, and Joe's 7 were third."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists the regular-season series as tied 1-1."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Jalen Duren, Javonte Green, Paul Reed and Taurean Prince; Brooklyn was missing Trey Murphy III, Moritz Wagner and Nolan Traore."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit led 28-22 after one, Brooklyn won the second 30-24, and it was tied 52-52 at halftime.",
+        "Jenkins tied it 106-106 with a 27-foot three off a Kevin Huerter assist with 1.8 seconds left.",
+        "Randle answered with a 15-foot fadeaway (Egor Demin assist) with 0.3 seconds left, the last lead change of the night.",
+        "Detroit turned it over 20 times and Brooklyn scored 26 points off those turnovers; Detroit got 18 off Brooklyn's 15.",
+        "The Pistons won the paint 56-38 and shot 52% from the field, but Brooklyn went 28-for-31 at the line to Detroit's 20-for-23.",
+        "Demin came off the bench for 19 points and made all 9 of his free throws."
+      ],
+      "notable": [
+        {
+          "stat": "0.3",
+          "label": "Seconds left on the winner",
+          "note": "Randle's fadeaway came after Jenkins tied it at 106 with 1.8 left"
+        },
+        {
+          "stat": "20-15",
+          "label": "Turnovers",
+          "note": "Brooklyn scored 26 points off Detroit's giveaways, Detroit 18 off Brooklyn's"
+        },
+        {
+          "stat": "56-38",
+          "label": "Points in the paint",
+          "note": "Detroit dominated inside but still lost"
+        },
+        {
+          "stat": "28-31",
+          "label": "Brooklyn free throws",
+          "note": "The Nets shot 90% at the line and took 8 more attempts than Detroit"
+        },
+        {
+          "stat": "12",
+          "label": "Largest DET lead",
+          "note": "Reached in the second quarter at 4:30; Brooklyn's biggest was 6"
+        },
+        {
+          "stat": "9-9",
+          "label": "Egor Demin at the line",
+          "note": "Perfect from the stripe on the way to 19 points off the bench"
+        }
+      ],
+      "story": [
+        "Detroit led 28-22 after the first quarter and built a 12-point lead in the second, but Brooklyn won that quarter 30-24 and the teams went to the half tied at 52. The Pistons led 81-77 after three, then Brooklyn won the fourth 31-25, with an 8-0 run to open it and a late DET 9-0 run in between keeping it tight.",
+        "Brooklyn finished with Randle's 25 points and 11 rebounds, 22 and 8 from Mikel Brown Jr., 21 from Noah Clowney and 19 off the bench from Demin. Detroit got 21 from Jenkins, 15 and 7 assists from Joe and 12, 9 and 6 from Thompson, and shot 52% to Brooklyn's 43%.",
+        "Turnovers and the line were the difference: Detroit gave it away 20 times and Brooklyn went 28-for-31 from the line. Jenkins' three tied it 106-106 with 1.8 seconds left, but Randle's fadeaway at 0.3 sent the Pistons to 15-10 without Cunningham, Duren and Prince."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "38-73 (52%)",
+          "opp": "34-79 (43%)"
+        },
+        {
+          "label": "3PT",
+          "det": "10-26 (38%)",
+          "opp": "12-33 (36%)"
+        },
+        {
+          "label": "FT",
+          "det": "20-23 (87%)",
+          "opp": "28-31 (90%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "33",
+          "opp": "37"
+        },
+        {
+          "label": "Assists",
+          "det": "26",
+          "opp": "21"
+        },
+        {
+          "label": "Steals",
+          "det": "7",
+          "opp": "11"
+        },
+        {
+          "label": "Blocks",
+          "det": "5",
+          "opp": "6"
+        },
+        {
+          "label": "Turnovers",
+          "det": "20",
+          "opp": "15"
+        },
+        {
+          "label": "Paint pts",
+          "det": "56",
+          "opp": "38"
+        }
+      ],
+      "share": "Nets 108, Pistons 106: Randle's fadeaway with 0.3 left beat Detroit after Jenkins tied it from 27 feet.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910105"
+        }
+      ]
+    },
     {
       "id": "g20261213",
       "date": "2026-12-13",
