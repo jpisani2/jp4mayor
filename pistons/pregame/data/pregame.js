@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-16T16:58:00-05:00",
+  "updated": "2026-12-16T17:58:00-05:00",
   "games": [
     {
       "id": "g20261216",
@@ -27,7 +27,7 @@ window.PISTONS_PREGAME = {
           "team": "DET",
           "name": "Daniss Jenkins",
           "line": "15.0 PTS · 4.4 AST · 41.3% 3PT",
-          "sub": "2026-27 season (25 games); projected for about 35 minutes as the lead guard",
+          "sub": "2026-27 season (25 games); projected for about 33 minutes as the lead guard",
           "badge": "Star"
         },
         {
@@ -76,8 +76,8 @@ window.PISTONS_PREGAME = {
         }
       ],
       "projNotes": {
-        "Daniss Jenkins": "35 min as the lead guard with Cade out; above his 15.0 average",
-        "Isaiah Joe": "30 min if the illness doesn't limit him (probable); few games on his DET line",
+        "Daniss Jenkins": "33 min as lead guard with Cade out; above his 31.5 average",
+        "Isaiah Joe": "29 min if the illness doesn't limit him (probable)",
         "Duncan Robinson": "31 min; Phoenix gives up fewer threes than usual",
         "John Collins": "27 min with Duren, Reed out",
         "Ausar Thompson": "33 min; 3-point volume stays near zero",
@@ -85,9 +85,9 @@ window.PISTONS_PREGAME = {
       },
       "projNote": "Not projected: Cunningham, Prince, Reed and Green (out) and Duren (questionable, treated as out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). If Duren plays, expect the other big-man minutes to drop. The line (DET -5.5, total 214.5) implies about 110 Detroit points.",
       "ouNotes": {
-        "Daniss Jenkins": "Projected for 35 minutes against a 31.5 average",
+        "John Collins": "Projected threes run below his average; PHX gives forwards fewer",
         "Ausar Thompson": "Projected for 33 minutes; assist rate has run below his average lately",
-        "Isaiah Joe": "Projected for 30 minutes; assists per minute have run below his average"
+        "Isaiah Joe": "Projected for 29 minutes; assists per minute have run below his average"
       },
       "pick": {
         "call": "Pistons by 4",
