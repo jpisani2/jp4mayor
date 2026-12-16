@@ -1,70 +1,69 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-16T05:55:00-05:00",
+  "updated": "2026-12-16T12:55:00-05:00",
   "games": [
     {
       "id": "g20261216",
       "date": "2026-12-16",
       "phase": "Regular season",
       "headline": "Pistons look to snap a skid against Phoenix",
-      "dek": "Detroit (15-10) hosts Phoenix (11-14) at 7:00 p.m. ET, losers of two straight, with Cunningham out and Duren a game-time call.",
+      "dek": "Detroit (15-10) hosts Phoenix (11-14) at 7:00 p.m. ET, losers of two straight, with Cunningham out and Duren questionable for a possible first game since Oct. 23.",
       "keys": [
         {
           "title": "Short-handed again",
-          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery), Reed (ankle) and Green (groin) out, and Duren (ankle) with a Dec. 16 return date. Reports from Tuesday evening call Duren questionable, so his status is a game-time call."
+          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery), Reed (ankle) and Green (groin) out. Duren (hamstring, ankle) is questionable after missing 23 straight games; reports say his status depends on pregame evaluation, and ESPN still shows him out."
         },
         {
           "title": "Two straight losses",
           "text": "Detroit lost 122-108 at Indiana on Dec. 13 and 108-106 to Brooklyn on Dec. 14. Phoenix beat Atlanta 124-106 on Dec. 14 after losing three straight, and is 4-6 on the road."
         },
         {
-          "title": "Favorite, but not by much",
-          "text": "DraftKings has Detroit -4.5 with a 216.5 total (Pistons -202, Suns +168). Phoenix is missing Mark Williams (shoulder surgery) and has Kennard, Gillespie and Peat out on ESPN's list."
+          "title": "Favorite, by a bit more",
+          "text": "DraftKings moved to Detroit -5.5 with a 214.5 total (Pistons -202, Suns +168). Phoenix is missing Mark Williams (shoulder surgery), Gillespie and Peat, and ESPN's 12:41 p.m. update now lists Luke Kennard out (back), after he was doubtful."
         }
       ],
       "watch": [
         {
           "team": "DET",
           "name": "Daniss Jenkins",
-          "line": "15.0 PTS \u00b7 4.4 AST \u00b7 41.3% 3PT",
+          "line": "15.0 PTS · 4.4 AST · 41.3% 3PT",
           "sub": "2026-27 season (25 games); projected for about 35 minutes as the lead guard",
           "badge": "Star"
         },
         {
           "team": "DET",
           "name": "Duncan Robinson",
-          "line": "15.6 PTS \u00b7 3.2 3PM \u00b7 37.4% 3PT",
+          "line": "15.6 PTS · 3.2 3PM · 37.4% 3PT",
           "sub": "2026-27 season (18 games)"
         },
         {
           "team": "DET",
           "name": "Ausar Thompson",
-          "line": "11.1 PTS \u00b7 8.3 REB \u00b7 5.6 AST",
+          "line": "11.1 PTS · 8.3 REB · 5.6 AST",
           "sub": "2026-27 season (24 games)"
         },
         {
           "team": "PHX",
           "name": "Devin Booker",
-          "line": "24.8 PTS \u00b7 5.0 AST \u00b7 46.2% FG",
+          "line": "24.8 PTS · 5.0 AST · 46.2% FG",
           "sub": "2026-27 season (25 games); Phoenix's top scorer",
           "badge": "Star"
         },
         {
           "team": "PHX",
           "name": "Dillon Brooks",
-          "line": "17.4 PTS \u00b7 2.1 3PM \u00b7 44.2% 3PT",
+          "line": "17.4 PTS · 2.1 3PM · 44.2% 3PT",
           "sub": "2026-27 season (25 games)"
         }
       ],
-      "injuryNote": "ESPN's list (checked 5:50 a.m. ET Dec. 16) has Cunningham, Prince, Reed, Green and Duren out for Detroit. Yahoo and Hunter Patterson's reporting from Tuesday evening list Duren as questionable. For Phoenix, ESPN has Mark Williams, Collin Gillespie, Koa Peat and Luke Kennard out. Check the final report before tip.",
+      "injuryNote": "ESPN's list (checked 12:50 p.m. ET Dec. 16) has Cunningham, Prince, Reed, Green and Duren out for Detroit; Yahoo, ClutchPoints and Athlon report Duren as questionable (hamstring strain, ankle sprain). For Phoenix, ESPN has Williams, Gillespie, Peat and Kennard out. Check the final report before tip.",
       "talkingPoints": [
         "We're 15-10 and still first in the Central, but we've lost two straight.",
         "Cade is still out with his knee, listed back around Dec. 27.",
-        "Duren is the big question mark: questionable per reports, out on ESPN's list.",
+        "Duren is questionable for the first time in 23 games; ESPN still lists him out.",
         "Phoenix is 11-14 and beat Atlanta by 18 on Monday after three straight losses.",
         "Booker is averaging 24.8 and Brooks is shooting 44.2% from three.",
-        "This is the first of two meetings; the second is Feb. 10.",
-        "DraftKings has the Pistons -4.5 with a 216.5 total."
+        "Kennard is now out for Phoenix, which leaves their bench thin."
       ],
       "facts": [
         {
@@ -84,16 +83,17 @@ window.PISTONS_PREGAME = {
         "Ausar Thompson": "33 min; 3-point volume stays near zero",
         "Elijah Harkless": "17 min; role is an estimate"
       },
-      "projNote": "Not projected: Cunningham, Duren, Prince, Reed and Green (out per ESPN), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). If Duren plays, expect the other big-man minutes to drop. The line (DET -4.5, total 216.5) implies about 110.5 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren, Prince, Reed and Green (out per ESPN), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). If Duren plays, expect the other big-man minutes to drop. The line (DET -5.5, total 214.5) implies about 110 Detroit points.",
       "ouNotes": {
         "Daniss Jenkins": "Projected for 35 minutes against a 31.5 average",
-        "Ausar Thompson": "Projected for 33 minutes; assist rate has run below his average lately"
+        "Ausar Thompson": "Projected for 33 minutes; assist rate has run below his average lately",
+        "Isaiah Joe": "Projected for 30 minutes; assists per minute have run below his average"
       },
       "pick": {
         "call": "Pistons by 4",
         "text": "Just for fun: Detroit is thin without Cade but plays at home against a Phoenix team that is 4-6 on the road. Pistons 111, Suns 107."
       },
-      "share": "Pistons (15-10) host the Suns (11-14) tonight, 7:00 ET. Cade out, Duren questionable. DET -4.5, total 216.5.",
+      "share": "Pistons (15-10) host the Suns (11-14) tonight, 7:00 ET. Cade out, Duren questionable, Kennard out for PHX. DET -5.5, total 214.5.",
       "sources": [
         {
           "title": "ESPN game page",
@@ -102,6 +102,10 @@ window.PISTONS_PREGAME = {
         {
           "title": "Yahoo Sports: Pistons injury report vs. Suns",
           "url": "https://sports.yahoo.com/nba/articles/detroit-pistons-announce-injury-report-031137297.html"
+        },
+        {
+          "title": "Athlon Sports: Suns vs. Pistons injury report",
+          "url": "https://athlonsports.com/nba/detroit-pistons/phoenix-suns-vs-detroit-pistons-injury-report-december-16-2026"
         }
       ]
     },
