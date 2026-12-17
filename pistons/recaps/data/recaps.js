@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-14T21:55:00-05:00",
+  "updated": "2026-12-16T21:30:00-05:00",
   "games": [
+    {
+      "id": "g20261216",
+      "date": "2026-12-16",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 19307,
+      "opp": {
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "short": "Suns",
+        "score": 120,
+        "quarters": [
+          31,
+          33,
+          32,
+          24
+        ]
+      },
+      "det": {
+        "score": 108,
+        "quarters": [
+          27,
+          21,
+          30,
+          30
+        ]
+      },
+      "result": "L",
+      "record": "15-11",
+      "headline": "Booker's 40 and a 33-21 second quarter bury Pistons",
+      "dek": "Phoenix led 64-48 at the half and by as many as 26, and Detroit's 30-24 fourth only trimmed the final margin to 12.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "17 PTS · 3-8 3PT · 6-8 FT",
+          "sub": "Team-high 17 in 30 minutes, though Detroit was minus-14 with him on the floor",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "15 PTS · 5 REB · 3-5 3PT",
+          "sub": "5-for-9 from the field with 3 turnovers in 30 minutes"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "12 PTS · 11 REB · 5 AST",
+          "sub": "Double-double with 2 steals and 5-for-8 shooting, 9 of the boards on the defensive end"
+        },
+        {
+          "team": "DET",
+          "name": "Chaz Lanier",
+          "line": "14 PTS · 4-6 3PT",
+          "sub": "5-for-7 off the bench in 23 minutes with no turnovers"
+        },
+        {
+          "team": "PHX",
+          "name": "Devin Booker",
+          "line": "40 PTS · 13-29 FG · 12-13 FT",
+          "sub": "Scored 40 in 36 minutes and made the last lead change of the night with a 17-footer in the first quarter"
+        },
+        {
+          "team": "PHX",
+          "name": "Dillon Brooks",
+          "line": "28 PTS · 9-21 FG · 8-8 FT",
+          "sub": "Perfect at the line, plus a second-quarter technical foul"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Booker's 40 was the top scoring line in the digest for the day and third-highest of the week behind Victor Wembanyama's 46 and Cedric Coward's 44 (Stephen Curry also had 40). Robinson's 17 was third among the day's top scorers, Thompson's 11 rebounds were second, and Jordan Goodwin's 7 assists for Phoenix led the day."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Taurean Prince, Isaiah Joe (illness), Paul Reed and Javonte Green. Phoenix was missing Luke Kennard, Koa Peat, Collin Gillespie and Mark Williams."
+        },
+        {
+          "label": "Record",
+          "text": "Detroit fell to 15-11 and 6-7 at home; Phoenix improved to 12-14."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit led by as many as 7 early, but Booker's jumper at 35.6 of the first quarter was the last lead change of the night.",
+        "Phoenix won the second quarter 33-21 and went into the half up 64-48, with 11-0 and 10-0 runs in that quarter.",
+        "Booker scored 40 on 13-for-29 and went 12-for-13 at the line; Brooks added 28 and was 8-for-8 from the stripe.",
+        "Detroit turned it over 17 times to Phoenix's 10 and was outscored 18-7 on the fast break.",
+        "The Pistons hit 16 threes (43%) but only 37 of 85 overall, with Phoenix going 43-for-88.",
+        "Detroit won the fourth 30-24 with two 8-0 runs, but Phoenix's lead had been 26 at the 8:30 mark."
+      ],
+      "notable": [
+        {
+          "stat": "40",
+          "label": "Booker points",
+          "note": "13-29 from the field and 12-13 at the line in 36 minutes"
+        },
+        {
+          "stat": "26",
+          "label": "Largest PHX lead",
+          "note": "Reached with 8:30 left in the fourth; Detroit's biggest was 7"
+        },
+        {
+          "stat": "33-21",
+          "label": "Second quarter",
+          "note": "Phoenix turned a 31-27 first-quarter lead into a 64-48 halftime edge"
+        },
+        {
+          "stat": "16-37",
+          "label": "Detroit threes",
+          "note": "43% from deep, with Lanier 4-for-6 and Robinson 3-for-8"
+        },
+        {
+          "stat": "17-10",
+          "label": "Turnovers",
+          "note": "Detroit gave it away 7 more times than Phoenix"
+        },
+        {
+          "stat": "6-6",
+          "label": "Maluach from the field",
+          "note": "Phoenix's center scored 15 in 21 minutes"
+        }
+      ],
+      "story": [
+        "Detroit led early, going up 7 in the first quarter, but Booker's 17-foot fadeaway with 35.6 seconds left in the opening period gave Phoenix the lead for good at 29-27 and the Suns led 31-27 after one. The second quarter decided it: Phoenix won it 33-21 with an 11-0 run and a 10-0 run and went in up 64-48.",
+        "Booker finished with 40 points on 13-for-29 shooting and 12-for-13 at the line, and Brooks added 28 with a perfect 8-for-8 from the line. Khaman Maluach was 6-for-6 for 15. For Detroit, Robinson had 17, Collins 15, Lanier 14 and Jenkins 14, and Thompson had 12 points and 11 rebounds.",
+        "Detroit trailed 78-96 after three and by 26 with 8:30 to play, then won the fourth 30-24 behind two 8-0 runs. The Pistons dropped to 15-11, 6-7 at home, and it is their third straight loss after Sunday's at Indiana and Monday's 108-106 buzzer-beater against Brooklyn."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "37-85 (44%)",
+          "opp": "43-88 (49%)"
+        },
+        {
+          "label": "3PT",
+          "det": "16-37 (43%)",
+          "opp": "10-25 (40%)"
+        },
+        {
+          "label": "FT",
+          "det": "18-23 (78%)",
+          "opp": "24-27 (89%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "43",
+          "opp": "45"
+        },
+        {
+          "label": "Assists",
+          "det": "30",
+          "opp": "27"
+        },
+        {
+          "label": "Steals",
+          "det": "7",
+          "opp": "11"
+        },
+        {
+          "label": "Blocks",
+          "det": "3",
+          "opp": "4"
+        },
+        {
+          "label": "Turnovers",
+          "det": "17",
+          "opp": "10"
+        },
+        {
+          "label": "Paint pts",
+          "det": "36",
+          "opp": "48"
+        }
+      ],
+      "share": "Suns 120, Pistons 108: Booker scored 40 and Phoenix won the second quarter 33-21 to lead by as many as 26.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910119"
+        }
+      ]
+    },
     {
       "id": "g20261214",
       "date": "2026-12-14",
