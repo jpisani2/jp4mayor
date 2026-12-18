@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-18T12:58:00-05:00",
+  "updated": "2026-12-18T16:55:00-05:00",
   "games": [
     {
       "id": "g20261218",
@@ -15,11 +15,11 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Duren back, still on a leash",
-          "text": "Heavy reports Duren is off the injury report and likely to start, but on a minutes restriction (he was capped near 17 minutes Wednesday). Cunningham and Prince are out, Reed and Green are doubtful with Heavy expecting both to be downgraded to out, and Isaiah Joe (illness) is questionable."
+          "text": "Heavy reports Duren is off the injury report and likely to start, but on a minutes restriction (he was capped near 17 minutes Wednesday). Cunningham and Prince are out, ESPN's list now has Reed and Green out (both targeting a return Dec. 20), and Isaiah Joe (illness) is day-to-day."
         },
         {
           "title": "A line with no favorite",
-          "text": "DraftKings has Detroit -1.5 with a 222.5 total (Pistons -115, Cavaliers -103). Cleveland is 4-8 on the road and coming off a 130-112 win at Orlando on Wednesday, its first win in six games."
+          "text": "DraftKings has Detroit -1.5 with a 222.5 total (Pistons -110, Cavaliers -107). Cleveland is 4-8 on the road and coming off a 130-112 win at Orlando on Wednesday, its first win in six games."
         }
       ],
       "watch": [
@@ -56,11 +56,11 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (25 games)"
         }
       ],
-      "injuryNote": "Dec. 17 NBA report (via Athlon Sports/NBC Sports): Cunningham, Prince out; Reed (ankle), Green (groin) doubtful; Joe (illness) questionable. Heavy says Duren is cleared and likely starts on a minutes limit. Cleveland lists only Tomlin (back) out. Final designations can change before tip.",
+      "injuryNote": "Dec. 17 NBA report (via Athlon Sports/NBC Sports): Cunningham, Prince out; Reed (ankle), Green (groin) doubtful; Joe (illness) questionable. As of 4:50 p.m. ET ESPN lists Reed and Green out (return dates Dec. 20) and Joe day-to-day. Heavy says Duren is cleared and likely starts on a minutes limit. Cleveland lists only Tomlin (back) out. Final designations can change before tip.",
       "talkingPoints": [
         "We're 15-11 and still first in the Central, but we've lost three straight.",
         "Duren is cleared and likely starts, but he's on a minutes limit.",
-        "Cade and Prince are out, Reed and Green doubtful, and Joe is questionable with an illness.",
+        "Cade, Prince, Reed and Green are out, and Joe is day-to-day with an illness.",
         "Cleveland is 11-16 but just won 130-112 at Orlando.",
         "Mitchell is averaging 25.2 and Harden 19.2 with 6.5 assists.",
         "It's the first of four meetings with Cleveland this season, all four in the next three months."
