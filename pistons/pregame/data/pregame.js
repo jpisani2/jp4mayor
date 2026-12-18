@@ -1,21 +1,21 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-18T05:55:00-05:00",
+  "updated": "2026-12-18T12:58:00-05:00",
   "games": [
     {
       "id": "g20261218",
       "date": "2026-12-18",
       "phase": "Regular season",
       "headline": "Pistons try to end a three-game skid vs. Cleveland",
-      "dek": "First-place Detroit (15-11) hosts Cleveland (11-16) at 7:30 p.m. ET, losers of three straight and short-handed, in a game DraftKings has at a near pick'em.",
+      "dek": "First-place Detroit (15-11) hosts Cleveland (11-16) at 7:30 p.m. ET, with Jalen Duren cleared but on a minutes limit, Cade Cunningham out and the line at a near pick'em.",
       "keys": [
         {
           "title": "Stopping the skid",
           "text": "Detroit has lost three in a row (122-108 at Indiana, 108-106 to Brooklyn, 120-108 to Phoenix) and is 1-4 over its last five. The Pistons still lead the Central by four games over Chicago, and are 6-7 at home but 9-4 on the road."
         },
         {
-          "title": "Thin again",
-          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery), Reed (ankle) and Green (groin) out, with Isaiah Joe (illness) day-to-day. Duren is not on ESPN's list today, but he has played only 3 games this season, so check the late report on his status."
+          "title": "Duren back, still on a leash",
+          "text": "Heavy reports Duren is off the injury report and likely to start, but on a minutes restriction (he was capped near 17 minutes Wednesday). Cunningham and Prince are out, Reed and Green are doubtful with Heavy expecting both to be downgraded to out, and Isaiah Joe (illness) is questionable."
         },
         {
           "title": "A line with no favorite",
@@ -56,11 +56,11 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (25 games)"
         }
       ],
-      "injuryNote": "From ESPN's list (updated Dec. 17): Cunningham, Prince, Reed and Green are out for Detroit and Joe (illness) is day-to-day. Cleveland lists only Nae'Qwan Tomlin (back) out. My search found no newer injury report yet, so check the NBA's report before tip.",
+      "injuryNote": "Dec. 17 NBA report (via Athlon Sports/NBC Sports): Cunningham, Prince out; Reed (ankle), Green (groin) doubtful; Joe (illness) questionable. Heavy says Duren is cleared and likely starts on a minutes limit. Cleveland lists only Tomlin (back) out. Final designations can change before tip.",
       "talkingPoints": [
         "We're 15-11 and still first in the Central, but we've lost three straight.",
-        "Cade is still out, listed back around Dec. 27.",
-        "Joe is day-to-day with an illness, and Reed and Green are out.",
+        "Duren is cleared and likely starts, but he's on a minutes limit.",
+        "Cade and Prince are out, Reed and Green doubtful, and Joe is questionable with an illness.",
         "Cleveland is 11-16 but just won 130-112 at Orlando.",
         "Mitchell is averaging 25.2 and Harden 19.2 with 6.5 assists.",
         "It's the first of four meetings with Cleveland this season, all four in the next three months."
@@ -77,8 +77,8 @@ window.PISTONS_PREGAME = {
       ],
       "projNotes": {
         "Daniss Jenkins": "33 min as lead guard with Cade out; above his 31.5 average",
-        "Isaiah Joe": "28 min if the illness doesn't limit him (day-to-day)",
-        "Jalen Duren": "24 min; only 3 games played, so the estimate is rough",
+        "Isaiah Joe": "28 min if the illness doesn't limit him (questionable)",
+        "Jalen Duren": "24 min; cleared but on a minutes limit, only 3 games played",
         "Ausar Thompson": "30 min; assist rate has run below his average",
         "Elijah Harkless": "14 min; role is an estimate",
         "Tolu Smith": "13 min with Reed out; role is an estimate"
@@ -98,6 +98,10 @@ window.PISTONS_PREGAME = {
         {
           "title": "ESPN game page",
           "url": "https://www.espn.com/nba/game/_/gameId/401910138"
+        },
+        {
+          "title": "Heavy: Pistons injury report vs. Cavaliers (Dec. 18)",
+          "url": "https://heavy.com/sports/nba/detroit-pistons/injury-report-vs-cavaliers-december-18/"
         }
       ]
     },
