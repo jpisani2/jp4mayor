@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-18T16:55:00-05:00",
+  "updated": "2026-12-18T18:55:00-05:00",
   "games": [
     {
       "id": "g20261218",
@@ -56,7 +56,7 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (25 games)"
         }
       ],
-      "injuryNote": "Dec. 17 NBA report (via Athlon Sports/NBC Sports): Cunningham, Prince out; Reed (ankle), Green (groin) doubtful; Joe (illness) questionable. As of 4:50 p.m. ET ESPN lists Reed and Green out (return dates Dec. 20) and Joe day-to-day. Heavy says Duren is cleared and likely starts on a minutes limit. Cleveland lists only Tomlin (back) out. Final designations can change before tip.",
+      "injuryNote": "Dec. 17 NBA report (via Athlon Sports/NBC Sports): Cunningham, Prince out; Reed (ankle), Green (groin) doubtful; Joe (illness) questionable. As of 4:50 p.m. ET ESPN lists Reed and Green out (return dates Dec. 20) and Joe day-to-day. Heavy says Duren is cleared and likely starts on a minutes limit. Cleveland lists only Tomlin (back) out. As of the 6:50 p.m. ET check, ESPN's list hasn't changed and no starting lineups were public yet. Final designations can change before tip.",
       "talkingPoints": [
         "We're 15-11 and still first in the Central, but we've lost three straight.",
         "Duren is cleared and likely starts, but he's on a minutes limit.",
