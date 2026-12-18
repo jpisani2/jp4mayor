@@ -1,7 +1,106 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-16T17:58:00-05:00",
+  "updated": "2026-12-18T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261218",
+      "date": "2026-12-18",
+      "phase": "Regular season",
+      "headline": "Pistons try to end a three-game skid vs. Cleveland",
+      "dek": "First-place Detroit (15-11) hosts Cleveland (11-16) at 7:30 p.m. ET, losers of three straight and short-handed, in a game DraftKings has at a near pick'em.",
+      "keys": [
+        {
+          "title": "Stopping the skid",
+          "text": "Detroit has lost three in a row (122-108 at Indiana, 108-106 to Brooklyn, 120-108 to Phoenix) and is 1-4 over its last five. The Pistons still lead the Central by four games over Chicago, and are 6-7 at home but 9-4 on the road."
+        },
+        {
+          "title": "Thin again",
+          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery), Reed (ankle) and Green (groin) out, with Isaiah Joe (illness) day-to-day. Duren is not on ESPN's list today, but he has played only 3 games this season, so check the late report on his status."
+        },
+        {
+          "title": "A line with no favorite",
+          "text": "DraftKings has Detroit -1.5 with a 222.5 total (Pistons -115, Cavaliers -103). Cleveland is 4-8 on the road and coming off a 130-112 win at Orlando on Wednesday, its first win in six games."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.0 PTS · 4.4 AST · 40.1% 3PT",
+          "sub": "2026-27 season (26 games); projected for about 33 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.6 PTS · 3.2 3PM · 37.4% 3PT",
+          "sub": "2026-27 season (19 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.2 PTS · 8.4 REB · 5.6 AST",
+          "sub": "2026-27 season (25 games)"
+        },
+        {
+          "team": "CLE",
+          "name": "Donovan Mitchell",
+          "line": "25.2 PTS · 5.3 AST · 48.8% FG",
+          "sub": "2026-27 season (26 games); Cleveland's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "CLE",
+          "name": "James Harden",
+          "line": "19.2 PTS · 6.5 AST · 39.6% 3PT",
+          "sub": "2026-27 season (25 games)"
+        }
+      ],
+      "injuryNote": "From ESPN's list (updated Dec. 17): Cunningham, Prince, Reed and Green are out for Detroit and Joe (illness) is day-to-day. Cleveland lists only Nae'Qwan Tomlin (back) out. My search found no newer injury report yet, so check the NBA's report before tip.",
+      "talkingPoints": [
+        "We're 15-11 and still first in the Central, but we've lost three straight.",
+        "Cade is still out, listed back around Dec. 27.",
+        "Joe is day-to-day with an illness, and Reed and Green are out.",
+        "Cleveland is 11-16 but just won 130-112 at Orlando.",
+        "Mitchell is averaging 25.2 and Harden 19.2 with 6.5 assists.",
+        "It's the first of four meetings with Cleveland this season, all four in the next three months."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Friday, Dec. 18, 7:30 p.m. ET at Little Caesars Arena, Detroit"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Jan. 18, Jan. 27 and Mar. 9 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "33 min as lead guard with Cade out; above his 31.5 average",
+        "Isaiah Joe": "28 min if the illness doesn't limit him (day-to-day)",
+        "Jalen Duren": "24 min; only 3 games played, so the estimate is rough",
+        "Ausar Thompson": "30 min; assist rate has run below his average",
+        "Elijah Harkless": "14 min; role is an estimate",
+        "Tolu Smith": "13 min with Reed out; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Prince, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 222.5) implies about 112 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Projected for 28 minutes; assists per minute have run below his average",
+        "John Collins": "Projected threes run below his average; CLE gives forwards slightly more"
+      },
+      "pick": {
+        "call": "Pistons by 2",
+        "text": "Just for fun: a coin flip with Detroit at home and Cleveland on a road slide, but the Pistons are thin and cold. Pistons 112, Cavaliers 110."
+      },
+      "share": "Pistons (15-11) host the Cavs (11-16) tonight, 7:30 ET. Cade out, Joe day-to-day, DET -1.5, and we're looking to end a 3-game skid.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910138"
+        }
+      ]
+    },
     {
       "id": "g20261216",
       "date": "2026-12-16",
