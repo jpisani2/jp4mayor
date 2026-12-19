@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-16T21:30:00-05:00",
+  "updated": "2026-12-18T22:35:00-05:00",
   "games": [
+{
+  "id": "g20261218",
+  "date": "2026-12-18",
+  "phase": "Regular season",
+  "home": true,
+  "venue": "Little Caesars Arena, Detroit",
+  "attendance": 19617,
+  "opp": {
+    "abbr": "CLE",
+    "name": "Cleveland Cavaliers",
+    "short": "Cavaliers",
+    "score": 109,
+    "quarters": [
+      26,
+      27,
+      27,
+      29
+    ]
+  },
+  "det": {
+    "score": 118,
+    "quarters": [
+      33,
+      27,
+      30,
+      28
+    ]
+  },
+  "result": "W",
+  "record": "16-11",
+  "headline": "Pistons ends skid with a 16-for-33 night from deep",
+  "dek": "Detroit led 60-53 at the half, built the margin to 15 in the second quarter and held off Cleveland for a 118-109 win without Cade Cunningham.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Ausar Thompson",
+      "line": "18 PTS \u00b7 13 REB \u00b7 4 AST",
+      "sub": "Double-double on 6-for-9 shooting and 6-for-8 at the line, tied for the most rebounds of any player in tonight's games",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Kevin Huerter",
+      "line": "17 PTS \u00b7 6 AST \u00b7 3-3 3PT",
+      "sub": "7-for-10 from the field in 34 minutes, and he set up three of Detroit's alley-oop dunks"
+    },
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "15 PTS \u00b7 5 AST \u00b7 3-6 3PT",
+      "sub": "Played a team-high 36 minutes as the primary ball handler"
+    },
+    {
+      "team": "DET",
+      "name": "John Collins",
+      "line": "13 PTS \u00b7 13 REB \u00b7 1 BLK",
+      "sub": "Double-double in 30 minutes, 6-for-12 from the field"
+    },
+    {
+      "team": "CLE",
+      "name": "Donovan Mitchell",
+      "line": "26 PTS \u00b7 10-19 FG \u00b7 3 AST",
+      "sub": "Game-high 26, but Cleveland was minus-1 with him on the floor and he finished with 5 fouls"
+    },
+    {
+      "team": "CLE",
+      "name": "Peyton Watson",
+      "line": "17 PTS \u00b7 7-11 FG \u00b7 2 BLK",
+      "sub": "Led the Cleveland bench in 30 minutes"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Mitchell's 26 ranked fifth among the top scoring lines in the digest for tonight, behind Tatum's 35. Thompson's 13 rebounds tied for second, behind Towns's 15."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Nobody in Detroit's box cracked the week's top-point or top-rebound lists; the cutoff for scoring was 39 and for rebounds 16."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists the Pistons up 1-0 in the series with Cleveland after tonight's win."
+    }
+  ],
+  "talkingPoints": [
+    "Sixteen threes on 33 tries, 48 percent, is how Detroit won this one.",
+    "The Pistons were never really in danger: they led by 15 in the second quarter and by 12 with 3:11 left.",
+    "Ausar Thompson had 18 and 13 and basically did a little of everything.",
+    "Detroit did it without Cade Cunningham and Jalen Duren, who sat out.",
+    "Cleveland shot 51 percent and still lost: Detroit hit 16 threes and scored 24 points off turnovers.",
+    "It stopped a three-game losing streak, and Detroit is back to 16-11."
+  ],
+  "notable": [
+    {
+      "stat": "16-33",
+      "label": "Detroit 3PT",
+      "note": "48 percent from deep, with Isaiah Joe 3-for-10 and everyone else 13-for-23"
+    },
+    {
+      "stat": "15",
+      "label": "Largest DET lead",
+      "note": "Reached with 6:52 left in the second quarter; Cleveland's biggest was 5"
+    },
+    {
+      "stat": "+16",
+      "label": "Robinson's plus-minus",
+      "note": "Best on the team in 29 minutes, with 11 points and no turnovers"
+    },
+    {
+      "stat": "24",
+      "label": "Points off turnovers",
+      "note": "Detroit scored 24 points off Cleveland's turnovers, to 15 the other way"
+    },
+    {
+      "stat": "8-0",
+      "label": "Late CLE run",
+      "note": "Cleveland closed the fourth on an 8-0 run, which only cut the final margin to 9"
+    },
+    {
+      "stat": "6",
+      "label": "Mobley's fouls",
+      "note": "Evan Mobley fouled out in 29 minutes"
+    }
+  ],
+  "story": [
+    "Detroit took the opening quarter 33-26 with a 10-0 run to start the game, and Cleveland's last lead came at 27-25 with 1:24 to go in the first. A 9-0 run in the second built the lead to 15 with 6:52 left in the half, and the Pistons went in up 60-53.",
+    "The third quarter was a 30-27 Detroit edge and Detroit led 90-80 going to the fourth. Thompson had 18 points and 13 rebounds, Huerter 17, Jenkins 15, Collins 13 and Robinson 11, with Detroit shooting 16-for-33 from three. Mitchell scored 26 for Cleveland, and Watson and Meleek Thomas added 17 and 16.",
+    "Cleveland won the fourth 29-28, including an 8-0 run in the last 1:29, but never got closer than 9 down the stretch. Detroit moved to 16-11, 7-7 at home, and snapped a three-game losing streak."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "42-84 (50%)",
+      "opp": "38-75 (51%)"
+    },
+    {
+      "label": "3PT",
+      "det": "16-33 (48%)",
+      "opp": "12-29 (41%)"
+    },
+    {
+      "label": "FT",
+      "det": "18-22 (82%)",
+      "opp": "21-34 (62%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "38",
+      "opp": "36"
+    },
+    {
+      "label": "Assists",
+      "det": "28",
+      "opp": "25"
+    },
+    {
+      "label": "Steals",
+      "det": "7",
+      "opp": "8"
+    },
+    {
+      "label": "Blocks",
+      "det": "2",
+      "opp": "6"
+    },
+    {
+      "label": "Turnovers",
+      "det": "15",
+      "opp": "14"
+    },
+    {
+      "label": "Paint pts",
+      "det": "48",
+      "opp": "50"
+    }
+  ],
+  "share": "Pistons 118, Cavaliers 109: Detroit hit 16 threes, Thompson had 18 and 13 and the Pistons snapped a three-game skid.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910138"
+    }
+  ]
+},
     {
       "id": "g20261216",
       "date": "2026-12-16",
