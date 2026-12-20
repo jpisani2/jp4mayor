@@ -1,7 +1,106 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-18T18:55:00-05:00",
+  "updated": "2026-12-20T06:05:00-05:00",
   "games": [
+    {
+      "id": "g20261220",
+      "date": "2026-12-20",
+      "phase": "Regular season",
+      "headline": "Pistons face Boston's eight-game win streak",
+      "dek": "First-place Detroit (16-11) visits Boston (20-8) at 8:00 p.m. ET as a 7.5-point underdog, with Cade Cunningham still out and Jalen Duren day-to-day.",
+      "keys": [
+        {
+          "title": "Beating a hot Boston",
+          "text": "The Celtics have won eight straight, including 144-129 over Utah on Friday, and are 10-2 at TD Garden. Detroit won the first meeting 121-113 on Oct. 20 but lost 117-103 on Dec. 5, so the series is tied 1-1."
+        },
+        {
+          "title": "Thin again",
+          "text": "ESPN lists Cunningham (knee, targeting Dec. 27), Prince (knee surgery), Reed (ankle) and Green (groin) out. Duren (hamstring) is day-to-day with a Dec. 20 return date. Boston lists only Neemias Queta (knee bruise) day-to-day."
+        },
+        {
+          "title": "Road warriors vs. the number",
+          "text": "DraftKings has Boston -7.5 with a 213.5 total (Celtics -280, Pistons +229). Detroit is 9-4 on the road and coming off a 118-109 win over Cleveland, but is 1-4 over its last five."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.0 PTS · 4.4 AST · 40.5% 3PT",
+          "sub": "2026-27 season (27 games); projected for about 33 minutes as lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.4 PTS · 3.2 3PM · 38.1% 3PT",
+          "sub": "2026-27 season (20 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.4 PTS · 8.6 REB · 5.5 AST",
+          "sub": "2026-27 season (26 games)"
+        },
+        {
+          "team": "BOS",
+          "name": "Jayson Tatum",
+          "line": "27.4 PTS · 7.1 REB · 7.0 AST",
+          "sub": "2026-27 season (25 games); Boston's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "BOS",
+          "name": "Paul George",
+          "line": "18.4 PTS · 2.0 STL · 39.5% 3PT",
+          "sub": "2026-27 season (22 games)"
+        }
+      ],
+      "injuryNote": "As of the 5:50 a.m. ET check, ESPN lists Cunningham, Prince, Reed and Green out for Detroit and Duren day-to-day (hamstring); Boston lists Queta (knee bruise) day-to-day. Searches turned up no newer report or lineup news yet, so statuses can change before tip.",
+      "talkingPoints": [
+        "We're 16-11 and still first in the Central.",
+        "Boston has won eight straight and is 10-2 at home.",
+        "We're 1-1 against them already: won 121-113 in October, lost 117-103 on Dec. 5.",
+        "Cade, Prince, Reed and Green are out, and Duren is day-to-day.",
+        "Jenkins is averaging 15 and 4.4 assists with Cade out.",
+        "Tatum is averaging 27.4, and DraftKings has us as 7.5-point underdogs."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Sunday, Dec. 20, 8:00 p.m. ET at TD Garden, Boston (NBA League Pass)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Mar. 5 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "33 min as lead guard with Cade out; BOS gives guards fewer points",
+        "Isaiah Joe": "28 min with Reed and Green out; above his 26 average",
+        "Jalen Duren": "23 min; day-to-day, only a few games played this season",
+        "Ausar Thompson": "30 min; assist rate has run below his average",
+        "Elijah Harkless": "14 min; role is an estimate",
+        "Tolu Smith": "14 min with Reed out; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Prince, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -7.5, total 213.5) implies about 103 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Projected for 28 minutes; assists per minute have run below his average",
+        "Duncan Robinson": "Points per minute have run below his average; BOS gives forwards fewer points"
+      },
+      "pick": {
+        "call": "Celtics by 8",
+        "text": "Just for fun: Boston is hot and healthy at home while Detroit is short-handed. Celtics 111, Pistons 103."
+      },
+      "share": "Pistons (16-11) visit the 8-game-streaking Celtics (20-8) tonight, 8:00 ET. Cade out, Duren day-to-day, BOS -7.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910156"
+        }
+      ]
+    },
     {
       "id": "g20261218",
       "date": "2026-12-18",
