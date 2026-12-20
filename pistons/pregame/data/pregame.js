@@ -1,13 +1,13 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-20T17:55:00-05:00",
+  "updated": "2026-12-20T18:55:00-05:00",
   "games": [
     {
       "id": "g20261220",
       "date": "2026-12-20",
       "phase": "Regular season",
       "headline": "Pistons face Boston's eight-game win streak",
-      "dek": "First-place Detroit (16-11) visits Boston (20-8) at 8:00 p.m. ET as a 9.5-point underdog, now without Cade Cunningham and Jalen Duren.",
+      "dek": "First-place Detroit (16-11) visits Boston (20-8) at 8:00 p.m. ET as a 8.5-point underdog, now without Cade Cunningham and Jalen Duren.",
       "keys": [
         {
           "title": "Beating a hot Boston",
@@ -19,7 +19,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Road warriors vs. the number",
-          "text": "DraftKings has Boston -9.5 with a 214.5 total (Celtics -369, Pistons +293). Detroit is 9-4 on the road and coming off a 118-109 win over Cleveland, but is 1-4 over its last five."
+          "text": "DraftKings has Boston -8.5 with a 213.5 total (Celtics -351, Pistons +281). Detroit is 9-4 on the road and coming off a 118-109 win over Cleveland, but is 1-4 over its last five."
         }
       ],
       "watch": [
@@ -56,14 +56,14 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (22 games)"
         }
       ],
-      "injuryNote": "As of the 5:50 p.m. ET check, ESPN lists Cunningham, Prince, Duren, Reed and Green out for Detroit (Duren's status changed from day-to-day; return date Dec. 22) and Queta (knee bruise) day-to-day for Boston. Searches turned up no newer report or lineup news, so statuses can change before tip.",
+      "injuryNote": "As of the 6:50 p.m. ET check, ESPN lists Cunningham, Prince, Duren, Reed and Green out for Detroit (Duren's status changed from day-to-day; return date Dec. 22) and Queta (knee bruise) day-to-day for Boston. Searches turned up no newer report or lineup news (the line moved from BOS -9.5 to -8.5 since the last check), so statuses can change before tip.",
       "talkingPoints": [
         "We're 16-11 and still first in the Central.",
         "Boston has won eight straight and is 10-2 at home.",
         "We're 1-1 against them already: won 121-113 in October, lost 117-103 on Dec. 5.",
         "Cade, Prince, Duren, Reed and Green are all out.",
         "Jenkins is averaging 15 and 4.4 assists with Cade out.",
-        "Tatum is averaging 27.4, and DraftKings has us as 9.5-point underdogs."
+        "Tatum is averaging 27.4, and DraftKings has us as 8.5-point underdogs."
       ],
       "facts": [
         {
@@ -83,7 +83,7 @@ window.PISTONS_PREGAME = {
         "Tolu Smith": "15 min with Duren and Reed out; role is an estimate",
         "John Collins": "28 min with Duren out; has to hold the middle"
       },
-      "projNote": "Not projected: Cunningham, Prince, Duren, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -9.5, total 214.5) implies about 102.5 Detroit points.",
+      "projNote": "Not projected: Cunningham, Prince, Duren, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -8.5, total 213.5) implies about 102.5 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Assists per minute have run well below his average lately",
         "Isaiah Joe": "Projected for 31 minutes; assists per minute have run below his average",
@@ -93,7 +93,7 @@ window.PISTONS_PREGAME = {
         "call": "Celtics by 10",
         "text": "Just for fun: Boston is hot and healthy at home while Detroit is short-handed. Celtics 112, Pistons 102."
       },
-      "share": "Pistons (16-11) visit the 8-game-streaking Celtics (20-8) tonight, 8:00 ET. Cade and Duren out, BOS -9.5.",
+      "share": "Pistons (16-11) visit the 8-game-streaking Celtics (20-8) tonight, 8:00 ET. Cade and Duren out, BOS -8.5.",
       "sources": [
         {
           "title": "ESPN game page",
