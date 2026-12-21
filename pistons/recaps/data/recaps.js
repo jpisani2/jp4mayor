@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-18T22:35:00-05:00",
+  "updated": "2026-12-20T23:20:00-05:00",
   "games": [
+{
+  "id": "g20261220",
+  "date": "2026-12-20",
+  "phase": "Regular season",
+  "home": false,
+  "venue": "TD Garden, Boston",
+  "attendance": 19156,
+  "opp": {
+    "abbr": "BOS",
+    "name": "Boston Celtics",
+    "short": "Celtics",
+    "score": 118,
+    "quarters": [
+      33,
+      32,
+      26,
+      27
+    ]
+  },
+  "det": {
+    "score": 115,
+    "quarters": [
+      37,
+      26,
+      29,
+      23
+    ]
+  },
+  "result": "L",
+  "record": "16-12",
+  "headline": "Tatum's late threes sink Pistons in Boston, 118-115",
+  "dek": "Detroit led by 14 in the first quarter and tied it at 110 with 1:44 left, but Jayson Tatum hit back-to-back threes and Boston held on for a 118-115 win.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "23 PTS \u00b7 4-8 3PT \u00b7 4 AST",
+      "sub": "Team-high 23 on 8-for-12 shooting, though he also had 4 turnovers and was minus-8",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "John Collins",
+      "line": "16 PTS \u00b7 10 REB \u00b7 4 AST",
+      "sub": "Double-double in 30 minutes, with 3 offensive boards"
+    },
+    {
+      "team": "DET",
+      "name": "Kevin Huerter",
+      "line": "15 PTS \u00b7 6 AST \u00b7 2 STL",
+      "sub": "6-for-9 off the bench and hit the game-tying three with 1:44 left"
+    },
+    {
+      "team": "DET",
+      "name": "Ebuka Okorie",
+      "line": "14 PTS \u00b7 5-9 FG \u00b7 2-3 3PT",
+      "sub": "Scored 14 in 16 minutes off the bench and was plus-5"
+    },
+    {
+      "team": "BOS",
+      "name": "Jayson Tatum",
+      "line": "35 PTS \u00b7 9 REB \u00b7 9-11 FT",
+      "sub": "Game-high 35, including two threes in the last 1:10 that put Boston back in front"
+    },
+    {
+      "team": "BOS",
+      "name": "Paul George",
+      "line": "30 PTS \u00b7 6-11 3PT \u00b7 12-18 FG",
+      "sub": "30 points in 32 minutes on 12-for-18 shooting"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Tatum's 35 tied Devin Booker for the most points in tonight's games, ahead of Shai Gilgeous-Alexander's 34. Jenkins's 23 and George's 30 did not make the top-eight list."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Nobody in the game cracked the week's top rebound or assist lists; Tatum's 35 is tied for ninth on the week's points list with Booker's 35 tonight."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Boston up 2-1 in the regular-season series after tonight."
+    }
+  ],
+  "talkingPoints": [
+    "Detroit shot 18-for-42 from three and still lost, because Boston went 18-for-43.",
+    "The Pistons were up 14 in the first quarter after a 16-0 run, and Boston never let it get bigger.",
+    "It was tied 110-110 with 1:44 left, then Tatum hit a three and another with 13 seconds left.",
+    "Boston had 52 rebounds to Detroit's 37, and Mitchell Robinson had 5 blocks and 11 boards.",
+    "Daniss Jenkins had 23 on 8-for-12 and Kevin Huerter, Okorie and Collins all added 14 or more.",
+    "Still without Cade Cunningham, Jalen Duren and Taurean Prince, Detroit is 16-12."
+  ],
+  "notable": [
+    {
+      "stat": "16-0",
+      "label": "Detroit's first-quarter run",
+      "note": "Took them to a 14-point lead with 2:34 left in the first"
+    },
+    {
+      "stat": "37-33",
+      "label": "Score after one",
+      "note": "Detroit scored 37 in the first but just 26 in the second and 23 in the fourth"
+    },
+    {
+      "stat": "18-42",
+      "label": "Detroit 3PT",
+      "note": "Duncan Robinson, Jenkins and Huerter combined for 12-for-21"
+    },
+    {
+      "stat": "52-37",
+      "label": "Rebounds, BOS-DET",
+      "note": "Boston also had 12 offensive boards to Detroit's 9"
+    },
+    {
+      "stat": "40-24",
+      "label": "Paint points",
+      "note": "Detroit won the paint by 16 and also had 13 fast-break points to Boston's 10"
+    },
+    {
+      "stat": "+21",
+      "label": "Payton Pritchard",
+      "note": "Boston's guard was plus-21 in 31 minutes with 12 points"
+    }
+  ],
+  "story": [
+    "Detroit came out fast. A 16-0 run late in the first quarter, with Ausar Thompson and Ronald Holland II finishing at the rim, built a 14-point lead, and the Pistons took a 37-33 lead into the second. Boston outscored them 32-26 in the second and led 65-63 at the half.",
+    "The game stayed tight the rest of the way. There were 13 ties and 16 lead changes by ESPN's count, with Detroit going up 82-80 on an 8-0 run in the third and Boston answering with an 8-0 run in the fourth. Kevin Huerter hit a three to tie it 110-110 with 1:44 to go.",
+    "Then Tatum took over. He hit a three from 25 feet with 1:10 left and another from 26 feet with 13.3 seconds left to make it 116-112. Jenkins cut it to 114-116 with 5.2 seconds on the clock, Pritchard hit his second free throw to make it 117-114, Collins made 1 of 2 to cut it to 117-115, and Mitchell Robinson made 1 of 2 with 1.1 seconds left to set the final."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "41-92 (45%)",
+      "opp": "41-88 (47%)"
+    },
+    {
+      "label": "3PT",
+      "det": "18-42 (43%)",
+      "opp": "18-43 (42%)"
+    },
+    {
+      "label": "FT",
+      "det": "15-20 (75%)",
+      "opp": "18-24 (75%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "37",
+      "opp": "52"
+    },
+    {
+      "label": "Assists",
+      "det": "32",
+      "opp": "27"
+    },
+    {
+      "label": "Steals",
+      "det": "8",
+      "opp": "4"
+    },
+    {
+      "label": "Blocks",
+      "det": "2",
+      "opp": "8"
+    },
+    {
+      "label": "Turnovers",
+      "det": "11",
+      "opp": "15"
+    },
+    {
+      "label": "Paint pts",
+      "det": "40",
+      "opp": "24"
+    }
+  ],
+  "share": "Pistons fall 118-115 at Boston: tied at 110 with 1:44 left, then Tatum hit two late threes and finished with 35.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910156"
+    }
+  ]
+},
 {
   "id": "g20261218",
   "date": "2026-12-18",
