@@ -1,7 +1,106 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-20T18:55:00-05:00",
+  "updated": "2026-12-22T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261222",
+      "date": "2026-12-22",
+      "phase": "Regular season",
+      "headline": "Pistons visit SGA and a short-handed OKC",
+      "dek": "First-place Detroit (16-12) plays at Oklahoma City (15-13) at 8:00 p.m. ET on NBC, a 2.5-point underdog and still without Cade Cunningham and Jalen Duren.",
+      "keys": [
+        {
+          "title": "Snapping the slide",
+          "text": "Detroit has lost four of its last five, including 115-118 at Boston on Sunday, and sits at 9-5 on the road. Oklahoma City is 8-4 at home but 15-13 overall, ninth in the West."
+        },
+        {
+          "title": "Big men still thin",
+          "text": "ESPN lists Duren (hamstring, return date Dec. 23), Cunningham (knee, Dec. 27) and Prince (knee surgery) out. Paul Reed and Javonte Green are back in the projections, so John Collins and Reed have to hold the middle against Isaiah Hartenstein (11.1 REB)."
+        },
+        {
+          "title": "Thunder missing pieces too",
+          "text": "OKC lists Jalen Williams, Ajay Mitchell, Thomas Sorber and Alex Caruso (ankle, Dec. 23) out, with Jaylin Williams day-to-day (back spasms). That leaves Shai Gilgeous-Alexander (30.9 PPG) carrying the offense at home."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.3 PTS · 4.4 AST · 41.0% 3PT",
+          "sub": "2026-27 season (28 games); 19.2 PPG over his last five",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.4 PTS · 3.3 3PM · 39.2% 3PT",
+          "sub": "2026-27 season (21 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.4 PTS · 8.6 REB · 5.6 AST",
+          "sub": "2026-27 season (27 games)"
+        },
+        {
+          "team": "OKC",
+          "name": "Shai Gilgeous-Alexander",
+          "line": "30.9 PTS · 5.2 AST · 35.5% 3PT",
+          "sub": "2026-27 season (27 games); Oklahoma City's engine",
+          "badge": "Star"
+        },
+        {
+          "team": "OKC",
+          "name": "Isaiah Hartenstein",
+          "line": "8.0 PTS · 11.1 REB · 3.5 AST",
+          "sub": "2026-27 season (26 games)"
+        }
+      ],
+      "injuryNote": "ESPN's list (updated Dec. 21) has Cunningham, Duren and Prince out for Detroit and Williams, Mitchell, Sorber and Caruso out for OKC, with Jaylin Williams day-to-day. A news search this morning found nothing newer, so statuses can change before tip.",
+      "talkingPoints": [
+        "We're 16-12 and still first in the Central.",
+        "We've lost four of five, but we're 9-5 on the road.",
+        "Cade, Duren and Prince are still out.",
+        "Jenkins has averaged 19.2 over his last five.",
+        "OKC is without Jalen Williams, Mitchell and Caruso, but Shai is at 30.9 a night.",
+        "DraftKings has us as 2.5-point underdogs."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Tuesday, Dec. 22, 8:00 p.m. ET at Paycom Center, Oklahoma City (NBC)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Feb. 27 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "31 min as lead guard; OKC gives guards fewer points and assists",
+        "Isaiah Joe": "27 min; assists per minute have run below his average",
+        "Paul Reed": "21 min vs. his 25 average; Duren out but depth is back",
+        "Ausar Thompson": "29 min; assist rate has run below his average",
+        "Tolu Smith": "13 min; role is an estimate",
+        "Elijah Harkless": "13 min; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Duren and Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (OKC -2.5, total 218.5) implies about 108 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Assists per minute have run below his average despite more minutes",
+        "Paul Reed": "Projected for about 21 minutes, below his 25 average"
+      },
+      "pick": {
+        "call": "Thunder by 3",
+        "text": "Just for fun: OKC is thin but at home with Shai, and Detroit is still short in the middle. Thunder 111, Pistons 108."
+      },
+      "share": "Pistons (16-12) at the Thunder (15-13) tonight, 8:00 ET on NBC. Cade and Duren out, OKC -2.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910170"
+        }
+      ]
+    },
     {
       "id": "g20261220",
       "date": "2026-12-20",
