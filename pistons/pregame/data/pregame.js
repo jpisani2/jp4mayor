@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-22T12:55:00-05:00",
+  "updated": "2026-12-22T17:55:00-05:00",
   "games": [
     {
       "id": "g20261222",
@@ -56,11 +56,11 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (26 games)"
         }
       ],
-      "injuryNote": "ESPN's list (updated Dec. 21) has Cunningham, Duren and Prince out for Detroit and Williams, Mitchell, Sorber and Caruso out for OKC, with Jaylin Williams day-to-day. The NBA injury report as relayed by Athlon Sports (Dec. 21) also rules out Chet Holmgren and Cason Wallace for OKC; a midday news search found nothing newer, so statuses can change before tip.",
+      "injuryNote": "New since the midday update: ESPN now lists John Collins day-to-day with a hamstring issue (updated 1:48 p.m. ET Dec. 22, return date listed as today). Cunningham, Duren and Prince are still out for Detroit; Williams, Mitchell, Sorber and Caruso are out for OKC, with Jaylin Williams day-to-day. The NBA injury report as relayed by Athlon Sports (Dec. 21) also rules out Chet Holmgren and Cason Wallace for OKC. A 5:50 p.m. news search found nothing on Collins's status, so check before tip.",
       "talkingPoints": [
         "We're 16-12 and still first in the Central.",
         "We've lost four of five, but we're 9-5 on the road.",
-        "Cade, Duren and Prince are still out.",
+        "Cade, Duren and Prince are still out, and Collins is day-to-day with a hamstring.",
         "Jenkins has averaged 19.2 over his last five.",
         "OKC is without Jalen Williams, Mitchell and Caruso, but Shai is at 30.9 a night.",
         "DraftKings has us as 1.5-point underdogs."
@@ -78,12 +78,12 @@ window.PISTONS_PREGAME = {
       "projNotes": {
         "Daniss Jenkins": "31 min as lead guard; OKC gives guards fewer points and assists",
         "Isaiah Joe": "27 min; assists per minute have run below his average",
-        "Paul Reed": "21 min vs. his 25 average; Duren out but depth is back",
+        "Paul Reed": "21 min vs. his 25 average; Duren out but depth is back; Collins day-to-day",
         "Ausar Thompson": "29 min; assist rate has run below his average",
         "Tolu Smith": "13 min; role is an estimate",
         "Elijah Harkless": "13 min; role is an estimate"
       },
-      "projNote": "Not projected: Cunningham, Duren and Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (OKC -1.5, total 219.5) implies about 109 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren and Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (OKC -1.5, total 218.5) implies about 109 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Assists per minute have run well below his average lately",
         "Isaiah Joe": "Assists per minute have run below his average despite more minutes",
