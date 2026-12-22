@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-22T17:55:00-05:00",
+  "updated": "2026-12-22T18:55:00-05:00",
   "games": [
     {
       "id": "g20261222",
@@ -19,7 +19,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Thunder missing pieces too",
-          "text": "OKC lists Jalen Williams, Ajay Mitchell, Thomas Sorber and Alex Caruso (ankle, Dec. 23) out, with Jaylin Williams day-to-day (back spasms). That leaves Shai Gilgeous-Alexander (30.9 PPG) carrying the offense at home."
+          "text": "OKC lists Jalen Williams, Ajay Mitchell, Thomas Sorber and Alex Caruso (ankle, Dec. 23) out, and Jaylin Williams (back spasms) now also out per ESPN's 6:17 p.m. ET update. That leaves Shai Gilgeous-Alexander (30.9 PPG) carrying the offense at home."
         }
       ],
       "watch": [
@@ -56,7 +56,7 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (26 games)"
         }
       ],
-      "injuryNote": "New since the midday update: ESPN now lists John Collins day-to-day with a hamstring issue (updated 1:48 p.m. ET Dec. 22, return date listed as today). Cunningham, Duren and Prince are still out for Detroit; Williams, Mitchell, Sorber and Caruso are out for OKC, with Jaylin Williams day-to-day. The NBA injury report as relayed by Athlon Sports (Dec. 21) also rules out Chet Holmgren and Cason Wallace for OKC. A 5:50 p.m. news search found nothing on Collins's status, so check before tip.",
+      "injuryNote": "New since the last update: ESPN moved Jaylin Williams (back spasms) from day-to-day to out for OKC (6:17 p.m. ET). John Collins is still listed day-to-day with a hamstring issue (updated 1:48 p.m. ET, return date today). Cunningham, Duren and Prince are out for Detroit; Jalen Williams, Mitchell, Sorber and Caruso are out for OKC. The NBA injury report as relayed by Athlon Sports (Dec. 21) also rules out Chet Holmgren and Cason Wallace for OKC. A 6:50 p.m. news search found nothing on Collins's status or starting lineups, so check before tip.",
       "talkingPoints": [
         "We're 16-12 and still first in the Central.",
         "We've lost four of five, but we're 9-5 on the road.",
