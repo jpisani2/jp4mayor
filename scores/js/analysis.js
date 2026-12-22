@@ -3,6 +3,7 @@
 import { LEAGUES } from './config.js';
 import { periodName, ordinal } from './espn.js';
 import { esc, logo } from './util.js';
+import { buildRotation } from './rotation.js';
 
 let S = null; // { d, g, lg, sport, opt }
 let uid = 0;
@@ -196,13 +197,18 @@ function teamSeg(key, def) {
   return [v, html];
 }
 
-// horizontal bars, one row per item: { side, name, val, label, tip }
-function hbars(items, max) {
+// scrolling row of filter chips: items = [[value, label]]
+function filterChips(key, cur, items, label) {
+  return `<div class="fchips" data-keep="${esc(key)}" role="group" aria-label="${esc(label)}">${items.map(([v, l]) => `<button data-act="aopt" data-k="${esc(key)}" data-v="${esc(v)}" class="${String(v) === cur ? 'on' : ''}" aria-pressed="${String(v) === cur}">${esc(l)}</button>`).join('')}</div>`;
+}
+
+// horizontal bars, one row per item: { side, name, val, label, tip, plain: no team badge }
+function hbars(items, max, cls = '') {
   if (!items.length) return '';
   const m = max ?? Math.max(...items.map((i) => i.val), 0.0001);
-  return `<div class="hbars">${items.map((it) => {
+  return `<div class="hbars ${cls}">${items.map((it) => {
     const w = Math.max(0, Math.min(100, (it.val / m) * 100));
-    return `<div class="hb"${it.tip ? ` data-tip="${esc(it.tip)}"` : ''}><span class="hbn">${badge(it.side)}<span>${esc(it.name)}</span></span><span class="hbt"><i style="width:${w.toFixed(1)}%;background:${colOf(it.side)}"></i></span><b>${esc(it.label)}</b></div>`;
+    return `<div class="hb"${it.tip ? ` data-tip="${esc(it.tip)}"` : ''}><span class="hbn">${it.plain ? '' : badge(it.side)}<span>${esc(it.name)}</span></span><span class="hbt"><i style="width:${w.toFixed(1)}%;background:${colOf(it.side)}"></i></span><b>${esc(it.label)}</b></div>`;
   }).join('')}</div>`;
 }
 
@@ -341,6 +347,92 @@ function flowCard(series, span, extraTiles = [], extra = '') {
   return card('Game flow', t + marginChart(series, span.tNow, span.tAxis, span.marks) + extra, timeLine);
 }
 
+// ---------------- pregame line vs. what happened ----------------
+const moneyline = (v) => {
+  if (/^\s*even\s*$/i.test(String(v ?? ''))) return 100;
+  const f = num(v);
+  return f != null && Math.abs(f) >= 100 ? f : null;
+};
+const impliedChance = (ml) => (ml < 0 ? -ml / (100 - ml) : 100 / (100 + ml));
+
+// { exp: expected home margin, total, pHome: home win chance, openExp, openTotal, by }
+function pregame() {
+  const pc = (S.d.pickcenter || []).find((x) => x && (x.spread != null || x.overUnder != null || x.homeTeamOdds?.moneyLine != null));
+  if (!pc) return null;
+  // closing numbers first: the plain fields could move once a game is live
+  const sp = pc.pointSpread?.home, tt = pc.total?.over, ml = pc.moneyline;
+  const spread = num(sp?.close?.line) ?? num(pc.spread);
+  const openSpread = num(sp?.open?.line);
+  const mh = moneyline(ml?.home?.close?.odds) ?? moneyline(pc.homeTeamOdds?.moneyLine);
+  const ma = moneyline(ml?.away?.close?.odds) ?? moneyline(pc.awayTeamOdds?.moneyLine);
+  let pHome = null;
+  if (mh != null && ma != null) { const h = impliedChance(mh), a = impliedChance(ma); pHome = h / (h + a); }
+  return {
+    exp: spread == null ? null : -spread || 0, openExp: openSpread == null ? null : -openSpread || 0,
+    total: num(tt?.close?.line) ?? num(pc.overUnder), openTotal: num(tt?.open?.line),
+    pHome, by: pc.provider?.name || '',
+  };
+}
+
+function lineCard() {
+  const P = pregame();
+  if (!P) return '';
+  const g = S.g, live = g.state === 'in';
+  const a = num(g.away.score), h = num(g.home.score);
+  if (a == null || h == null) return '';
+  // hockey and baseball spreads are always 1.5, so there the win chance tells the story
+  const usesSpread = (S.sport === 'basketball' || S.sport === 'football') && P.exp != null;
+  const unit = { hockey: 'goals', baseball: 'runs' }[S.sport] || 'points';
+  const n = (x) => `${x} ${x === 1 ? unit.slice(0, -1) : unit}`;
+  const by = (m) => (m === 0 ? 'Even' : `${ab(m > 0 ? 'home' : 'away')} by ${Math.abs(m)}`);
+  const minus = (m) => (m === 0 ? 'Even' : `−${Math.abs(m)}`);
+  const won = live || a === h ? null : h > a ? 'home' : 'away';
+  const chance = (s) => Math.round((s === 'home' ? P.pHome : 1 - P.pHome) * 100);
+
+  let winTile = null;
+  if (P.pHome != null) {
+    const s = won || (P.pHome >= 0.5 ? 'home' : 'away');
+    winTile = [`${badge(s)}${chance(s)}%`, !won ? 'Favorite\'s chance' : chance(s) < 50 ? 'Upset' : 'Winner\'s chance', 'before the game'];
+  }
+  const t = tiles([
+    usesSpread ? [`${P.exp ? badge(P.exp > 0 ? 'home' : 'away') : ''}${minus(P.exp)}`, 'Spread', P.openExp != null && P.openExp !== P.exp ? `opened ${P.openExp ? `${esc(ab(P.openExp > 0 ? 'home' : 'away'))} ` : ''}${minus(P.openExp)}` : ''] : null,
+    P.total != null ? [P.total, 'Total', P.openTotal != null && P.openTotal !== P.total ? `opened ${P.openTotal}` : ''] : null,
+    winTile,
+  ]);
+
+  const strip = (label, value, track, result, tip) => `<div class="ln" data-tip="${esc(tip)}"><div class="lnh"><span>${esc(label)}</span><b>${esc(value)}</b></div><div class="lnt">${track}</div><p>${esc(result)}</p></div>`;
+  let body = '';
+  if (usesSpread) {
+    const m = h - a, diff = m - P.exp;
+    const M = Math.max(Math.abs(m), Math.abs(P.exp), 1) * 1.15;
+    const X = (v) => 50 + (v / M) * 50;
+    const track = `<em style="left:50%"></em><i style="left:${Math.min(50, X(m)).toFixed(1)}%;width:${Math.abs(X(m) - 50).toFixed(1)}%;background:${colOf(m >= 0 ? 'home' : 'away')}"></i><u style="left:${X(P.exp).toFixed(1)}%"></u>`;
+    const res = diff === 0 ? `Exactly on the line${live ? ' so far' : ''}.` : `${ab(diff > 0 ? 'home' : 'away')} ${live ? 'is' : 'did'} ${n(Math.abs(diff))} better than the line${live ? ' so far' : ''}.`;
+    body += strip(live ? 'Margin now' : 'Final margin', by(m), track, res, `Expected: ${by(P.exp)}\n${live ? 'Now' : 'Final'}: ${by(m)}\nLeft of center = ${ab('away')} ahead, right = ${ab('home')} ahead`);
+  }
+  if (P.total != null) {
+    const tot = a + h;
+    let proj = null;
+    if (live && S.sport === 'basketball') { const { tNow } = clockSpan(clockSeries()); if (tNow >= 300) proj = Math.round((tot / tNow) * paceEnd(tNow)); }
+    const M = Math.max(tot, P.total, proj || 0) * 1.08;
+    const X = (v) => (v / M) * 100;
+    const track = `${proj ? `<i class="ghost" style="left:0;width:${X(proj).toFixed(1)}%"></i>` : ''}<i style="left:0;width:${X(tot).toFixed(1)}%;background:var(--muted)"></i><u style="left:${X(P.total).toFixed(1)}%"></u>`;
+    const off = (v) => { const d = v - P.total; return d === 0 ? 'right on the line' : `${n(Math.abs(d))} ${d > 0 ? 'over' : 'under'} the line`; };
+    const res = !live ? `${off(tot).replace(/^r/, 'R')}.`
+      : proj ? `On pace for ${proj}, ${off(proj)}.`
+        : tot > P.total ? `Already ${off(tot)}.` : `${n(P.total - tot)} away from the line.`;
+    body += strip(`Combined ${unit}${live ? ' so far' : ''}`, String(tot), track, res, `Pregame total: ${P.total}\n${live ? 'So far' : 'Final'}: ${tot}${proj ? `\nOn pace for: ${proj}` : ''}`);
+  }
+  if (P.pHome != null) {
+    const pa = chance('away');
+    body += `<div class="lnw">${shead()}${cmp('Win chance before the game', pa, 100 - pa, { at: `${pa}%`, ht: `${100 - pa}%`, neutral: true })}</div>`;
+  }
+  if (!body) return '';
+  const leg = usesSpread || P.total != null ? `<div class="aleg"><span><i class="tick"></i>Pregame line</span>${body.includes('class="ghost"') ? '<span><i class="ghostk"></i>Current pace</span>' : ''}</div>` : '';
+  const note = `Closing line${P.by ? ` from ${esc(P.by)}` : ''}, via ESPN.${P.pHome != null ? ' Win chance is worked out from the moneyline with the bookmaker\'s cut removed.' : ''}`;
+  return card(live ? 'Pregame line vs. now' : 'Pregame line vs. result', t + leg + body, note);
+}
+
 // ---------------- scoring by period ----------------
 function periodBars(title = 'Scoring by period') {
   const la = S.g.rawAway?.linescores || [], lh = S.g.rawHome?.linescores || [];
@@ -402,8 +494,11 @@ function hoops() {
   return [
     () => { const se = clockSeries(); const sp = clockSpan(se); const runs = hoopsRuns(se); return flowCard(se, sp, runs.tile ? [runs.tile] : [], runs.html); },
     paceCard,
+    lineCard,
     () => periodBars(),
     shotChart,
+    assistCard,
+    rotationCard,
     hoopsEfficiency,
     hoopsPoints,
     hoopsPlayers,
@@ -426,6 +521,13 @@ function hoopsTeam(side) {
   };
 }
 
+// length of the game "so far as we know" at time t: regulation, or through the current overtime
+function paceEnd(t) {
+  let p = 1;
+  while (sumLen(p) < t && p < 30) p++;
+  return Math.max(sumLen(regPeriods()), sumLen(p));
+}
+
 // Scoring pace: combined points so far, projected over a full game at the current rate
 // (e.g. 50–50 at halftime = 100 points in half the game = on pace for 200).
 function paceCard() {
@@ -438,13 +540,12 @@ function paceCard() {
   const regMin = Math.round(reg / 60);
   const tNow = sp.tNow;
   if (tNow < 60) return '';
-  // length of the game "so far as we know": regulation, or through the current overtime
-  const endOf = (t) => { let p = 1; while (sumLen(p) < t && p < 30) p++; return Math.max(reg, sumLen(p)); };
+  const line = pregame()?.total ?? null; // pregame over/under
   const at = (t) => { let s = se[0]; for (const x of se) { if (x.t <= t) s = x; else break; } return s; };
   const tot = (x) => x.a + x.h;
   const last = se[se.length - 1];
   const total = tot(last);
-  const L = live ? endOf(tNow) : tNow;
+  const L = live ? paceEnd(tNow) : tNow;
   const projT = Math.round((total / tNow) * L);
   const halfT = S.lg === 'cbb' ? sumLen(1) : sumLen(2);
   const half = at(halfT);
@@ -474,7 +575,7 @@ function paceCard() {
   // ---- chart: combined points over time, with the pace projection dashed ----
   const W = 340, H = 150, top = 12, bot = 18, base = H - bot;
   const tAxis = Math.max(sp.tAxis, L);
-  const yMax = Math.ceil(Math.max(projT, total, live ? 0 : halfPace) / 50) * 50 || 50;
+  const yMax = Math.ceil(Math.max(projT, total, live ? 0 : halfPace, line || 0) / 50) * 50 || 50;
   const X = (x) => (Math.min(x, tAxis) / tAxis) * W;
   const Y = (v) => base - (v / yMax) * (base - top);
   let gfx = '';
@@ -484,29 +585,34 @@ function paceCard() {
   }
   gfx += `<line class="grid" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`;
   gfx += `<line class="grid faint" x1="0" x2="${W}" y1="${Y(yMax / 2).toFixed(1)}" y2="${Y(yMax / 2).toFixed(1)}"/><text x="2" y="${(Y(yMax / 2) - 3).toFixed(1)}">${yMax / 2}</text><text x="2" y="${top + 2}">${yMax}</text>`;
-  let line = `M0,${Y(0)}`;
-  for (let i = 1; i < se.length; i++) line += `H${X(se[i].t).toFixed(1)}V${Y(tot(se[i])).toFixed(1)}`;
-  line += `H${X(tNow).toFixed(1)}`;
-  const label = (x, y, txt, anchor = 'end') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" class="val">${esc(txt)}</text>`;
+  let path = `M0,${Y(0)}`;
+  for (let i = 1; i < se.length; i++) path += `H${X(se[i].t).toFixed(1)}V${Y(tot(se[i])).toFixed(1)}`;
+  path += `H${X(tNow).toFixed(1)}`;
+  const label = (x, y, txt, anchor = 'end') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" class="val halo">${esc(txt)}</text>`;
+  let labels = ''; // drawn last so the lines never run through them
+  if (line) {
+    gfx += `<line x1="0" x2="${W}" y1="${Y(line).toFixed(1)}" y2="${Y(line).toFixed(1)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="1.5 4" stroke-linecap="round"/>`;
+    labels += label(28, Y(line) - 4, `Pregame total ${line}`, 'start');
+  }
   if (live) {
     gfx += `<line x1="${X(tNow).toFixed(1)}" y1="${Y(total).toFixed(1)}" x2="${X(L).toFixed(1)}" y2="${Y(projT).toFixed(1)}" stroke="var(--text)" stroke-width="2" stroke-dasharray="4 4" opacity=".55"/>`;
     gfx += `<circle cx="${X(L).toFixed(1)}" cy="${Y(projT).toFixed(1)}" r="4" fill="var(--row)" stroke="var(--text)" stroke-width="2"/>`;
-    gfx += label(X(L) - 7, Y(projT) - 7, `On pace: ${projT}`);
+    labels += label(X(L) - 7, Y(projT) - 7, `On pace: ${projT}`);
   } else if (tNow >= halfT) {
     gfx += `<line x1="0" y1="${Y(0)}" x2="${X(reg).toFixed(1)}" y2="${Y(halfPace).toFixed(1)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-    gfx += label(X(reg) - 4, Y(halfPace) + (halfPace > total ? -6 : 13), `Halftime pace ${halfPace}`);
+    labels += label(X(reg) - 4, Y(halfPace) + (halfPace > total ? -6 : 30), `Halftime pace ${halfPace}`);
   }
-  gfx += `<path d="${line}" fill="none" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/>`;
-  gfx += `<circle cx="${X(tNow).toFixed(1)}" cy="${Y(total).toFixed(1)}" r="3.5" fill="var(--text)"/>`;
+  gfx += `<path d="${path}" fill="none" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/>`;
+  gfx += `<circle cx="${X(tNow).toFixed(1)}" cy="${Y(total).toFixed(1)}" r="3.5" fill="var(--text)"/>${labels}`;
   // hover: total + pace at each moment
   for (let i = 0; i < se.length; i++) {
     const s = se[i];
     const x0 = X(s.t), x1 = X(i + 1 < se.length ? se[i + 1].t : tNow);
     if (x1 - x0 < 0.2) continue;
-    const pace = s.t >= 120 ? `\nOn pace for ${Math.round((tot(s) / s.t) * endOf(s.t))} at that point` : '';
+    const pace = s.t >= 120 ? `\nOn pace for ${Math.round((tot(s) / s.t) * paceEnd(s.t))} at that point` : '';
     gfx += `<rect class="band" x="${x0.toFixed(1)}" y="${top}" width="${(x1 - x0).toFixed(1)}" height="${base - top}" data-tip="${esc(`${s.label || 'Start'}\n${tot(s)} total points (${ab('away')} ${s.a}, ${ab('home')} ${s.h})${pace}`)}"/>`;
   }
-  const leg = `<div class="aleg"><span><i style="background:var(--text)"></i>Combined points</span><span><i class="dash"></i>${live ? 'Current pace' : 'Halftime pace'}</span></div>`;
+  const leg = `<div class="aleg"><span><i style="background:var(--text)"></i>Combined points</span><span><i class="dash"></i>${live ? 'Current pace' : 'Halftime pace'}</span>${line ? '<span><i class="dots"></i>Pregame total</span>' : ''}</div>`;
   const chart = leg + `<svg class="asvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Combined points and scoring pace">${gfx}</svg>`;
 
   // per-team projection while live
@@ -561,7 +667,23 @@ function hoopsShots() {
     if (x == null || y == null || x < -1 || x > 51 || y < -6 || y > 60) continue;
     const s = sideOf(p.team?.id);
     if (!s) continue;
-    out.push({ s, x, y, pa, made: !!p.scoringPlay, zone: shotZone(x, y, pa), text: p.text, per: p.period?.number, clock: p.clock?.displayValue });
+    const made = !!p.scoringPlay;
+    const who = (p.participants || []).map((q) => String(q.athlete?.id || ''));
+    out.push({
+      s, x, y, pa, made, zone: shotZone(x, y, pa), text: p.text, per: p.period?.number, clock: p.clock?.displayValue,
+      pid: who[0] || '', ast: made && /assist/i.test(p.text || '') ? who[1] || '' : '',
+      heave: !made && /heave/i.test(p.type?.text || ''), // missed buzzer heaves don't count against the shooter
+    });
+  }
+  return out;
+}
+
+// athlete id -> { name: "J. Murray", last: "Murray" }; teammates who share a last name keep the initial
+function hoopsNames() {
+  const out = new Map();
+  for (const side of ['away', 'home']) {
+    const rows = groupRows(boxGroups(side)[0]).map((r) => ({ id: r.id, name: r.name, last: r.name.replace(/^\S+\.\s+/, '') }));
+    for (const r of rows) out.set(r.id, { name: r.name, last: rows.filter((q) => q.last === r.last).length > 1 ? r.name : r.last });
   }
   return out;
 }
@@ -587,19 +709,48 @@ function courtSvg(dots) {
 }
 
 function shotChart() {
-  const shots = hoopsShots();
-  if (shots.length < 5) return '';
+  const all = hoopsShots();
+  if (all.length < 5) return '';
   const [s, seg] = teamSeg('shots', 'away');
-  const mine = shots.filter((x) => x.s === s);
   const col = colOf(s);
+  const names = hoopsNames();
+  // filters: period applies to everything below it; each team remembers its own player
+  const pers = [...new Set(all.map((x) => x.per))].filter(Boolean).sort((a, b) => a - b);
+  const per = pers.some((p) => String(p) === S.opt.shotQ) ? S.opt.shotQ : 'all';
+  const count = new Map();
+  for (const x of all) if (x.s === s && names.has(x.pid)) count.set(x.pid, (count.get(x.pid) || 0) + 1);
+  const roster = [...count.keys()].sort((p, q) => count.get(q) - count.get(p));
+  const pkey = `shotP_${s}`;
+  const who = roster.includes(S.opt[pkey]) ? S.opt[pkey] : 'all';
+  const filters = seg
+    + (pers.length > 1 ? filterChips('shotQ', per, [['all', 'Full game'], ...pers.map((p) => [p, pShort(p)])], 'Filter shots by period') : '')
+    + (roster.length ? filterChips(pkey, who, [['all', 'All players'], ...roster.map((id) => [id, names.get(id).name])], 'Filter shots by player') : '');
+  const shots = per === 'all' ? all : all.filter((x) => String(x.per) === per);
+  const mine = shots.filter((x) => x.s === s && (who === 'all' || x.pid === who));
   const dots = mine.map((x) => {
     const tip = `${x.text}\n${pLong(x.per)} ${x.clock || ''}`;
+    const y = Math.min(x.y, 41); // full-court heaves sit on the half-court line
     return x.made
-      ? `<circle class="dotm" cx="${x.x}" cy="${x.y}" r=".8" fill="${col}" stroke="var(--row)" stroke-width=".2" data-tip="${esc(tip)}"/>`
-      : `<circle class="dotm" cx="${x.x}" cy="${x.y}" r=".65" fill="none" stroke="${col}" stroke-width=".28" data-tip="${esc(tip)}"/>`;
+      ? `<circle class="dotm" cx="${x.x}" cy="${y}" r=".8" fill="${col}" stroke="var(--row)" stroke-width=".2" data-tip="${esc(tip)}"/>`
+      : `<circle class="dotm" cx="${x.x}" cy="${y}" r=".65" fill="none" stroke="${col}" stroke-width=".28" data-tip="${esc(tip)}"/>`;
   }).join('');
-  const made = mine.filter((x) => x.made).length;
-  const leg = `<div class="aleg"><span><i class="mk" style="background:${col}"></i>Made</span><span><i class="mk ring" style="--c:${col}"></i>Missed</span><span>${made}/${mine.length} FG · ${pct(made, mine.length)}</span></div>`;
+  // a player's line leaves out missed heaves, the same way the box score does
+  const cnt = who === 'all' ? mine : mine.filter((x) => !x.heave);
+  const makes = cnt.filter((x) => x.made), threes = cnt.filter((x) => x.pa === 3);
+  const line = cnt.length ? `${makes.length}/${cnt.length} FG · ${pct(makes.length, cnt.length)}${threes.length ? ` · ${threes.filter((x) => x.made).length}/${threes.length} 3PT` : ''}` : 'No shots';
+  const leg = `<div class="aleg"><span><i class="mk" style="background:${col}"></i>Made</span><span><i class="mk ring" style="--c:${col}"></i>Missed</span><span class="ink">${line}</span></div>`;
+  const when = per === 'all' ? '' : ` · ${esc(pLong(+per))}`;
+  let note = 'Free throws are not shown. Zones are estimated from ESPN\'s shot locations.';
+  if (who !== 'all') {
+    if (makes.length) note = `${makes.filter((x) => x.ast).length} of ${makes.length} makes came off an assist. ${note}`;
+    if (cnt.length < mine.length) note += ' Missed buzzer heaves are drawn but not counted, same as the box score.';
+    const items = ZONES.map(([k, label]) => {
+      const l = cnt.filter((x) => x.zone === k), m = l.filter((x) => x.made).length;
+      return l.length ? { side: s, plain: true, name: label, val: l.length / cnt.length, label: `${m}/${l.length}`, tip: `${names.get(who).name} · ${label}\n${m} of ${l.length} (${pct(m, l.length)}), ${pct(l.length, cnt.length)} of their shots` } : null;
+    }).filter(Boolean);
+    const zones = items.length ? sub(`Shot mix · ${esc(names.get(who).name)}${when}`) + hbars(items, 1) : '';
+    return card('Shot chart', filters + leg + courtSvg(dots) + zones, note);
+  }
   // zone comparison, both teams
   const z = (side, k) => { const l = shots.filter((x) => x.s === side && x.zone === k); return [l.filter((x) => x.made).length, l.length]; };
   const rows = ZONES.map(([k, label]) => {
@@ -612,7 +763,87 @@ function shotChart() {
       tip: `Share of shots from here: ${ab('away')} ${pct(aa, ta)} · ${ab('home')} ${pct(ha, th)}`,
     });
   }).join('');
-  return card('Shot chart', seg + leg + courtSvg(dots) + sub('Shooting by zone') + shead() + rows, 'Free throws are not shown. Zones are estimated from ESPN\'s shot locations.');
+  return card('Shot chart', filters + leg + courtSvg(dots) + (rows ? sub(`Shooting by zone${when}`) + shead() + rows : ''), note);
+}
+
+// passer → scorer pairs
+function assistCard() {
+  const names = hoopsNames();
+  const pairs = new Map();
+  for (const x of hoopsShots()) {
+    if (!x.ast || !names.has(x.ast) || !names.has(x.pid)) continue;
+    const k = `${x.ast}>${x.pid}`;
+    const p = pairs.get(k) || { side: x.s, from: names.get(x.ast), to: names.get(x.pid), n: 0, pts: 0, zones: {} };
+    p.n++; p.pts += x.pa;
+    p.zones[x.zone] = (p.zones[x.zone] || 0) + 1;
+    pairs.set(k, p);
+  }
+  const top = [...pairs.values()].sort((p, q) => q.n - p.n || q.pts - p.pts).slice(0, 8);
+  if (!top.length || top[0].n < 2) return '';
+  const items = top.map((p) => ({
+    side: p.side, name: `${p.from.last} → ${p.to.last}`, val: p.n, label: String(p.n),
+    tip: `${p.from.name} to ${p.to.name}\n${p.n} assist${p.n === 1 ? '' : 's'}, ${p.pts} points\n${ZONES.filter(([k]) => p.zones[k]).map(([k, l]) => `${l}: ${p.zones[k]}`).join(' · ')}`,
+  }));
+  return card('Assist connections', hbars(items, undefined, 'pairs'), 'Passer → scorer, by number of assists. Tap a pair for points and shot locations.');
+}
+
+// ---------------- rotation ----------------
+const signed = (v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0');
+
+// game seconds -> "Q2 8:32"; a stint that ends on a period break reads as 0:00 of the period before
+function clockAt(t, isEnd) {
+  let p = 1;
+  while (p < 30 && (isEnd ? t > sumLen(p) : t >= sumLen(p))) p++;
+  return `${pShort(p)} ${mmss(sumLen(p) - t)}`;
+}
+
+function rotationCard() {
+  const span = clockSpan(clockSeries());
+  if (span.tNow < 300) return '';
+  const R = buildRotation(S.d, { away: S.g.away.id, home: S.g.home.id }, tOf, span.tNow);
+  if (!R?.ok) return '';
+  const [s, seg] = teamSeg('rot', 'away');
+  const T = R[s], o = other(s), col = colOf(s), names = hoopsNames();
+  const X = (t) => (t / span.tAxis) * 100;
+  const margin = T.pf - T.pa;
+  // the NBA box score has official plus/minus; college doesn't, so use ours
+  const plus = (p) => p.boxPM ?? p.pf - p.pa;
+  const ps = T.players.filter((p) => p.secs > 0).sort((p, q) => q.starter - p.starter || q.secs - p.secs);
+
+  // ---- who was on court, when ----
+  const grid = span.marks.filter((m) => m.t0 > 0).map((m) => `<em style="left:${X(m.t0).toFixed(2)}%"></em>`).join('');
+  const head = `<div class="rt axis"><span></span><span class="rax">${span.marks.map((m) => `<span style="left:${X((m.t0 + m.t1) / 2).toFixed(2)}%">${esc(m.label)}</span>`).join('')}</span><span>Min</span><span>+/−</span></div>`;
+  const rows = ps.map((p, i) => {
+    const bars = p.stints.filter((x) => x.t1 > x.t0).map((x) => {
+      const tip = `${p.name} · ${mmss(x.t1 - x.t0)}\n${clockAt(x.t0)} to ${clockAt(x.t1, true)}\n${ab(s)} ${x.pf}, ${ab(o)} ${x.pa} (${signed(x.pf - x.pa)})`;
+      return `<i style="left:${X(x.t0).toFixed(2)}%;width:${X(x.t1 - x.t0).toFixed(2)}%;--c:${col}" data-tip="${esc(tip)}"></i>`;
+    }).join('');
+    const bench = !p.starter && i && ps[i - 1].starter ? ' sep' : '';
+    return `<div class="rt${bench}"><span class="rn">${esc(p.name)}</span><span class="rtrack">${grid}${bars}</span><span>${Math.round(p.secs / 60)}</span><b>${signed(plus(p))}</b></div>`;
+  }).join('');
+
+  // ---- score with each player on and off ----
+  const enough = Math.min(480, span.tNow * 0.15);
+  const oo = ps.filter((p) => p.secs >= enough && span.tNow - p.secs >= enough)
+    .map((p) => ({ p, on: plus(p), off: margin - plus(p) })).sort((x, y) => (y.on - y.off) - (x.on - x.off));
+  const onoff = oo.length ? sub('Team score with each player on and off')
+    + `<div class="oo axis"><span></span><span>On</span><span>Off</span><span>Swing</span></div>`
+    + oo.map((x) => `<div class="oo" data-tip="${esc(`${x.p.name}\nOn court ${mmss(x.p.secs)}: ${ab(s)} ${signed(x.on)}\nOff court ${mmss(span.tNow - x.p.secs)}: ${ab(s)} ${signed(x.off)}`)}"><span class="rn">${esc(x.p.name)}</span><span>${signed(x.on)}</span><span>${signed(x.off)}</span><b>${signed(x.on - x.off)}</b></div>`).join('') : '';
+
+  // ---- five-man lineups ----
+  const order = new Map(ps.map((p, i) => [p.id, i]));
+  let L = T.lineups.filter((l) => l.secs >= 180);
+  if (L.length < 3) L = T.lineups.filter((l) => l.secs >= 120);
+  const net = (l) => l.pf - l.pa;
+  const most = L.reduce((b, l) => (!b || l.secs > b.secs ? l : b), null);
+  const best = L.filter((l) => net(l) > 0).sort((x, y) => net(y) - net(x) || x.secs - y.secs).slice(0, 3);
+  const worst = L.filter((l) => net(l) < 0).sort((x, y) => net(x) - net(y) || x.secs - y.secs).slice(0, 3);
+  const lrow = (l) => `<div class="play"><span class="swv">${signed(net(l))}</span><span class="ptx">${esc(l.ids.slice().sort((x, y) => (order.get(x) ?? 99) - (order.get(y) ?? 99)).map((id) => names.get(id)?.last || '?').join(', '))}<small>${mmss(l.secs)} together · ${esc(ab(s))} ${l.pf}, ${esc(ab(o))} ${l.pa}${l === most ? ' · most used' : ''}</small></span></div>`;
+  const group = (title, list) => (list.length ? sub(title) + `<div class="swings">${list.map(lrow).join('')}</div>` : '');
+  const lineups = (most && !best.includes(most) && !worst.includes(most) ? group('Most-used lineup', [most]) : '') + group('Best lineups', best) + group('Worst lineups', worst);
+
+  return card('Rotation', seg + `<div class="rchart">${head}${rows}</div>` + onoff + lineups,
+    `Rebuilt from ESPN's substitution log. Starters are listed first; tap a bar for the score during that stretch. Lineups need ${L.some((l) => l.secs < 180) ? 2 : 3}+ minutes together, which is still a small sample.`);
 }
 
 function hoopsEfficiency() {
@@ -695,6 +926,7 @@ function hoopsPlayers() {
 function hockey() {
   return [
     () => { const se = clockSeries(); return flowCard(se, clockSpan(se)); },
+    lineCard,
     shotFlow,
     rinkChart,
     nhlShotMetrics,
@@ -888,6 +1120,7 @@ function nhlPlayers() {
 function football() {
   return [
     () => { const se = clockSeries(); return flowCard(se, clockSpan(se)); },
+    lineCard,
     () => periodBars(),
     driveSummary,
     driveChart,
@@ -1061,6 +1294,7 @@ function yardsByQuarter() {
 function baseball() {
   return [
     mlbFlow,
+    lineCard,
     () => periodBars('Runs by inning'),
     sprayChart,
     mlbBatting,

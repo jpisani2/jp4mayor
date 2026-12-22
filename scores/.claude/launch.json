@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "scores",
-      "runtimeExecutable": "powershell",
-      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\jpisa\\AppData\\Local\\Temp\\claude\\4479b488d8b33914\\703bbe84-45bd-442c-9055-444d479255b2\\scratchpad\\serve.ps1"],
+      "runtimeExecutable": "python",
+      "runtimeArgs": [".claude/serve.py"],
       "port": 8765
     }
   ]

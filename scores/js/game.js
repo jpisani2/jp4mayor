@@ -94,6 +94,7 @@ function render() {
   const keepTop = el.scrollTop;
   const wraps = [...el.querySelectorAll('.tblwrap')].map((w) => w.scrollLeft);
   const chipsLeft = el.querySelector('.pchips')?.scrollLeft || 0;
+  const kept = [...el.querySelectorAll('[data-keep]')].map((x) => [x.dataset.keep, x.scrollLeft]);
   const L = LEAGUES[G.lg];
   hideTip();
   if (!G.g) {
@@ -116,6 +117,7 @@ function render() {
   el.innerHTML = html;
   el.scrollTop = keepTop;
   el.querySelectorAll('.tblwrap').forEach((w, i) => { if (wraps[i]) w.scrollLeft = wraps[i]; });
+  for (const [k, left] of kept) { const x = left && el.querySelector(`[data-keep="${k}"]`); if (x) x.scrollLeft = left; }
   const pc = el.querySelector('.pchips');
   if (pc) pc.scrollLeft = chipsLeft || pc.querySelector('.on')?.offsetLeft - 40 || 0;
 }
