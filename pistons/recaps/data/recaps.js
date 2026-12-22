@@ -1,7 +1,1117 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-05T22:25:00-05:00",
+  "updated": "2026-12-20T23:20:00-05:00",
   "games": [
+{
+  "id": "g20261220",
+  "date": "2026-12-20",
+  "phase": "Regular season",
+  "home": false,
+  "venue": "TD Garden, Boston",
+  "attendance": 19156,
+  "opp": {
+    "abbr": "BOS",
+    "name": "Boston Celtics",
+    "short": "Celtics",
+    "score": 118,
+    "quarters": [
+      33,
+      32,
+      26,
+      27
+    ]
+  },
+  "det": {
+    "score": 115,
+    "quarters": [
+      37,
+      26,
+      29,
+      23
+    ]
+  },
+  "result": "L",
+  "record": "16-12",
+  "headline": "Tatum's late threes sink Pistons in Boston, 118-115",
+  "dek": "Detroit led by 14 in the first quarter and tied it at 110 with 1:44 left, but Jayson Tatum hit back-to-back threes and Boston held on for a 118-115 win.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "23 PTS \u00b7 4-8 3PT \u00b7 4 AST",
+      "sub": "Team-high 23 on 8-for-12 shooting, though he also had 4 turnovers and was minus-8",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "John Collins",
+      "line": "16 PTS \u00b7 10 REB \u00b7 4 AST",
+      "sub": "Double-double in 30 minutes, with 3 offensive boards"
+    },
+    {
+      "team": "DET",
+      "name": "Kevin Huerter",
+      "line": "15 PTS \u00b7 6 AST \u00b7 2 STL",
+      "sub": "6-for-9 off the bench and hit the game-tying three with 1:44 left"
+    },
+    {
+      "team": "DET",
+      "name": "Ebuka Okorie",
+      "line": "14 PTS \u00b7 5-9 FG \u00b7 2-3 3PT",
+      "sub": "Scored 14 in 16 minutes off the bench and was plus-5"
+    },
+    {
+      "team": "BOS",
+      "name": "Jayson Tatum",
+      "line": "35 PTS \u00b7 9 REB \u00b7 9-11 FT",
+      "sub": "Game-high 35, including two threes in the last 1:10 that put Boston back in front"
+    },
+    {
+      "team": "BOS",
+      "name": "Paul George",
+      "line": "30 PTS \u00b7 6-11 3PT \u00b7 12-18 FG",
+      "sub": "30 points in 32 minutes on 12-for-18 shooting"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Tatum's 35 tied Devin Booker for the most points in tonight's games, ahead of Shai Gilgeous-Alexander's 34. Jenkins's 23 and George's 30 did not make the top-eight list."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Nobody in the game cracked the week's top rebound or assist lists; Tatum's 35 is tied for ninth on the week's points list with Booker's 35 tonight."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Boston up 2-1 in the regular-season series after tonight."
+    }
+  ],
+  "talkingPoints": [
+    "Detroit shot 18-for-42 from three and still lost, because Boston went 18-for-43.",
+    "The Pistons were up 14 in the first quarter after a 16-0 run, and Boston never let it get bigger.",
+    "It was tied 110-110 with 1:44 left, then Tatum hit a three and another with 13 seconds left.",
+    "Boston had 52 rebounds to Detroit's 37, and Mitchell Robinson had 5 blocks and 11 boards.",
+    "Daniss Jenkins had 23 on 8-for-12 and Kevin Huerter, Okorie and Collins all added 14 or more.",
+    "Still without Cade Cunningham, Jalen Duren and Taurean Prince, Detroit is 16-12."
+  ],
+  "notable": [
+    {
+      "stat": "16-0",
+      "label": "Detroit's first-quarter run",
+      "note": "Took them to a 14-point lead with 2:34 left in the first"
+    },
+    {
+      "stat": "37-33",
+      "label": "Score after one",
+      "note": "Detroit scored 37 in the first but just 26 in the second and 23 in the fourth"
+    },
+    {
+      "stat": "18-42",
+      "label": "Detroit 3PT",
+      "note": "Duncan Robinson, Jenkins and Huerter combined for 12-for-21"
+    },
+    {
+      "stat": "52-37",
+      "label": "Rebounds, BOS-DET",
+      "note": "Boston also had 12 offensive boards to Detroit's 9"
+    },
+    {
+      "stat": "40-24",
+      "label": "Paint points",
+      "note": "Detroit won the paint by 16 and also had 13 fast-break points to Boston's 10"
+    },
+    {
+      "stat": "+21",
+      "label": "Payton Pritchard",
+      "note": "Boston's guard was plus-21 in 31 minutes with 12 points"
+    }
+  ],
+  "story": [
+    "Detroit came out fast. A 16-0 run late in the first quarter, with Ausar Thompson and Ronald Holland II finishing at the rim, built a 14-point lead, and the Pistons took a 37-33 lead into the second. Boston outscored them 32-26 in the second and led 65-63 at the half.",
+    "The game stayed tight the rest of the way. There were 13 ties and 16 lead changes by ESPN's count, with Detroit going up 82-80 on an 8-0 run in the third and Boston answering with an 8-0 run in the fourth. Kevin Huerter hit a three to tie it 110-110 with 1:44 to go.",
+    "Then Tatum took over. He hit a three from 25 feet with 1:10 left and another from 26 feet with 13.3 seconds left to make it 116-112. Jenkins cut it to 114-116 with 5.2 seconds on the clock, Pritchard hit his second free throw to make it 117-114, Collins made 1 of 2 to cut it to 117-115, and Mitchell Robinson made 1 of 2 with 1.1 seconds left to set the final."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "41-92 (45%)",
+      "opp": "41-88 (47%)"
+    },
+    {
+      "label": "3PT",
+      "det": "18-42 (43%)",
+      "opp": "18-43 (42%)"
+    },
+    {
+      "label": "FT",
+      "det": "15-20 (75%)",
+      "opp": "18-24 (75%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "37",
+      "opp": "52"
+    },
+    {
+      "label": "Assists",
+      "det": "32",
+      "opp": "27"
+    },
+    {
+      "label": "Steals",
+      "det": "8",
+      "opp": "4"
+    },
+    {
+      "label": "Blocks",
+      "det": "2",
+      "opp": "8"
+    },
+    {
+      "label": "Turnovers",
+      "det": "11",
+      "opp": "15"
+    },
+    {
+      "label": "Paint pts",
+      "det": "40",
+      "opp": "24"
+    }
+  ],
+  "share": "Pistons fall 118-115 at Boston: tied at 110 with 1:44 left, then Tatum hit two late threes and finished with 35.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910156"
+    }
+  ]
+},
+{
+  "id": "g20261218",
+  "date": "2026-12-18",
+  "phase": "Regular season",
+  "home": true,
+  "venue": "Little Caesars Arena, Detroit",
+  "attendance": 19617,
+  "opp": {
+    "abbr": "CLE",
+    "name": "Cleveland Cavaliers",
+    "short": "Cavaliers",
+    "score": 109,
+    "quarters": [
+      26,
+      27,
+      27,
+      29
+    ]
+  },
+  "det": {
+    "score": 118,
+    "quarters": [
+      33,
+      27,
+      30,
+      28
+    ]
+  },
+  "result": "W",
+  "record": "16-11",
+  "headline": "Pistons ends skid with a 16-for-33 night from deep",
+  "dek": "Detroit led 60-53 at the half, built the margin to 15 in the second quarter and held off Cleveland for a 118-109 win without Cade Cunningham.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Ausar Thompson",
+      "line": "18 PTS \u00b7 13 REB \u00b7 4 AST",
+      "sub": "Double-double on 6-for-9 shooting and 6-for-8 at the line, tied for the most rebounds of any player in tonight's games",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Kevin Huerter",
+      "line": "17 PTS \u00b7 6 AST \u00b7 3-3 3PT",
+      "sub": "7-for-10 from the field in 34 minutes, and he set up three of Detroit's alley-oop dunks"
+    },
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "15 PTS \u00b7 5 AST \u00b7 3-6 3PT",
+      "sub": "Played a team-high 36 minutes as the primary ball handler"
+    },
+    {
+      "team": "DET",
+      "name": "John Collins",
+      "line": "13 PTS \u00b7 13 REB \u00b7 1 BLK",
+      "sub": "Double-double in 30 minutes, 6-for-12 from the field"
+    },
+    {
+      "team": "CLE",
+      "name": "Donovan Mitchell",
+      "line": "26 PTS \u00b7 10-19 FG \u00b7 3 AST",
+      "sub": "Game-high 26, but Cleveland was minus-1 with him on the floor and he finished with 5 fouls"
+    },
+    {
+      "team": "CLE",
+      "name": "Peyton Watson",
+      "line": "17 PTS \u00b7 7-11 FG \u00b7 2 BLK",
+      "sub": "Led the Cleveland bench in 30 minutes"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Mitchell's 26 ranked fifth among the top scoring lines in the digest for tonight, behind Tatum's 35. Thompson's 13 rebounds tied for second, behind Towns's 15."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Nobody in Detroit's box cracked the week's top-point or top-rebound lists; the cutoff for scoring was 39 and for rebounds 16."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists the Pistons up 1-0 in the series with Cleveland after tonight's win."
+    }
+  ],
+  "talkingPoints": [
+    "Sixteen threes on 33 tries, 48 percent, is how Detroit won this one.",
+    "The Pistons were never really in danger: they led by 15 in the second quarter and by 12 with 3:11 left.",
+    "Ausar Thompson had 18 and 13 and basically did a little of everything.",
+    "Detroit did it without Cade Cunningham and Jalen Duren, who sat out.",
+    "Cleveland shot 51 percent and still lost: Detroit hit 16 threes and scored 24 points off turnovers.",
+    "It stopped a three-game losing streak, and Detroit is back to 16-11."
+  ],
+  "notable": [
+    {
+      "stat": "16-33",
+      "label": "Detroit 3PT",
+      "note": "48 percent from deep, with Isaiah Joe 3-for-10 and everyone else 13-for-23"
+    },
+    {
+      "stat": "15",
+      "label": "Largest DET lead",
+      "note": "Reached with 6:52 left in the second quarter; Cleveland's biggest was 5"
+    },
+    {
+      "stat": "+16",
+      "label": "Robinson's plus-minus",
+      "note": "Best on the team in 29 minutes, with 11 points and no turnovers"
+    },
+    {
+      "stat": "24",
+      "label": "Points off turnovers",
+      "note": "Detroit scored 24 points off Cleveland's turnovers, to 15 the other way"
+    },
+    {
+      "stat": "8-0",
+      "label": "Late CLE run",
+      "note": "Cleveland closed the fourth on an 8-0 run, which only cut the final margin to 9"
+    },
+    {
+      "stat": "6",
+      "label": "Mobley's fouls",
+      "note": "Evan Mobley fouled out in 29 minutes"
+    }
+  ],
+  "story": [
+    "Detroit took the opening quarter 33-26 with a 10-0 run to start the game, and Cleveland's last lead came at 27-25 with 1:24 to go in the first. A 9-0 run in the second built the lead to 15 with 6:52 left in the half, and the Pistons went in up 60-53.",
+    "The third quarter was a 30-27 Detroit edge and Detroit led 90-80 going to the fourth. Thompson had 18 points and 13 rebounds, Huerter 17, Jenkins 15, Collins 13 and Robinson 11, with Detroit shooting 16-for-33 from three. Mitchell scored 26 for Cleveland, and Watson and Meleek Thomas added 17 and 16.",
+    "Cleveland won the fourth 29-28, including an 8-0 run in the last 1:29, but never got closer than 9 down the stretch. Detroit moved to 16-11, 7-7 at home, and snapped a three-game losing streak."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "42-84 (50%)",
+      "opp": "38-75 (51%)"
+    },
+    {
+      "label": "3PT",
+      "det": "16-33 (48%)",
+      "opp": "12-29 (41%)"
+    },
+    {
+      "label": "FT",
+      "det": "18-22 (82%)",
+      "opp": "21-34 (62%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "38",
+      "opp": "36"
+    },
+    {
+      "label": "Assists",
+      "det": "28",
+      "opp": "25"
+    },
+    {
+      "label": "Steals",
+      "det": "7",
+      "opp": "8"
+    },
+    {
+      "label": "Blocks",
+      "det": "2",
+      "opp": "6"
+    },
+    {
+      "label": "Turnovers",
+      "det": "15",
+      "opp": "14"
+    },
+    {
+      "label": "Paint pts",
+      "det": "48",
+      "opp": "50"
+    }
+  ],
+  "share": "Pistons 118, Cavaliers 109: Detroit hit 16 threes, Thompson had 18 and 13 and the Pistons snapped a three-game skid.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910138"
+    }
+  ]
+},
+    {
+      "id": "g20261216",
+      "date": "2026-12-16",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 19307,
+      "opp": {
+        "abbr": "PHX",
+        "name": "Phoenix Suns",
+        "short": "Suns",
+        "score": 120,
+        "quarters": [
+          31,
+          33,
+          32,
+          24
+        ]
+      },
+      "det": {
+        "score": 108,
+        "quarters": [
+          27,
+          21,
+          30,
+          30
+        ]
+      },
+      "result": "L",
+      "record": "15-11",
+      "headline": "Booker's 40 and a 33-21 second quarter bury Pistons",
+      "dek": "Phoenix led 64-48 at the half and by as many as 26, and Detroit's 30-24 fourth only trimmed the final margin to 12.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "17 PTS · 3-8 3PT · 6-8 FT",
+          "sub": "Team-high 17 in 30 minutes, though Detroit was minus-14 with him on the floor",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "15 PTS · 5 REB · 3-5 3PT",
+          "sub": "5-for-9 from the field with 3 turnovers in 30 minutes"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "12 PTS · 11 REB · 5 AST",
+          "sub": "Double-double with 2 steals and 5-for-8 shooting, 9 of the boards on the defensive end"
+        },
+        {
+          "team": "DET",
+          "name": "Chaz Lanier",
+          "line": "14 PTS · 4-6 3PT",
+          "sub": "5-for-7 off the bench in 23 minutes with no turnovers"
+        },
+        {
+          "team": "PHX",
+          "name": "Devin Booker",
+          "line": "40 PTS · 13-29 FG · 12-13 FT",
+          "sub": "Scored 40 in 36 minutes and made the last lead change of the night with a 17-footer in the first quarter"
+        },
+        {
+          "team": "PHX",
+          "name": "Dillon Brooks",
+          "line": "28 PTS · 9-21 FG · 8-8 FT",
+          "sub": "Perfect at the line, plus a second-quarter technical foul"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Booker's 40 was the top scoring line in the digest for the day and third-highest of the week behind Victor Wembanyama's 46 and Cedric Coward's 44 (Stephen Curry also had 40). Robinson's 17 was third among the day's top scorers, Thompson's 11 rebounds were second, and Jordan Goodwin's 7 assists for Phoenix led the day."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Taurean Prince, Isaiah Joe (illness), Paul Reed and Javonte Green. Phoenix was missing Luke Kennard, Koa Peat, Collin Gillespie and Mark Williams."
+        },
+        {
+          "label": "Record",
+          "text": "Detroit fell to 15-11 and 6-7 at home; Phoenix improved to 12-14."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit led by as many as 7 early, but Booker's jumper at 35.6 of the first quarter was the last lead change of the night.",
+        "Phoenix won the second quarter 33-21 and went into the half up 64-48, with 11-0 and 10-0 runs in that quarter.",
+        "Booker scored 40 on 13-for-29 and went 12-for-13 at the line; Brooks added 28 and was 8-for-8 from the stripe.",
+        "Detroit turned it over 17 times to Phoenix's 10 and was outscored 18-7 on the fast break.",
+        "The Pistons hit 16 threes (43%) but only 37 of 85 overall, with Phoenix going 43-for-88.",
+        "Detroit won the fourth 30-24 with two 8-0 runs, but Phoenix's lead had been 26 at the 8:30 mark."
+      ],
+      "notable": [
+        {
+          "stat": "40",
+          "label": "Booker points",
+          "note": "13-29 from the field and 12-13 at the line in 36 minutes"
+        },
+        {
+          "stat": "26",
+          "label": "Largest PHX lead",
+          "note": "Reached with 8:30 left in the fourth; Detroit's biggest was 7"
+        },
+        {
+          "stat": "33-21",
+          "label": "Second quarter",
+          "note": "Phoenix turned a 31-27 first-quarter lead into a 64-48 halftime edge"
+        },
+        {
+          "stat": "16-37",
+          "label": "Detroit threes",
+          "note": "43% from deep, with Lanier 4-for-6 and Robinson 3-for-8"
+        },
+        {
+          "stat": "17-10",
+          "label": "Turnovers",
+          "note": "Detroit gave it away 7 more times than Phoenix"
+        },
+        {
+          "stat": "6-6",
+          "label": "Maluach from the field",
+          "note": "Phoenix's center scored 15 in 21 minutes"
+        }
+      ],
+      "story": [
+        "Detroit led early, going up 7 in the first quarter, but Booker's 17-foot fadeaway with 35.6 seconds left in the opening period gave Phoenix the lead for good at 29-27 and the Suns led 31-27 after one. The second quarter decided it: Phoenix won it 33-21 with an 11-0 run and a 10-0 run and went in up 64-48.",
+        "Booker finished with 40 points on 13-for-29 shooting and 12-for-13 at the line, and Brooks added 28 with a perfect 8-for-8 from the line. Khaman Maluach was 6-for-6 for 15. For Detroit, Robinson had 17, Collins 15, Lanier 14 and Jenkins 14, and Thompson had 12 points and 11 rebounds.",
+        "Detroit trailed 78-96 after three and by 26 with 8:30 to play, then won the fourth 30-24 behind two 8-0 runs. The Pistons dropped to 15-11, 6-7 at home, and it is their third straight loss after Sunday's at Indiana and Monday's 108-106 buzzer-beater against Brooklyn."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "37-85 (44%)",
+          "opp": "43-88 (49%)"
+        },
+        {
+          "label": "3PT",
+          "det": "16-37 (43%)",
+          "opp": "10-25 (40%)"
+        },
+        {
+          "label": "FT",
+          "det": "18-23 (78%)",
+          "opp": "24-27 (89%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "43",
+          "opp": "45"
+        },
+        {
+          "label": "Assists",
+          "det": "30",
+          "opp": "27"
+        },
+        {
+          "label": "Steals",
+          "det": "7",
+          "opp": "11"
+        },
+        {
+          "label": "Blocks",
+          "det": "3",
+          "opp": "4"
+        },
+        {
+          "label": "Turnovers",
+          "det": "17",
+          "opp": "10"
+        },
+        {
+          "label": "Paint pts",
+          "det": "36",
+          "opp": "48"
+        }
+      ],
+      "share": "Suns 120, Pistons 108: Booker scored 40 and Phoenix won the second quarter 33-21 to lead by as many as 26.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910119"
+        }
+      ]
+    },
+    {
+      "id": "g20261214",
+      "date": "2026-12-14",
+      "phase": "Regular season",
+      "home": true,
+      "venue": "Little Caesars Arena, Detroit",
+      "attendance": 18962,
+      "opp": {
+        "abbr": "BKN",
+        "name": "Brooklyn Nets",
+        "short": "Nets",
+        "score": 108,
+        "quarters": [
+          22,
+          30,
+          25,
+          31
+        ]
+      },
+      "det": {
+        "score": 106,
+        "quarters": [
+          28,
+          24,
+          29,
+          25
+        ]
+      },
+      "result": "L",
+      "record": "15-10",
+      "headline": "Randle's buzzer-beater lifts Nets past Pistons, 108-106",
+      "dek": "Julius Randle hit a 15-foot fadeaway with 0.3 seconds left, answering Daniss Jenkins' game-tying three from 27 feet with 1.8 seconds to go.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "21 PTS · 5-8 3PT · 8-14 FG",
+          "sub": "Hit the 27-foot game-tying three with 1.8 seconds left, but also had 4 turnovers",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "15 PTS · 7 AST · 3-6 3PT",
+          "sub": "Seven assists and 4-for-4 at the line in 35 minutes"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "12 PTS · 9 REB · 6 AST",
+          "sub": "5-for-8 from the field with 4 offensive rebounds and 2 steals"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "8 PTS · 4 TO · 5 PF",
+          "sub": "3-for-9 shooting in 18 minutes with five fouls and a fourth-quarter technical"
+        },
+        {
+          "team": "BKN",
+          "name": "Julius Randle",
+          "line": "25 PTS · 11 REB · 9-21 FG",
+          "sub": "Hit the 15-foot game-winner with 0.3 seconds left, despite 6 turnovers"
+        },
+        {
+          "team": "BKN",
+          "name": "Mikel Brown Jr.",
+          "line": "22 PTS · 8 AST · 3-7 3PT",
+          "sub": "8-for-16 from the field with 2 steals and no turnovers in 31 minutes"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Randle's 25 points were fourth among the day's player lines in the digest, and Jenkins' 21 was sixth, behind Scottie Barnes' 29 and Jalen Suggs and Joel Embiid at 26. Randle's 11 rebounds were tied for second, Brown's 8 assists were tied for the day's best, and Joe's 7 were third."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists the regular-season series as tied 1-1."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Jalen Duren, Javonte Green, Paul Reed and Taurean Prince; Brooklyn was missing Trey Murphy III, Moritz Wagner and Nolan Traore."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit led 28-22 after one, Brooklyn won the second 30-24, and it was tied 52-52 at halftime.",
+        "Jenkins tied it 106-106 with a 27-foot three off a Kevin Huerter assist with 1.8 seconds left.",
+        "Randle answered with a 15-foot fadeaway (Egor Demin assist) with 0.3 seconds left, the last lead change of the night.",
+        "Detroit turned it over 20 times and Brooklyn scored 26 points off those turnovers; Detroit got 18 off Brooklyn's 15.",
+        "The Pistons won the paint 56-38 and shot 52% from the field, but Brooklyn went 28-for-31 at the line to Detroit's 20-for-23.",
+        "Demin came off the bench for 19 points and made all 9 of his free throws."
+      ],
+      "notable": [
+        {
+          "stat": "0.3",
+          "label": "Seconds left on the winner",
+          "note": "Randle's fadeaway came after Jenkins tied it at 106 with 1.8 left"
+        },
+        {
+          "stat": "20-15",
+          "label": "Turnovers",
+          "note": "Brooklyn scored 26 points off Detroit's giveaways, Detroit 18 off Brooklyn's"
+        },
+        {
+          "stat": "56-38",
+          "label": "Points in the paint",
+          "note": "Detroit dominated inside but still lost"
+        },
+        {
+          "stat": "28-31",
+          "label": "Brooklyn free throws",
+          "note": "The Nets shot 90% at the line and took 8 more attempts than Detroit"
+        },
+        {
+          "stat": "12",
+          "label": "Largest DET lead",
+          "note": "Reached in the second quarter at 4:30; Brooklyn's biggest was 6"
+        },
+        {
+          "stat": "9-9",
+          "label": "Egor Demin at the line",
+          "note": "Perfect from the stripe on the way to 19 points off the bench"
+        }
+      ],
+      "story": [
+        "Detroit led 28-22 after the first quarter and built a 12-point lead in the second, but Brooklyn won that quarter 30-24 and the teams went to the half tied at 52. The Pistons led 81-77 after three, then Brooklyn won the fourth 31-25, with an 8-0 run to open it and a late DET 9-0 run in between keeping it tight.",
+        "Brooklyn finished with Randle's 25 points and 11 rebounds, 22 and 8 from Mikel Brown Jr., 21 from Noah Clowney and 19 off the bench from Demin. Detroit got 21 from Jenkins, 15 and 7 assists from Joe and 12, 9 and 6 from Thompson, and shot 52% to Brooklyn's 43%.",
+        "Turnovers and the line were the difference: Detroit gave it away 20 times and Brooklyn went 28-for-31 from the line. Jenkins' three tied it 106-106 with 1.8 seconds left, but Randle's fadeaway at 0.3 sent the Pistons to 15-10 without Cunningham, Duren and Prince."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "38-73 (52%)",
+          "opp": "34-79 (43%)"
+        },
+        {
+          "label": "3PT",
+          "det": "10-26 (38%)",
+          "opp": "12-33 (36%)"
+        },
+        {
+          "label": "FT",
+          "det": "20-23 (87%)",
+          "opp": "28-31 (90%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "33",
+          "opp": "37"
+        },
+        {
+          "label": "Assists",
+          "det": "26",
+          "opp": "21"
+        },
+        {
+          "label": "Steals",
+          "det": "7",
+          "opp": "11"
+        },
+        {
+          "label": "Blocks",
+          "det": "5",
+          "opp": "6"
+        },
+        {
+          "label": "Turnovers",
+          "det": "20",
+          "opp": "15"
+        },
+        {
+          "label": "Paint pts",
+          "det": "56",
+          "opp": "38"
+        }
+      ],
+      "share": "Nets 108, Pistons 106: Randle's fadeaway with 0.3 left beat Detroit after Jenkins tied it from 27 feet.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910105"
+        }
+      ]
+    },
+    {
+      "id": "g20261213",
+      "date": "2026-12-13",
+      "phase": "Regular season",
+      "home": false,
+      "venue": "Gainbridge Fieldhouse, Indianapolis",
+      "attendance": 17274,
+      "opp": {
+        "abbr": "IND",
+        "name": "Indiana Pacers",
+        "short": "Pacers",
+        "score": 122,
+        "quarters": [
+          23,
+          41,
+          29,
+          29
+        ]
+      },
+      "det": {
+        "score": 108,
+        "quarters": [
+          24,
+          29,
+          28,
+          27
+        ]
+      },
+      "result": "L",
+      "record": "15-9",
+      "headline": "Pacers' 41-point second quarter sinks Pistons, 122-108",
+      "dek": "Indiana outscored Detroit 41-29 in the second quarter, led by as many as 17 and held off the Pistons' late push behind Aaron Nesmith's 32 and Ivica Zubac's 28 and 16.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "23 PTS \u00b7 5-9 3PT \u00b7 6-6 FT",
+          "sub": "Team-high 23 on 6-for-13 shooting in 33 minutes, plus 4 assists",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "19 PTS \u00b7 9 REB \u00b7 2 STL \u00b7 2 BLK",
+          "sub": "8-for-13 from the field in 33 minutes"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "18 PTS \u00b7 3-11 3PT \u00b7 7-8 FT",
+          "sub": "Shot 4-for-13 and was ejected with two technicals at 4:21 of the fourth"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "9 PTS \u00b7 8 REB \u00b7 5 BLK",
+          "sub": "Five blocks, but 4 turnovers and a team-worst -16"
+        },
+        {
+          "team": "IND",
+          "name": "Aaron Nesmith",
+          "line": "32 PTS \u00b7 6-8 3PT \u00b7 10-11 FT",
+          "sub": "8-for-14 from the field with no turnovers in 34 minutes"
+        },
+        {
+          "team": "IND",
+          "name": "Ivica Zubac",
+          "line": "28 PTS \u00b7 16 REB \u00b7 9 OREB",
+          "sub": "13-for-20 from the field with nine offensive rebounds, in 36 minutes"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Nesmith's 32 points were tied for second among the day's player lines in the digest, behind Jayson Tatum's 36 and level with Shai Gilgeous-Alexander. Jenkins' 23 ranked sixth. Zubac's 16 rebounds led the day and Nembhard's 10 assists were third."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists Indiana leading the regular-season series 1-0."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Jalen Duren, Javonte Green, Paul Reed and Taurean Prince; Indiana was missing Tyrese Haliburton, Johnny Furphy, Quenton Jackson and Ben Sheppard."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit led 24-23 after one, then Indiana won the second quarter 41-29 and led 64-53 at halftime.",
+        "Indiana's lead reached 17 in the third quarter, at 5:31.",
+        "Nesmith hit 6 of 8 threes, went 10-for-11 at the line and had zero turnovers.",
+        "Zubac grabbed nine offensive boards on his way to 28 points and 16 rebounds; Indiana had 16 offensive rebounds to Detroit's 10.",
+        "Indiana outscored Detroit 50-38 in the paint, and Detroit missed 10 free throws (25-for-35).",
+        "Duncan Robinson was ejected in the fourth after two technicals, in a game with 10 technical fouls and two flagrants."
+      ],
+      "notable": [
+        {
+          "stat": "41-29",
+          "label": "Second quarter",
+          "note": "Indiana turned a 24-23 deficit into a 64-53 halftime lead"
+        },
+        {
+          "stat": "17",
+          "label": "Largest IND lead",
+          "note": "Reached in the third quarter at 5:31; Detroit's largest lead was 4"
+        },
+        {
+          "stat": "16-10",
+          "label": "Offensive rebounds",
+          "note": "Zubac alone had 9 for Indiana"
+        },
+        {
+          "stat": "50-38",
+          "label": "Points in the paint",
+          "note": "Indiana had the edge inside"
+        },
+        {
+          "stat": "11-6",
+          "label": "Blocks",
+          "note": "Detroit had 11, with Thompson's 5 leading the way"
+        },
+        {
+          "stat": "23-24",
+          "label": "Indiana free throws",
+          "note": "The Pacers made 96% from the line; Detroit shot 25-for-35"
+        }
+      ],
+      "story": [
+        "Detroit led 24-23 after the first quarter, but Indiana opened the second with a 10-0 run and outscored the Pistons 41-29 in the period to lead 64-53 at the half. The Pacers stretched it to 93-81 after three, with a largest lead of 17 at 5:31 of the third.",
+        "Nesmith made 6 of 8 threes and 10 of 11 free throws for 32 points, and Zubac added 28 points and 16 rebounds, nine of them offensive. Indiana shot 15-for-33 from three, made 23 of 24 free throws and outscored Detroit 50-38 in the paint.",
+        "Jenkins led Detroit with 23 and Collins had 19 and 9, while Ebuka Okorie scored 13 in 15 minutes off the bench. The fourth quarter got heated: Robinson was ejected, the teams combined for 10 technical fouls on the night, and Detroit cut it to 115-107 at 1:29 before falling 122-108 and dropping to 15-9 without Cunningham, Duren and Prince."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "35-78 (45%)",
+          "opp": "42-93 (45%)"
+        },
+        {
+          "label": "3PT",
+          "det": "13-36 (36%)",
+          "opp": "15-33 (45%)"
+        },
+        {
+          "label": "FT",
+          "det": "25-35 (71%)",
+          "opp": "23-24 (96%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "40",
+          "opp": "46"
+        },
+        {
+          "label": "Assists",
+          "det": "23",
+          "opp": "29"
+        },
+        {
+          "label": "Steals",
+          "det": "6",
+          "opp": "12"
+        },
+        {
+          "label": "Blocks",
+          "det": "11",
+          "opp": "6"
+        },
+        {
+          "label": "Turnovers",
+          "det": "16",
+          "opp": "11"
+        },
+        {
+          "label": "Paint pts",
+          "det": "38",
+          "opp": "50"
+        }
+      ],
+      "share": "Pacers 122, Pistons 108: Indiana's 41-point second quarter and Aaron Nesmith's 32 doomed Detroit in Indy.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910100"
+        }
+      ]
+    },
+    {
+      "id": "g20261210",
+      "date": "2026-12-10",
+      "phase": "Regular season",
+      "home": false,
+      "venue": "Xfinity Mobile Arena, Philadelphia",
+      "attendance": 20013,
+      "opp": {
+        "abbr": "PHI",
+        "name": "Philadelphia 76ers",
+        "short": "76ers",
+        "score": 93,
+        "quarters": [
+          24,
+          19,
+          28,
+          22
+        ]
+      },
+      "det": {
+        "score": 110,
+        "quarters": [
+          31,
+          34,
+          27,
+          18
+        ]
+      },
+      "result": "W",
+      "record": "15-8",
+      "headline": "Pistons build a 29-point lead, beat Sixers 110-93",
+      "dek": "Detroit took the lead for good in the first quarter, built a 29-point lead in the third quarter and won 110-93 in Philadelphia with five key players sidelined.",
+      "leaders": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "20 PTS · 4-9 3PT · 6 AST",
+          "sub": "Game-high 20 on 8-for-17 shooting in 28 minutes, with a +26 mark",
+          "badge": "Top night"
+        },
+        {
+          "team": "DET",
+          "name": "John Collins",
+          "line": "18 PTS · 4-6 3PT · 3 STL",
+          "sub": "6-for-8 from the field in 24 minutes, and a +8 mark"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "12 PTS · 11 REB · 7 AST",
+          "sub": "Double-double with 5 offensive boards and a team-best +29"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "12 PTS · 8 AST · 2 STL",
+          "sub": "Eight assists, the most of anyone in the game, and +27 in 31 minutes"
+        },
+        {
+          "team": "PHI",
+          "name": "Tyrese Maxey",
+          "line": "19 PTS · 7-8 FT · 4 AST",
+          "sub": "Led Philadelphia but shot 6-for-15 and 0-for-4 from three"
+        },
+        {
+          "team": "PHI",
+          "name": "Joel Embiid",
+          "line": "14 PTS · 8 REB · 8-8 FT",
+          "sub": "Perfect at the line, but the Sixers were outscored by 30 in his 27 minutes"
+        }
+      ],
+      "context": [
+        {
+          "label": "Against the league today",
+          "text": "Jenkins' 20 points led the board among the day's player lines in the digest, with Maxey's 19 next. Thompson's 11 rebounds and Joe's 8 assists also led the games played so far today."
+        },
+        {
+          "label": "Season series",
+          "text": "ESPN lists the Pistons leading the regular-season series with the Sixers 2-1."
+        },
+        {
+          "label": "Short-handed",
+          "text": "Detroit played without Cade Cunningham, Jalen Duren, Javonte Green, Paul Reed and Taurean Prince; Philadelphia was missing Jaylen Brown, Dean Wade and Ariel Hukporti."
+        }
+      ],
+      "talkingPoints": [
+        "Detroit took the lead for good at 7:11 of the first quarter; the biggest Sixers lead all night was 2.",
+        "A 29-point lead in the third quarter, with five rotation players out. That's depth.",
+        "Daniss Jenkins was the game's top scorer with 20 and had a +26.",
+        "Philadelphia shot 3-for-20 from three; Detroit made 14 and had 31 assists to their 17.",
+        "Detroit had 13 steals, scored 13 points off turnovers and won the fast-break battle 23-8.",
+        "At 15-8 the Pistons are 9-3 on the road."
+      ],
+      "notable": [
+        {
+          "stat": "29",
+          "label": "Largest DET lead",
+          "note": "Reached in the third quarter at 8:13"
+        },
+        {
+          "stat": "31-17",
+          "label": "Assist edge",
+          "note": "Detroit had 31 assists on 42 made field goals"
+        },
+        {
+          "stat": "3-20",
+          "label": "PHI from three",
+          "note": "Philadelphia made 15% from deep, while Detroit made 14 of 47"
+        },
+        {
+          "stat": "23-8",
+          "label": "Fast-break points",
+          "note": "A big edge for Detroit in transition"
+        },
+        {
+          "stat": "13",
+          "label": "DET steals",
+          "note": "Collins and Holland II had 3 apiece"
+        },
+        {
+          "stat": "18",
+          "label": "DET points in Q4",
+          "note": "Detroit's lowest quarter, with the game already decided"
+        }
+      ],
+      "story": [
+        "Detroit won the first quarter 31-24 and Isaiah Joe's 26-foot jumper at 7:11 gave it the lead for good. The Pistons outscored Philadelphia 34-19 in the second, including a 9-0 run from 6:01 to 4:05, and led 65-43 at halftime.",
+        "The third quarter pushed the lead to 29 at 8:13 and Detroit led 92-71 going into the fourth. The Sixers outscored Detroit 22-18 in the fourth, but the Pistons closed it out 110-93.",
+        "Jenkins scored 20, Collins added 18 on 6-for-8 shooting, and Thompson had 12 points, 11 rebounds and 7 assists. Detroit made 14 of 47 threes but had 31 assists, 13 steals and a 23-8 fast-break edge, and moved to 15-8 without Cade Cunningham, Jalen Duren and Taurean Prince."
+      ],
+      "teamStats": [
+        {
+          "label": "FG",
+          "det": "42-92 (46%)",
+          "opp": "34-75 (45%)"
+        },
+        {
+          "label": "3PT",
+          "det": "14-47 (30%)",
+          "opp": "3-20 (15%)"
+        },
+        {
+          "label": "FT",
+          "det": "12-18 (67%)",
+          "opp": "22-26 (85%)"
+        },
+        {
+          "label": "Rebounds",
+          "det": "43",
+          "opp": "42"
+        },
+        {
+          "label": "Assists",
+          "det": "31",
+          "opp": "17"
+        },
+        {
+          "label": "Steals",
+          "det": "13",
+          "opp": "5"
+        },
+        {
+          "label": "Blocks",
+          "det": "3",
+          "opp": "6"
+        },
+        {
+          "label": "Turnovers",
+          "det": "10",
+          "opp": "17"
+        },
+        {
+          "label": "Paint pts",
+          "det": "54",
+          "opp": "54"
+        }
+      ],
+      "share": "Pistons 110, 76ers 93. Detroit went up 29 and moved to 15-8 without Cade, Duren and Prince.",
+      "sources": [
+        {
+          "title": "ESPN box score",
+          "url": "https://www.espn.com/nba/game/_/gameId/401938680"
+        }
+      ]
+    },
     {
       "id": "g20261205",
       "date": "2026-12-05",

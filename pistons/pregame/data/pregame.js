@@ -1,7 +1,721 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-05T18:55:00-05:00",
+  "updated": "2026-12-22T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261222",
+      "date": "2026-12-22",
+      "phase": "Regular season",
+      "headline": "Pistons visit SGA and a short-handed OKC",
+      "dek": "First-place Detroit (16-12) plays at Oklahoma City (15-13) at 8:00 p.m. ET on NBC, a 2.5-point underdog and still without Cade Cunningham and Jalen Duren.",
+      "keys": [
+        {
+          "title": "Snapping the slide",
+          "text": "Detroit has lost four of its last five, including 115-118 at Boston on Sunday, and sits at 9-5 on the road. Oklahoma City is 8-4 at home but 15-13 overall, ninth in the West."
+        },
+        {
+          "title": "Big men still thin",
+          "text": "ESPN lists Duren (hamstring, return date Dec. 23), Cunningham (knee, Dec. 27) and Prince (knee surgery) out. Paul Reed and Javonte Green are back in the projections, so John Collins and Reed have to hold the middle against Isaiah Hartenstein (11.1 REB)."
+        },
+        {
+          "title": "Thunder missing pieces too",
+          "text": "OKC lists Jalen Williams, Ajay Mitchell, Thomas Sorber and Alex Caruso (ankle, Dec. 23) out, with Jaylin Williams day-to-day (back spasms). That leaves Shai Gilgeous-Alexander (30.9 PPG) carrying the offense at home."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.3 PTS · 4.4 AST · 41.0% 3PT",
+          "sub": "2026-27 season (28 games); 19.2 PPG over his last five",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.4 PTS · 3.3 3PM · 39.2% 3PT",
+          "sub": "2026-27 season (21 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.4 PTS · 8.6 REB · 5.6 AST",
+          "sub": "2026-27 season (27 games)"
+        },
+        {
+          "team": "OKC",
+          "name": "Shai Gilgeous-Alexander",
+          "line": "30.9 PTS · 5.2 AST · 35.5% 3PT",
+          "sub": "2026-27 season (27 games); Oklahoma City's engine",
+          "badge": "Star"
+        },
+        {
+          "team": "OKC",
+          "name": "Isaiah Hartenstein",
+          "line": "8.0 PTS · 11.1 REB · 3.5 AST",
+          "sub": "2026-27 season (26 games)"
+        }
+      ],
+      "injuryNote": "ESPN's list (updated Dec. 21) has Cunningham, Duren and Prince out for Detroit and Williams, Mitchell, Sorber and Caruso out for OKC, with Jaylin Williams day-to-day. A news search this morning found nothing newer, so statuses can change before tip.",
+      "talkingPoints": [
+        "We're 16-12 and still first in the Central.",
+        "We've lost four of five, but we're 9-5 on the road.",
+        "Cade, Duren and Prince are still out.",
+        "Jenkins has averaged 19.2 over his last five.",
+        "OKC is without Jalen Williams, Mitchell and Caruso, but Shai is at 30.9 a night.",
+        "DraftKings has us as 2.5-point underdogs."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Tuesday, Dec. 22, 8:00 p.m. ET at Paycom Center, Oklahoma City (NBC)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Feb. 27 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "31 min as lead guard; OKC gives guards fewer points and assists",
+        "Isaiah Joe": "27 min; assists per minute have run below his average",
+        "Paul Reed": "21 min vs. his 25 average; Duren out but depth is back",
+        "Ausar Thompson": "29 min; assist rate has run below his average",
+        "Tolu Smith": "13 min; role is an estimate",
+        "Elijah Harkless": "13 min; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Duren and Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (OKC -2.5, total 218.5) implies about 108 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Assists per minute have run below his average despite more minutes",
+        "Paul Reed": "Projected for about 21 minutes, below his 25 average"
+      },
+      "pick": {
+        "call": "Thunder by 3",
+        "text": "Just for fun: OKC is thin but at home with Shai, and Detroit is still short in the middle. Thunder 111, Pistons 108."
+      },
+      "share": "Pistons (16-12) at the Thunder (15-13) tonight, 8:00 ET on NBC. Cade and Duren out, OKC -2.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910170"
+        }
+      ]
+    },
+    {
+      "id": "g20261220",
+      "date": "2026-12-20",
+      "phase": "Regular season",
+      "headline": "Pistons face Boston's eight-game win streak",
+      "dek": "First-place Detroit (16-11) visits Boston (20-8) at 8:00 p.m. ET as a 8.5-point underdog, now without Cade Cunningham and Jalen Duren.",
+      "keys": [
+        {
+          "title": "Beating a hot Boston",
+          "text": "The Celtics have won eight straight, including 144-129 over Utah on Friday, and are 10-2 at TD Garden. Detroit won the first meeting 121-113 on Oct. 20 but lost 117-103 on Dec. 5, so the series is tied 1-1."
+        },
+        {
+          "title": "Thin again, now without Duren",
+          "text": "ESPN now lists Duren (hamstring, return date Dec. 22) out, along with Cunningham (knee, targeting Dec. 27), Prince (knee surgery), Reed (ankle) and Green (groin). Boston lists only Neemias Queta (knee bruise) day-to-day."
+        },
+        {
+          "title": "Road warriors vs. the number",
+          "text": "DraftKings has Boston -8.5 with a 213.5 total (Celtics -351, Pistons +281). Detroit is 9-4 on the road and coming off a 118-109 win over Cleveland, but is 1-4 over its last five."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.0 PTS · 4.4 AST · 40.5% 3PT",
+          "sub": "2026-27 season (27 games); projected for about 35 minutes as lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.4 PTS · 3.2 3PM · 38.1% 3PT",
+          "sub": "2026-27 season (20 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.4 PTS · 8.6 REB · 5.5 AST",
+          "sub": "2026-27 season (26 games)"
+        },
+        {
+          "team": "BOS",
+          "name": "Jayson Tatum",
+          "line": "27.4 PTS · 7.1 REB · 7.0 AST",
+          "sub": "2026-27 season (25 games); Boston's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "BOS",
+          "name": "Paul George",
+          "line": "18.4 PTS · 2.0 STL · 39.5% 3PT",
+          "sub": "2026-27 season (22 games)"
+        }
+      ],
+      "injuryNote": "As of the 6:50 p.m. ET check, ESPN lists Cunningham, Prince, Duren, Reed and Green out for Detroit (Duren's status changed from day-to-day; return date Dec. 22) and Queta (knee bruise) day-to-day for Boston. Searches turned up no newer report or lineup news (the line moved from BOS -9.5 to -8.5 since the last check), so statuses can change before tip.",
+      "talkingPoints": [
+        "We're 16-11 and still first in the Central.",
+        "Boston has won eight straight and is 10-2 at home.",
+        "We're 1-1 against them already: won 121-113 in October, lost 117-103 on Dec. 5.",
+        "Cade, Prince, Duren, Reed and Green are all out.",
+        "Jenkins is averaging 15 and 4.4 assists with Cade out.",
+        "Tatum is averaging 27.4, and DraftKings has us as 8.5-point underdogs."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Sunday, Dec. 20, 8:00 p.m. ET at TD Garden, Boston (NBA League Pass)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Mar. 5 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "35 min as lead guard with Cade out; BOS gives guards fewer points",
+        "Isaiah Joe": "31 min with Reed and Green out; above his 26 average",
+        "Ausar Thompson": "30 min; assist rate has run below his average",
+        "Elijah Harkless": "15 min; role is an estimate",
+        "Tolu Smith": "15 min with Duren and Reed out; role is an estimate",
+        "John Collins": "28 min with Duren out; has to hold the middle"
+      },
+      "projNote": "Not projected: Cunningham, Prince, Duren, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (BOS -8.5, total 213.5) implies about 102.5 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Projected for 31 minutes; assists per minute have run below his average",
+        "Daniss Jenkins": "Projected for 35 minutes with Duren and the bigs out; assists per minute are up lately"
+      },
+      "pick": {
+        "call": "Celtics by 10",
+        "text": "Just for fun: Boston is hot and healthy at home while Detroit is short-handed. Celtics 112, Pistons 102."
+      },
+      "share": "Pistons (16-11) visit the 8-game-streaking Celtics (20-8) tonight, 8:00 ET. Cade and Duren out, BOS -8.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910156"
+        }
+      ]
+    },
+    {
+      "id": "g20261218",
+      "date": "2026-12-18",
+      "phase": "Regular season",
+      "headline": "Pistons try to end a three-game skid vs. Cleveland",
+      "dek": "First-place Detroit (15-11) hosts Cleveland (11-16) at 7:30 p.m. ET, with Jalen Duren cleared but on a minutes limit, Cade Cunningham out and the line at a near pick'em.",
+      "keys": [
+        {
+          "title": "Stopping the skid",
+          "text": "Detroit has lost three in a row (122-108 at Indiana, 108-106 to Brooklyn, 120-108 to Phoenix) and is 1-4 over its last five. The Pistons still lead the Central by four games over Chicago, and are 6-7 at home but 9-4 on the road."
+        },
+        {
+          "title": "Duren back, still on a leash",
+          "text": "Heavy reports Duren is off the injury report and likely to start, but on a minutes restriction (he was capped near 17 minutes Wednesday). Cunningham and Prince are out, ESPN's list now has Reed and Green out (both targeting a return Dec. 20), and Isaiah Joe (illness) is day-to-day."
+        },
+        {
+          "title": "A line with no favorite",
+          "text": "DraftKings has Detroit -1.5 with a 222.5 total (Pistons -110, Cavaliers -107). Cleveland is 4-8 on the road and coming off a 130-112 win at Orlando on Wednesday, its first win in six games."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.0 PTS · 4.4 AST · 40.1% 3PT",
+          "sub": "2026-27 season (26 games); projected for about 33 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.6 PTS · 3.2 3PM · 37.4% 3PT",
+          "sub": "2026-27 season (19 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.2 PTS · 8.4 REB · 5.6 AST",
+          "sub": "2026-27 season (25 games)"
+        },
+        {
+          "team": "CLE",
+          "name": "Donovan Mitchell",
+          "line": "25.2 PTS · 5.3 AST · 48.8% FG",
+          "sub": "2026-27 season (26 games); Cleveland's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "CLE",
+          "name": "James Harden",
+          "line": "19.2 PTS · 6.5 AST · 39.6% 3PT",
+          "sub": "2026-27 season (25 games)"
+        }
+      ],
+      "injuryNote": "Dec. 17 NBA report (via Athlon Sports/NBC Sports): Cunningham, Prince out; Reed (ankle), Green (groin) doubtful; Joe (illness) questionable. As of 4:50 p.m. ET ESPN lists Reed and Green out (return dates Dec. 20) and Joe day-to-day. Heavy says Duren is cleared and likely starts on a minutes limit. Cleveland lists only Tomlin (back) out. As of the 6:50 p.m. ET check, ESPN's list hasn't changed and no starting lineups were public yet. Final designations can change before tip.",
+      "talkingPoints": [
+        "We're 15-11 and still first in the Central, but we've lost three straight.",
+        "Duren is cleared and likely starts, but he's on a minutes limit.",
+        "Cade, Prince, Reed and Green are out, and Joe is day-to-day with an illness.",
+        "Cleveland is 11-16 but just won 130-112 at Orlando.",
+        "Mitchell is averaging 25.2 and Harden 19.2 with 6.5 assists.",
+        "It's the first of four meetings with Cleveland this season, all four in the next three months."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Friday, Dec. 18, 7:30 p.m. ET at Little Caesars Arena, Detroit"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Jan. 18, Jan. 27 and Mar. 9 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "33 min as lead guard with Cade out; above his 31.5 average",
+        "Isaiah Joe": "28 min if the illness doesn't limit him (questionable)",
+        "Jalen Duren": "24 min; cleared but on a minutes limit, only 3 games played",
+        "Ausar Thompson": "30 min; assist rate has run below his average",
+        "Elijah Harkless": "14 min; role is an estimate",
+        "Tolu Smith": "13 min with Reed out; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Prince, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 222.5) implies about 112 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Projected for 28 minutes; assists per minute have run below his average",
+        "John Collins": "Projected threes run below his average; CLE gives forwards slightly more"
+      },
+      "pick": {
+        "call": "Pistons by 2",
+        "text": "Just for fun: a coin flip with Detroit at home and Cleveland on a road slide, but the Pistons are thin and cold. Pistons 112, Cavaliers 110."
+      },
+      "share": "Pistons (15-11) host the Cavs (11-16) tonight, 7:30 ET. Cade out, Joe day-to-day, DET -1.5, and we're looking to end a 3-game skid.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910138"
+        },
+        {
+          "title": "Heavy: Pistons injury report vs. Cavaliers (Dec. 18)",
+          "url": "https://heavy.com/sports/nba/detroit-pistons/injury-report-vs-cavaliers-december-18/"
+        }
+      ]
+    },
+    {
+      "id": "g20261216",
+      "date": "2026-12-16",
+      "phase": "Regular season",
+      "headline": "Pistons look to snap a skid against Phoenix",
+      "dek": "Detroit (15-10) hosts Phoenix (11-14) at 7:00 p.m. ET, losers of two straight, with Cunningham out and Duren questionable for a possible first game since Oct. 23.",
+      "keys": [
+        {
+          "title": "Short-handed again",
+          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery), Reed (ankle) and Green (groin) out. Duren (hamstring, ankle) is questionable on the NBA's 2:30 p.m. report after missing 23 straight games; his status may not settle until warmups, and ESPN still shows him out."
+        },
+        {
+          "title": "Two straight losses",
+          "text": "Detroit lost 122-108 at Indiana on Dec. 13 and 108-106 to Brooklyn on Dec. 14. Phoenix beat Atlanta 124-106 on Dec. 14 after losing three straight, and is 4-6 on the road."
+        },
+        {
+          "title": "Favorite, by a bit more",
+          "text": "DraftKings moved to Detroit -5.5 with a 214.5 total (Pistons -202, Suns +168). Phoenix is missing Mark Williams (shoulder surgery), Gillespie and Peat, and ESPN's 12:41 p.m. update now lists Luke Kennard out (back), after he was doubtful."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.0 PTS · 4.4 AST · 41.3% 3PT",
+          "sub": "2026-27 season (25 games); projected for about 33 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.6 PTS · 3.2 3PM · 37.4% 3PT",
+          "sub": "2026-27 season (18 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.1 PTS · 8.3 REB · 5.6 AST",
+          "sub": "2026-27 season (24 games)"
+        },
+        {
+          "team": "PHX",
+          "name": "Devin Booker",
+          "line": "24.8 PTS · 5.0 AST · 46.2% FG",
+          "sub": "2026-27 season (25 games); Phoenix's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "PHX",
+          "name": "Dillon Brooks",
+          "line": "17.4 PTS · 2.1 3PM · 44.2% 3PT",
+          "sub": "2026-27 season (25 games)"
+        }
+      ],
+      "injuryNote": "New since this morning: Isaiah Joe (illness) was added late and is probable per the NBA's 2:30 p.m. report (via FantasyPros); ESPN lists him day-to-day. Duren is questionable on that report (hamstring strain, ankle sprain) while ESPN still shows him out. Cunningham, Prince, Reed and Green are out. For Phoenix, ESPN (4:33 p.m.) has Williams, Gillespie, Peat and Kennard out, though earlier reports had Kennard doubtful. Check the final report before tip.",
+      "talkingPoints": [
+        "We're 15-10 and still first in the Central, but we've lost two straight.",
+        "Cade is still out with his knee, listed back around Dec. 27.",
+        "Duren is questionable for the first time in 23 games; Joe is probable with an illness.",
+        "Phoenix is 11-14 and beat Atlanta by 18 on Monday after three straight losses.",
+        "Booker is averaging 24.8 and Brooks is shooting 44.2% from three.",
+        "Kennard is now out for Phoenix, which leaves their bench thin."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Wednesday, Dec. 16, 7:00 p.m. ET at Little Caesars Arena, Detroit (Phoenix's away broadcast is on Suns Live and Arizona's Family 3TV)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Feb. 10 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "33 min as lead guard with Cade out; above his 31.5 average",
+        "Isaiah Joe": "29 min if the illness doesn't limit him (probable)",
+        "Duncan Robinson": "31 min; Phoenix gives up fewer threes than usual",
+        "John Collins": "27 min with Duren, Reed out",
+        "Ausar Thompson": "33 min; 3-point volume stays near zero",
+        "Elijah Harkless": "17 min; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Prince, Reed and Green (out) and Duren (questionable, treated as out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). If Duren plays, expect the other big-man minutes to drop. The line (DET -5.5, total 214.5) implies about 110 Detroit points.",
+      "ouNotes": {
+        "John Collins": "Projected threes run below his average; PHX gives forwards fewer",
+        "Ausar Thompson": "Projected for 33 minutes; assist rate has run below his average lately",
+        "Isaiah Joe": "Projected for 29 minutes; assists per minute have run below his average"
+      },
+      "pick": {
+        "call": "Pistons by 4",
+        "text": "Just for fun: Detroit is thin without Cade but plays at home against a Phoenix team that is 4-6 on the road. Pistons 111, Suns 107."
+      },
+      "share": "Pistons (15-10) host the Suns (11-14) tonight, 7:00 ET. Cade out, Duren questionable, Joe probable, Kennard out for PHX. DET -5.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910119"
+        },
+        {
+          "title": "FantasyPros: Isaiah Joe (illness) now probable Wednesday",
+          "url": "https://www.fantasypros.com/nba/news/626967/isaiah-joe-illness-now-probable-wednesday.php"
+        },
+        {
+          "title": "Yahoo Sports: Pistons injury report vs. Suns",
+          "url": "https://sports.yahoo.com/nba/articles/detroit-pistons-announce-injury-report-031137297.html"
+        },
+        {
+          "title": "Athlon Sports: Suns vs. Pistons injury report",
+          "url": "https://athlonsports.com/nba/detroit-pistons/phoenix-suns-vs-detroit-pistons-injury-report-december-16-2026"
+        }
+      ]
+    },
+    {
+      "id": "g20261214",
+      "date": "2026-12-14",
+      "phase": "Regular season",
+      "headline": "Pistons host the Nets on a back-to-back",
+      "dek": "Detroit (15-9) hosts Brooklyn (8-16) at 7:00 p.m. ET, one night after a 108-122 loss at Indiana, with Cunningham, Duren, Reed and Green all out and new Net Trey Murphy III out too.",
+      "keys": [
+        {
+          "title": "Back-to-back with a thin roster",
+          "text": "ESPN now lists Duren (ankle), Reed (ankle) and Green (groin) out, all with a Dec. 16 return date, along with Cunningham (knee, back around Dec. 27) and Prince (knee surgery, Dec. 27). Both teams played Sunday, so there is no rest edge."
+        },
+        {
+          "title": "Detroit is the big favorite",
+          "text": "DraftKings has moved to Detroit -9.5 with a 213.5 total (Pistons -357, Nets +285). Brooklyn is 6-8 on the road and lost 105-115 to Boston on Sunday."
+        },
+        {
+          "title": "Turnovers and the series",
+          "text": "Detroit won the first meeting 110-94 on Oct. 30 and leads the series 1-0. Brooklyn turns it over 16.6 times a game to Detroit's 13.2 and forces fewer steals (8.1 vs. 9.8), while the Nets make more threes (15.0 vs. 13.2). Trey Murphy III, who debuted for Brooklyn Sunday, is now listed out with a knee issue (Dec. 16 return date) as of ESPN's 1:06 p.m. update."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.4 PTS · 4.4 AST · 38.9% 3PT",
+          "sub": "2026-27 season (23 games); projected for about 37 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.8 PTS · 3.4 3PM · 38.6% 3PT",
+          "sub": "2026-27 season (16 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.2 PTS · 8.3 REB · 5.8 AST",
+          "sub": "2026-27 season (22 games)"
+        },
+        {
+          "team": "BKN",
+          "name": "Julius Randle",
+          "line": "22.6 PTS · 6.1 REB · 4.5 AST",
+          "sub": "2026-27 season (24 games); Brooklyn's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "BKN",
+          "name": "Jordan Poole",
+          "line": "12.2 PTS · 2.8 AST · 40.7% 3PT",
+          "sub": "2026-27 season (20 games); debuted for Brooklyn Sunday after the trade"
+        }
+      ],
+      "injuryNote": "ESPN's list (checked 4:50 p.m. ET Dec. 14) has Duren, Reed, Green, Cunningham and Prince out for Detroit. For Brooklyn, Trey Murphy III (knee, Dec. 16), Moritz Wagner (knee, Dec. 18) and Nolan Traore (hamstring, Jan. 27) are out. Check the final report before tip.",
+      "talkingPoints": [
+        "We're 15-9 and first in the Central, but we lost 122-108 at Indiana last night.",
+        "Cade is still out with his knee, listed back around Dec. 27.",
+        "ESPN now has Duren, Reed and Green all out, so it's thin up front again.",
+        "Brooklyn is 8-16 and lost to Boston on Sunday, but won three of its previous four.",
+        "Murphy debuted for Brooklyn Sunday but is out tonight with a knee issue; Poole is the other new guy.",
+        "We beat them 110-94 on Oct. 30 and lead the series 1-0.",
+        "DraftKings has the Pistons -9.5 with a 213.5 total."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Monday, Dec. 14, 7:00 p.m. ET at Little Caesars Arena, Detroit (DAZN, YES for Brooklyn's away broadcast)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again March 13 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "35 min as the lead guard with Cade out; above his 14.8 average",
+        "Isaiah Joe": "29 min with Reed and Green out; few games on his DET line",
+        "Kevin Huerter": "30 min with the roster this thin; above his 9.8 average",
+        "Ausar Thompson": "33 min; 3-point volume stays near zero",
+        "John Collins": "28 min at center-ish minutes with Duren, Reed out",
+        "Elijah Harkless": "17 min; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Prince, Reed and Green (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -9.5, total 213.5) implies about 111.5 Detroit points.",
+      "ouNotes": {
+        "Daniss Jenkins": "Projected for 35 minutes against a 31.3 average",
+        "Kevin Huerter": "Projected for 30 minutes against a 27.3 average",
+        "John Collins": "Projected for 28 minutes against a 25.9 average"
+      },
+      "pick": {
+        "call": "Pistons by 9",
+        "text": "Just for fun: Detroit is thin without Cade but is a big home favorite against a Brooklyn team that is 8-16 and missing Murphy. Pistons 112, Nets 103."
+      },
+      "share": "Pistons (15-9) host the Nets (8-16) tonight, 7:00 ET. Cade, Duren, Reed, Green out; Murphy out for BKN. DET -9.5, total 213.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910105"
+        }
+      ]
+    },
+    {
+      "id": "g20261213",
+      "date": "2026-12-13",
+      "phase": "Regular season",
+      "headline": "Thin Pistons visit a Haliburton-less Pacers team",
+      "dek": "Detroit (15-8) plays at Indiana (9-15) at 5:00 p.m. ET with Cade Cunningham, Jalen Duren and Paul Reed out; ESPN now lists Tyrese Haliburton out too.",
+      "keys": [
+        {
+          "title": "Still short-handed, with the centers out",
+          "text": "ESPN lists Cunningham (knee, back around Dec. 27), Prince (knee surgery, Dec. 27), Reed (ankle) and Green (groin) out, and Duren (ankle sprain) out with Dec. 14 return dates for Duren, Reed and Green. The team ruled all three out for this game on Saturday, so John Collins and Tolu Smith should share the center minutes (Smith had 11 points and 10 rebounds in 24 minutes at Philadelphia)."
+        },
+        {
+          "title": "The line flipped, and Haliburton is now listed out",
+          "text": "DraftKings now has Detroit -1.5 (it was Indiana -2.5 earlier today) with a 216.5 total. ESPN's list, updated about 3:27 p.m. ET, shows Tyrese Haliburton out (right calf soreness, listed back Dec. 16), along with Johnny Furphy (knee), Quenton Jackson and Ben Sheppard. The Pacers (9-15) are 4-6 at home, beat Miami 138-110 on Dec. 7 and lost 105-106 at Washington on Dec. 10."
+        },
+        {
+          "title": "Detroit's road form against Indiana's offense",
+          "text": "The Pistons are 9-3 on the road and have won 4 of their last 5 (110-93 at Philadelphia on Dec. 10). Indiana scores 113.0 a game to Detroit's 111.0, but Detroit forces more steals (10.0 vs. 7.6) and shoots a better three-point percentage (36.0% vs. 34.0%). Both teams are on two days' rest."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.4 PTS · 4.4 AST · 38.9% 3PT",
+          "sub": "2026-27 season (23 games); projected for about 37 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.8 PTS · 3.4 3PM · 38.6% 3PT",
+          "sub": "2026-27 season (16 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.2 PTS · 8.3 REB · 5.8 AST",
+          "sub": "2026-27 season (22 games)"
+        },
+        {
+          "team": "IND",
+          "name": "Pascal Siakam",
+          "line": "22.6 PTS · 5.7 REB · 3.6 AST",
+          "sub": "2026-27 season (23 games); Indiana's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "IND",
+          "name": "Andrew Nembhard",
+          "line": "13.6 PTS · 7.2 AST · 2.4 REB",
+          "sub": "2026-27 season (20 games)"
+        }
+      ],
+      "injuryNote": "ESPN's list (checked 3:50 p.m. ET) has Duren, Reed and Green out with Dec. 14 return dates, and Cunningham and Prince out until about Dec. 27. For Indiana, Haliburton moved from questionable to out (right calf soreness, ESPN update about 3:27 p.m. ET, listed back Dec. 16), and Johnny Furphy, Quenton Jackson and Ben Sheppard are out. Projections assume ESPN's list; check the final report before tip.",
+      "talkingPoints": [
+        "We're 15-8 and first in the Central, coming off a 110-93 win at Philadelphia.",
+        "Cade is still out with his knee, listed back around Dec. 27.",
+        "Duren, Reed and Green were all ruled out Saturday, so it's Collins and Tolu Smith at center again.",
+        "Indiana is 9-15 but beat Miami by 28 and lost to Washington by one this week.",
+        "Haliburton is now listed out with a sore calf, so Indiana is without its point guard.",
+        "DraftKings flipped to the Pistons -1.5, total 216.5, and this is the first of four meetings."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Sunday, Dec. 13, 5:00 p.m. ET at Gainbridge Fieldhouse, Indianapolis (DAZN IND, local broadcast)"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and Pacers meet again Jan. 22 in Detroit (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "37 min as the lead guard with Cade out; points above his 14.4 average",
+        "Isaiah Joe": "30 min; no games on his DET line yet, role is an estimate",
+        "Kevin Huerter": "33 min with the roster this thin; points above his 9.8 average",
+        "Ausar Thompson": "35 min; 3-point volume stays near zero",
+        "Elijah Harkless": "18 min; role is an estimate, no games played this season"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 216.5) implies about 109 Detroit points.",
+      "ouNotes": {
+        "Daniss Jenkins": "Projected for 37 minutes against a 31.3 average",
+        "Kevin Huerter": "Projected for 33 minutes against a 27.4 average",
+        "John Collins": "Projected for 28 minutes against a 25.7 average"
+      },
+      "pick": {
+        "call": "Pistons by 2",
+        "text": "Just for fun: Detroit is thin without Cade, but Indiana is 4-6 at home and now has no Haliburton. Pistons 110, Pacers 108."
+      },
+      "share": "Pistons (15-8) visit the Pacers (9-15) today, 5:00 ET. Cade, Duren, Reed out; Haliburton now out for IND; DET -1.5, total 216.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910100"
+        },
+        {
+          "title": "NBA.com: Pacers vs. Pistons game preview",
+          "url": "https://www.nba.com/pacers/news/preview-pacers-pistons-261213"
+        }
+      ]
+    },
+    {
+      "id": "g20261210",
+      "date": "2026-12-10",
+      "phase": "Regular season",
+      "headline": "Short-handed Pistons visit first-place Philadelphia",
+      "dek": "Detroit (14-8) plays at Philadelphia (18-6) at 7:00 p.m. ET with Cade Cunningham and Jalen Duren still out, in a series tied 1-1.",
+      "keys": [
+        {
+          "title": "Still without the stars",
+          "text": "ESPN lists Cunningham (knee), Duren (ankle sprain), Paul Reed (ankle) and Javonte Green (groin) out. ESPN reports, citing sources, that Cunningham is expected to miss about two more weeks before his knee is reevaluated (listed back around Dec. 27). Reed and Green are listed back around Dec. 13, Duren Dec. 16 and Prince (knee surgery) Dec. 27."
+        },
+        {
+          "title": "Philadelphia is thin too, but rested",
+          "text": "The 76ers (18-6, 1st in the Atlantic) are on five days' rest to Detroit's four. Jaylen Brown (hamstring) and Dean Wade (hamstring) are out until about Dec. 12, and ESPN's list no longer shows Adem Bona (back) as injured. DraftKings has PHI -4.5 with a 213.5 total; Detroit is +159 on the moneyline and Philadelphia -190."
+        },
+        {
+          "title": "A split series with a rebound edge to claim",
+          "text": "Detroit won 106-93 on Oct. 25 and Philadelphia won 112-106 on Nov. 4. Detroit is 8-3 on the road this season and makes 13.1 threes a game to Philadelphia's 11.8, but Detroit turns it over more (13.3 vs. 11.3)."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.2 PTS · 4.4 AST · 38.5% 3PT",
+          "sub": "2026-27 season (22 games); projected for about 38 minutes as the lead guard",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.8 PTS · 3.4 3PM · 39.8% 3PT",
+          "sub": "2026-27 season (15 games)"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.1 PTS · 8.2 REB · 5.7 AST",
+          "sub": "2026-27 season (21 games)"
+        },
+        {
+          "team": "PHI",
+          "name": "Tyrese Maxey",
+          "line": "24.7 PTS · 5.7 AST · 3.4 REB",
+          "sub": "2026-27 season (23 games); Philadelphia's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "PHI",
+          "name": "Joel Embiid",
+          "line": "19.9 PTS · 9.1 REB · 4.6 AST",
+          "sub": "2026-27 season (17 games)"
+        }
+      ],
+      "talkingPoints": [
+        "We're 14-8 and still first in the Central, but we've lost our last game (103-117 to Boston).",
+        "Cade, Duren, Reed and Green are all out again, and ESPN says Cade is about two more weeks from a knee reevaluation.",
+        "Philadelphia is 18-6 and first in the Atlantic, 2 games ahead of Boston.",
+        "The season series is 1-1: we won 106-93 in October, they won 112-106 on Nov. 4.",
+        "Jaylen Brown and Dean Wade are out for them too, until about Dec. 12.",
+        "DraftKings has the Sixers -4.5 with a 213.5 total."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Thursday, Dec. 10, 7:00 p.m. ET at Xfinity Mobile Arena, Philadelphia"
+        },
+        {
+          "label": "Up next",
+          "text": "The Pistons and 76ers meet again Feb. 5 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "38 min as the lead guard with Cade out; last five run lower",
+        "Isaiah Joe": "29 min; played 12 games this season, role is an estimate",
+        "Ausar Thompson": "Assists projected under his 5.7 average",
+        "Kevin Huerter": "32 min with the roster this thin; points above his 9.9 average",
+        "Elijah Harkless": "18 min; role is an estimate, no games played this season"
+      },
+      "projNote": "Not projected: Cunningham, Duren, Reed, Green, Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie, Tolu Smith (few minutes), Ugonna Onyenso (no NBA box scores). The line (PHI -4.5, total 213.5) implies about 104.5 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Recent assist rate is below his season average",
+        "Daniss Jenkins": "Projected for 38 minutes against a 31.3 average"
+      },
+      "pick": {
+        "call": "76ers by 6",
+        "text": "Just for fun: Detroit is short-handed and on the road, but Philadelphia is missing Brown and Wade too. Sixers 110, Pistons 104."
+      },
+      "share": "Pistons (14-8) visit the 76ers (18-6) tonight, 7:00 ET. Cade (about 2 more weeks) and Duren out; PHI -4.5, total 213.5. Series tied 1-1.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401938680"
+        },
+        {
+          "title": "ESPN: Cade Cunningham expected to miss two more weeks",
+          "url": "https://www.espn.com/nba/story/_/id/50744538/sources-pistons-cade-cunningham-set-miss-another-2-weeks"
+        }
+      ]
+    },
     {
       "id": "g20261205",
       "date": "2026-12-05",
