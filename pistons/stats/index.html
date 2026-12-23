@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pistons Stats</title>
+<meta name="description" content="How good are the Detroit Pistons, and why do they win and lose? Team strength and game-by-game charts for 2026-27.">
+<meta property="og:title" content="Pistons Stats">
+<meta property="og:description" content="How good are the Pistons, and why do they win and lose? Charts for every game of 2026-27.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1D428A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Stats">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/stats.css">
+<link rel="stylesheet" href="../css/companion.css">
+<script>try{var s=localStorage.getItem("pistons-skin");if(s)document.documentElement.setAttribute("data-skin",s);}catch(e){}</script>
+</head>
+<body>
+<div class="topwrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><span>DET</span></div>
+      <div><h1 class="ttl">Pistons Stats</h1><small>2026–27 · Team charts<span class="updated" id="updated"></span></small></div>
+    </div>
+    <div class="top-r">
+      <nav class="sites" aria-label="Pistons sites">
+        <a class="site-pill hub" href="../" title="Season Hub"><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M6.5 2 3.5 5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hub</span></a>
+        <a class="site-pill" href="../pregame/" title="Pistons Pregame"><span class="pl">Pregame</span><span class="ps" aria-hidden="true">Pre</span></a>
+        <a class="site-pill" href="../recaps/" title="Pistons Postgame"><span class="pl">Postgame</span><span class="ps" aria-hidden="true">Post</span></a>
+        <a class="site-pill" href="../stats/" title="Pistons Stats" aria-current="page"><span>Stats</span></a>
+        <a class="site-pill" href="../yearbook/" title="Pistons Yearbook"><span class="pl">Yearbook</span><span class="ps" aria-hidden="true">Book</span></a>
+      </nav>
+      <div class="skin" role="group" aria-label="Color theme">
+        <button type="button" id="skin-navy" data-skin="navy" aria-pressed="false"><i class="sw navy"></i><span class="lbl">Blue</span></button>
+        <button type="button" id="skin-red" data-skin="red" aria-pressed="false"><i class="sw red"></i><span class="lbl">Red</span></button>
+        <button type="button" id="skin-light" data-skin="light" aria-pressed="false"><i class="sw light"></i><span class="lbl">Light</span></button>
+      </div>
+    </div>
+  </header>
+</div>
+<main class="wrap">
+  <section class="q" id="good" aria-labelledby="good-h">
+    <h2 id="good-h">How good are we?</h2>
+    <div id="good-body"><p class="note">Loading the ratings…</p></div>
+  </section>
+  <section class="q" id="why" aria-labelledby="why-h">
+    <h2 id="why-h">Why we win and lose</h2>
+    <div id="why-body"><p class="note">Loading the games…</p></div>
+  </section>
+  <footer class="foot">
+    <span id="status" role="status"></span>
+    <span>Box scores from ESPN. Unofficial fan page, not affiliated with the Detroit Pistons or the NBA.</span>
+  </footer>
+</main>
+<noscript><p class="wrap">This page needs JavaScript to draw the charts.</p></noscript>
+<script src="../data/league.js"></script>
+<script src="data/games.js"></script>
+<script src="js/stats.js"></script>
+<script src="../js/companion.js"></script>
+</body>
+</html>

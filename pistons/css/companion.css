@@ -65,13 +65,15 @@ body{transition:background .25s,color .25s}
 .sw.navy{background:#0B1730;box-shadow:inset -5px 0 0 #1D428A}.sw.red{background:#4A0A14;box-shadow:inset -5px 0 0 #C8102E}.sw.light{background:#fff;box-shadow:inset -5px 0 0 #C8102E}
 @media (max-width:560px){
   .topwrap .top{gap:12px}
-  .top-r{width:100%;justify-content:space-between;gap:6px}
-  .site-pill{padding:11px 9px}
+  .top-r{width:100%;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+  .sites,.site-pill{min-width:0}   /* a wider fallback font eats into the pills' side padding instead of starting a second row */
+  .skin{flex:none}
+  .site-pill{padding:11px 8px;justify-content:center}
   .site-pill .pl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .site-pill .ps{display:inline}
-  .sites{gap:5px}
+  .sites{gap:4px}   /* five pills + the theme switcher have to share one row from 375px up */
   .skin .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .skin button{padding:8px 9px!important}
+  .skin button{padding:8px 7px!important}
   .skin .sw{width:16px;height:16px}
 }
 @media (max-width:380px){

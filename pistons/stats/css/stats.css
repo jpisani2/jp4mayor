@@ -1,0 +1,101 @@
+/* Pistons Stats (Dec 22, 2026). Same tokens as Pregame and Postgame; companion.css loads after this
+   file and maps the Blue / Red / Light skins onto them and styles the shared header. */
+[hidden]{display:none!important}
+:root{
+  --bg:#FFFFFF; --surface:#F3F6FB; --card:#FFFFFF; --ink:#0F1F3D; --muted:#5A6680; --line:#DCE2EC;
+  --blue:#1D428A; --red:#C8102E; --kick:#C8102E; --link:#1D428A;
+  --win:#1D7A46; --loss:#C8102E; --tint:rgba(29,66,138,.07); --num:#1D428A;
+  --s-det:#2a78d6; --s-opp:#eb6834; --c-muted:#6b7590; --c-ink2:#45506a; --c-grid:#e8ecf3; --c-axis:#c5cddb; --c-tip:#0F1F3D; --c-tip-ink:#FFFFFF;
+  --focus:#C8102E;
+  --f-disp:"Saira Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0B1730; --surface:#0E1B36; --card:#12234A; --ink:#F2F5FB; --muted:#A7B3CD; --line:#223660;
+    --kick:#F0506A; --link:#9DBBF7; --win:#4CC38A; --loss:#F0506A; --tint:rgba(91,141,239,.10); --num:#F2F5FB;
+    --s-det:#3987e5; --s-opp:#d95926; --c-muted:#8f9bb8; --c-ink2:#c3cbe0; --c-grid:#1c2f58; --c-axis:#2f4677; --c-tip:#F2F5FB; --c-tip-ink:#0B1730;
+    --focus:#F0506A; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f-body);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}   /* clear of the notch in landscape */
+h1,h2,h3{font-family:var(--f-disp);margin:0;text-wrap:balance;letter-spacing:.01em}
+button{font:inherit;color:inherit}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding-inline:16px;padding-block:0 48px}
+.muted{color:var(--muted)}
+
+/* one section per question: the question, the answer in a sentence, then the charts behind it.
+   Type sizes: 28 question, 20 chart title, 18 answer, 15 explanation, 14 values and tables, 13 labels and notes, 12 column heads */
+.q{padding-block:4px 24px}
+.q+.q{border-top:1px solid var(--line);padding-top:24px}
+.q>h2{font-size:28px;font-weight:800;line-height:1.05;color:var(--head)}
+.q>div{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.lead{margin:6px 0 0;font-size:18px;line-height:1.4;text-wrap:pretty}
+.nw{white-space:nowrap}
+.note{margin:6px 0 0;color:var(--muted);font-size:15px}
+
+.chart{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.chart h3{font-size:20px;font-weight:700;line-height:1.1}
+.chart .sub{margin:-4px 0 0;font-size:15px;line-height:1.4;color:var(--muted);text-wrap:pretty}
+.chart .foot-n{margin:0;font-size:13px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.plot{position:relative;min-width:0}
+.plot svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.plot svg text{font-family:var(--f-body);font-size:13px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.plot svg text.lbl{fill:var(--ink);font-weight:600;font-size:14px}
+.plot svg text.val{fill:var(--c-ink2);font-weight:600;font-size:14px}
+.plot svg text.strong{fill:var(--ink);font-weight:700;font-size:14px}
+.plot svg text.halo{paint-order:stroke;stroke:var(--card);stroke-width:6px;stroke-linejoin:round}   /* keeps the zero line out of the number */
+.plot svg .grid{stroke:var(--c-grid);stroke-width:1}
+.plot svg .base{stroke:var(--c-axis);stroke-width:1}
+.plot svg .ref{stroke:var(--c-ink2);stroke-width:1.5;stroke-dasharray:6 4}
+.plot svg .hit{fill:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plot svg .hit.on{fill:var(--tint-strong)}   /* the row or game the open tooltip belongs to */
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--c-ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none;overflow:visible}
+
+/* tap or hover details */
+.ctip{position:fixed;z-index:30;pointer-events:none;background:var(--c-tip);color:var(--c-tip-ink);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:250px}
+.ctip b{display:block;font-weight:700}
+
+/* game-by-game grid */
+.gg-wrap{margin:-2px}   /* cancels the outer 2px of cell spacing, so the grid shares the card's text edges */
+table.gg{width:100%;border-collapse:separate;border-spacing:2px;font-size:14px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.gg th{font:700 12px/1.15 var(--f-disp);letter-spacing:.03em;text-transform:uppercase;color:var(--muted);padding:4px 0;text-align:center;vertical-align:bottom}
+.gg th:first-child{width:31%;text-align:left}
+/* the column names stay in view down a long list */
+.gg thead th{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;background:var(--card);box-shadow:0 0 0 2px var(--card)}
+.gg td{height:44px;padding:4px 0;text-align:center;border-radius:6px;font-weight:600}
+.gg td[data-tip]{cursor:pointer}   /* iPhone Safari only reports taps on a table cell that looks clickable */
+.gg tbody th{text-transform:none;letter-spacing:0;font:400 14px/1.25 var(--f-body);color:var(--ink);vertical-align:middle}
+.gg tbody th small{display:block;font-size:13px;color:var(--muted)}
+.gg .r{font-weight:700}
+.gg td.top{box-shadow:inset 0 0 0 2px var(--ink)}
+.more{display:block;width:100%;margin-top:12px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 18px;font-weight:700;font-size:15px;cursor:pointer}
+@media (hover:hover){.more:hover{border-color:var(--muted)}}
+
+details.tv{font-size:14px;margin-block:-8px -14px}   /* the 44px tap height already holds the space around the words */
+details.tv[open]{margin-bottom:-6px}
+.tv summary{cursor:pointer;color:var(--muted);font-weight:600;min-height:44px;display:flex;align-items:center;width:max-content;max-width:100%}
+.tv summary::before{content:"";flex:none;width:7px;height:10px;margin-right:8px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);transition:transform .15s}
+.tv[open] summary::before{transform:rotate(90deg)}
+.tv summary::-webkit-details-marker{display:none}
+.tv .tbl{overflow-x:auto}
+.tv table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tv th,.tv td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-weight:400}
+.tv th:last-child,.tv td:last-child{padding-right:0}
+.tv tbody tr:last-child>*{border-bottom:0}
+/* the row names stay put while a wide table scrolls sideways under them */
+.tv th:first-child{position:sticky;left:0;background:var(--card);text-align:left;padding-left:0}
+.tv th:first-child::after{content:"";position:absolute;inset:0 auto 1px 100%;width:8px;background:linear-gradient(to right,var(--card),transparent);pointer-events:none}
+.tv thead th{color:var(--muted);font-weight:600}
+.tv tr.me>*{font-weight:700}
+
+.foot{margin-top:4px;display:grid;gap:6px;line-height:1.5;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){html body,.tv summary::before{transition:none}}
