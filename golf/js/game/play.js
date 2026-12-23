@@ -358,6 +358,8 @@ export class PlaySession {
     const b = this.ball, g = this.sc.golfer;
     g.group.position.set(b.x, this.world.heightAt(b.x, b.y), -b.y);
     g.group.rotation.y = -this.aim.heading;
+    const cs = Math.cos(this.aim.heading), sn = Math.sin(this.aim.heading), h0 = g.group.position.y;
+    g.setGround((dx, dz) => this.world.heightAt(b.x + dx * cs - dz * sn, b.y - dx * sn - dz * cs) - h0);
     g.pose(0);
     g.group.visible = true;
   }
@@ -435,7 +437,7 @@ export class PlaySession {
       return;
     }
     const putt = this.club().putter;
-    const back = putt ? 3.4 : 6.6, up = putt ? 1.7 : 2.5, side = putt ? 0.55 : -0.45;
+    const back = putt ? 4 : 6.6, up = putt ? 1.8 : 2.5, side = putt ? 0.22 : -0.45;
     const rx = Math.cos(hd), ry = -Math.sin(hd);
     let cx = b.x - fx * back + rx * side, cy = b.y - fy * back + ry * side;
     let ch = Math.max(w.heightAt(cx, cy) + 0.6, gh + up);
@@ -522,7 +524,7 @@ export class PlaySession {
     });
     const flagIn = b.lie !== S.GREEN;
     const r = simulate(w, { x: b.x, y: b.y, h: b.h }, L, { wind: this.wind, seed: (Math.random() * 1e9) | 0, flagIn });
-    this.strokes++;
+    this.strokes++; this.followT = 0;
     if (b.lie === S.GREEN || c.putter) this.putts++;
     this.flight = { r, t: 0, ev: 0, start: { ...b }, club: c, res, tracer: [], landCam: null, putt: c.putter, short: r.carry < 45 || c.putter };
     this.ff = 1;
@@ -850,7 +852,7 @@ export class PlaySession {
     }
     if (this.state === 'aim') {
       if (this.previewDirty) this.computePreview();
-      sc.golfer.pose(this.backAngle());
+      sc.golfer.pose(this.backAngle(), { t });
       const pulse = 1 + Math.sin(t * 4) * 0.06;
       const dCam = sc.target.position.distanceTo(this.camera.position);
       const s = clamp(dCam / 40, 0.6, 6) * pulse;
@@ -860,19 +862,18 @@ export class PlaySession {
     if (this.state === 'swing') {
       this.swingT += dt;
       const putt = this.club().putter;
-      const down = putt ? 0.32 : 0.24;
+      const down = putt ? 0.32 : 0.27;
       const a0 = this.swingFrom;
-      const follow = putt ? -0.5 * (0.4 + this.swingRes.power) : -2.9;
-      let a;
-      if (this.swingT < down) a = lerp(a0, 0, Math.pow(this.swingT / down, putt ? 1.2 : 2.2));
-      else a = lerp(0, follow, Math.min(1, (this.swingT - down) / (putt ? 0.35 : 0.4)));
-      sc.golfer.pose(a);
+      const a = lerp(a0, 0, Math.min(1, Math.pow(this.swingT / down, putt ? 1.2 : 1.9)));
+      sc.golfer.pose(a, { down: a0 > 0.01 ? smoothstep(0, 0.4, 1 - a / a0) : 1 });
       if (this.swingT >= down && !this.impacted) { this.impacted = true; this.impact(); }
     } else this.impacted = false;
     if (this.state === 'flight' || this.state === 'result' || this.state === 'holed') {
       if (this.state === 'flight') this.updateFlight(dt);
-      const putt = this.flight?.putt;
-      if (this.state !== 'holed') sc.golfer.pose(putt ? -0.5 : -2.9);
+      // follow-through: leaves impact at full speed and eases into a held finish
+      this.followT = Math.min(1, this.followT + dt / (this.flight?.putt ? 0.55 : 0.85));
+      const pw = this.flight?.res?.power ?? 1, end = this.flight?.putt ? -0.5 * (0.4 + pw) : -lerp(1.7, 2.9, clamp((pw - 0.35) / 0.35, 0, 1));
+      sc.golfer.pose(end * (1 - Math.pow(1 - this.followT, 2.6)), { down: 1 });
     }
     if (this.state === 'holed') {
       this.holedT += dt;

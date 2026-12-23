@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { S, TIMES, OBJ, WATER_COLORS } from '../core/data.js';
 import { paintHole, mix, noiseCanvas } from '../core/painter.js';
 import { clamp, mulberry32, fbm, DEG, hashStr, pointInPoly, smoothstep } from '../core/util.js';
-import { speciesGeometry, SPECIES_INFO, buildGolfer, hasSpecies, foliageTexture } from './models.js';
+import { speciesGeometry, SPECIES_INFO, hasSpecies, foliageTexture } from './models.js';
+import { buildGolfer } from './golfer.js';
 import { bakeClouds, skyMaterial, toneMapped } from './sky.js';
 import { terrainMaterial, farGroundMaterial, surfaceMask, treeShadeTexture, buildGrass } from './ground.js';
 import { engine } from './engine.js';
@@ -523,7 +524,7 @@ export function buildScene(world, opts = {}) {
   }
   function dispose() {
     for (const d of disposables) d.dispose?.();
-    scene.traverse((o) => { if (o.isInstancedMesh) o.dispose(); else o.geometry?.dispose(); });
+    scene.traverse((o) => { if (o.isInstancedMesh) o.dispose(); else o.geometry?.dispose(); o.skeleton?.dispose(); });
     sun.dispose(); // frees the shadow map, the largest single texture in the game
     if (grid) { grid.geometry.dispose(); grid.material.dispose(); }
     tracer.geo.dispose(); aimArc.geo.dispose(); puttLine.geo.dispose();

@@ -1,5 +1,6 @@
 // Photo-based textures (public domain sources, see README): loaded once, shared by every hole.
 import * as THREE from 'three';
+import { parseGolfer } from './golfer.js';
 
 export const tex = {};
 let pending = null;
@@ -50,11 +51,13 @@ function joinAtlas(rgb, alpha, renderer) {
 export function loadTextures(renderer) {
   if (!pending) {
     pending = (async () => {
-      const [rgb, alpha, turf, rough, turfN, roughN, sandN] = await Promise.all(
-        ['foliage_rgb.webp', 'foliage_a.webp', 'turf.webp', 'rough.webp', 'turf_n.webp', 'rough_n.webp', 'sand_n.webp'].map(image));
+      const model = fetch('./textures/golfer.bin').then((r) => { if (!r.ok) throw new Error('golfer model missing'); return r.arrayBuffer(); });
+      const [rgb, alpha, turf, rough, turfN, roughN, sandN, body, bodyN] = await Promise.all(
+        ['foliage_rgb.webp', 'foliage_a.webp', 'turf.webp', 'rough.webp', 'turf_n.webp', 'rough_n.webp', 'sand_n.webp', 'golfer.webp', 'golfer_n.webp'].map(image));
       tex.foliage = joinAtlas(rgb, alpha, renderer);
       tex.turf = tiled(turf, true, renderer); tex.rough = tiled(rough, true, renderer);
       tex.turfN = tiled(turfN, false, renderer); tex.roughN = tiled(roughN, false, renderer); tex.sandN = tiled(sandN, false, renderer);
+      tex.golfer = { map: tiled(body, true, renderer), normal: tiled(bodyN, false, renderer), model: parseGolfer(await model) };
       return tex;
     })();
     pending.catch(() => { pending = null; }); // allow a retry after a failed download

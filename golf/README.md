@@ -30,10 +30,12 @@ Upload the changed files to the same repository. The app checks the network firs
 | `js/editor/` | The hole designer |
 | `js/ui/` | Menus, library, courses, stats, settings, UI toolkit |
 | `js/vendor/` | Three.js r170 (local copy so the app works offline) |
-| `textures/` | Photo textures for grass, sand, leaves and bark |
+| `textures/` | Photo textures for grass, sand, leaves and bark, plus the golfer model |
 
 To test locally, serve the folder with any static web server (the import map and service worker need `http://`, not `file://`).
 
 ## Texture credits
 
 The files in `textures/` were made from public-domain (CC0) photo scans: Grass004, Grass005, Ground055S, LeafSet019, LeafSet024 and Foliage001 from [ambientCG](https://ambientcg.com), and bark_brown_02 and pine_bark from [Poly Haven](https://polyhaven.com).
+
+The golfer (`golfer.bin`, `golfer.webp`, `golfer_n.webp`) is adapted from the [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), used under the MIT license. Keep `textures/LICENSE-golfer.txt` with the game.
