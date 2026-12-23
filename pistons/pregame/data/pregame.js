@@ -1,7 +1,106 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-22T18:55:00-05:00",
+  "updated": "2026-12-23T05:58:00-05:00",
   "games": [
+    {
+      "id": "g20261223",
+      "date": "2026-12-23",
+      "phase": "Regular season",
+      "headline": "Pistons on a back-to-back at Hawks without JJ",
+      "dek": "First-place Detroit (17-12) visits fourth-seeded Atlanta (17-11) at 7:00 p.m. ET, a 1.5-point underdog playing the second night of a back-to-back.",
+      "keys": [
+        {
+          "title": "Second night of a back-to-back",
+          "text": "Detroit won 127-117 at Oklahoma City on Tuesday and flies to Atlanta on zero days of rest. The Hawks last played Dec. 20 (110-120 vs. OKC) and have had two days off."
+        },
+        {
+          "title": "Hawks short-handed",
+          "text": "ESPN lists Jalen Johnson (19.7 PTS, 8.9 REB, 6.2 AST; ankle), CJ McCollum (calf) and Aaron Wiggins (13.7 PPG; Achilles) out for Atlanta. Johnson and McCollum have a Dec. 26 return date, so Nickeil Alexander-Walker (20.9 PPG) and Onyeka Okongwu carry the load."
+        },
+        {
+          "title": "Thin middle again",
+          "text": "Duren (hamstring, return date today), Cunningham (knee, Dec. 27) and Prince (knee surgery) are still listed out. John Collins and Paul Reed must handle Okongwu (8.0 REB) and a Hawks team that beat Detroit 107-97 on Nov. 22."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.3 PTS · 4.4 AST · 41.0% 3PT",
+          "sub": "2026-27 season (28 games); 19.2 PPG over his last five",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.4 PTS · 8.6 REB · 5.6 AST",
+          "sub": "2026-27 season (27 games); had 13 assists at OKC"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.4 PTS · 3.3 3PM · 39.2% 3PT",
+          "sub": "2026-27 season (21 games)"
+        },
+        {
+          "team": "ATL",
+          "name": "Nickeil Alexander-Walker",
+          "line": "20.9 PTS · 3.5 REB · 3.0 AST",
+          "sub": "2026-27 season (28 games); Atlanta's top scorer with Johnson out",
+          "badge": "Star"
+        },
+        {
+          "team": "ATL",
+          "name": "Onyeka Okongwu",
+          "line": "14.7 PTS · 8.0 REB · 2.7 AST",
+          "sub": "2026-27 season (28 games)"
+        }
+      ],
+      "injuryNote": "ESPN lists Duren (return date Dec. 23, still out as of the Dec. 21 update), Cunningham and Prince out for Detroit; Johnson, McCollum, Wiggins, Gueye and Newell out for Atlanta. One aggregator (SportBusy) also lists Reed and Green as out, but ESPN does not and I found no team or beat-writer confirmation, so check before tip.",
+      "talkingPoints": [
+        "We're 17-12 and still first in the Central.",
+        "Back-to-back after the big win in OKC, and Atlanta has had two days off.",
+        "No Cade, Duren or Prince, but the Hawks are missing Jalen Johnson and McCollum.",
+        "Ausar had 13 assists last night; Jenkins is averaging 19.2 over his last five.",
+        "Atlanta won the first meeting 107-97 on Nov. 22.",
+        "DraftKings has the Hawks by 1.5 with a total of 219.5."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Wednesday, Dec. 23, 7:00 p.m. ET at State Farm Arena, Atlanta (NBA League Pass)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Jan. 26 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "31 min as lead guard; ATL gives guards slightly fewer points",
+        "Isaiah Joe": "27 min; assists per minute have run below his average",
+        "Paul Reed": "21 min vs. his 25 average; Duren out but depth is back",
+        "Ausar Thompson": "29 min; assist rate has run below his average",
+        "Tolu Smith": "13 min; role is an estimate",
+        "Elijah Harkless": "13 min; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Duren and Prince (out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (ATL -1.5, total 219.5) implies about 109 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Assists per minute have run below his average",
+        "Paul Reed": "Projected for about 21 minutes, below his 25 average"
+      },
+      "pick": {
+        "call": "Pistons by 2",
+        "text": "Just for fun: Atlanta is missing Johnson and McCollum, and Detroit just won at OKC despite the injuries; the back-to-back keeps it close. Pistons 110, Hawks 108."
+      },
+      "share": "Pistons (17-12) at the Hawks (17-11) tonight, 7:00 ET. Back-to-back, no Cade or Duren; ATL without Jalen Johnson. ATL -1.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910172"
+        }
+      ]
+    },
     {
       "id": "g20261222",
       "date": "2026-12-22",
