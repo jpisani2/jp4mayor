@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-20T23:20:00-05:00",
+  "updated": "2026-12-22T22:58:00-05:00",
   "games": [
+{
+  "id": "g20261222",
+  "date": "2026-12-22",
+  "phase": "Regular season",
+  "home": false,
+  "venue": "Paycom Center, Oklahoma City",
+  "attendance": 18203,
+  "opp": {
+    "abbr": "OKC",
+    "name": "Oklahoma City Thunder",
+    "short": "Thunder",
+    "score": 117,
+    "quarters": [
+      32,
+      28,
+      35,
+      22
+    ]
+  },
+  "det": {
+    "score": 127,
+    "quarters": [
+      32,
+      37,
+      35,
+      23
+    ]
+  },
+  "result": "W",
+  "record": "17-12",
+  "headline": "Pistons shoot 20-for-42 from three to win in OKC, 127-117",
+  "dek": "Detroit led by as many as 16 and hit 20 threes, and even with SGA's 31 the Thunder never got closer than 5 in the fourth quarter.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Ausar Thompson",
+      "line": "12 PTS \u00b7 13 AST \u00b7 5 REB \u00b7 2 STL",
+      "sub": "Double-double with just 1 turnover, and his 13 assists were the most in any game tonight",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Duncan Robinson",
+      "line": "22 PTS \u00b7 5-8 3PT \u00b7 8-11 FG",
+      "sub": "Team-high 22 in 33 minutes and plus-16, the best mark on the team"
+    },
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "21 PTS \u00b7 5-9 3PT \u00b7 6 AST",
+      "sub": "8-for-14 shooting with 1 turnover in 36 minutes"
+    },
+    {
+      "team": "DET",
+      "name": "John Collins",
+      "line": "17 PTS \u00b7 5 REB \u00b7 2 BLK",
+      "sub": "6-for-10 with 3 threes, though he had 5 turnovers"
+    },
+    {
+      "team": "OKC",
+      "name": "Shai Gilgeous-Alexander",
+      "line": "31 PTS \u00b7 10-10 FT \u00b7 3 STL",
+      "sub": "Perfect at the line but 10-for-27 from the field and minus-15"
+    },
+    {
+      "team": "OKC",
+      "name": "Isaiah Hartenstein",
+      "line": "19 PTS \u00b7 12 REB \u00b7 8-10 FG",
+      "sub": "Double-double with 5 offensive boards"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Thompson's 13 assists led every game tonight, ahead of Trae Young's 11. Gilgeous-Alexander's 31 was second in points behind Immanuel Quickley's 40, with Robinson's 22 fourth. Hartenstein's 12 rebounds and Paul Reed's 8 were second and fourth."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "No one in this game made the week's top-ten points list, which starts at 39; Gilgeous-Alexander's 31 fell short."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Detroit up 1-0 in the regular-season series."
+    }
+  ],
+  "talkingPoints": [
+    "Detroit made 20 of 42 threes, and OKC made 11 of 22.",
+    "Ausar Thompson had 13 assists and just 1 turnover, and his dunks kept the first half moving.",
+    "The Pistons led by 16 in the third quarter and OKC's biggest lead was 6, in the first.",
+    "Gilgeous-Alexander scored 31 but needed 27 shots and finished minus-15.",
+    "Detroit had 36 assists and 13 turnovers, while OKC had 24 assists and 19 turnovers.",
+    "With Cade Cunningham, Jalen Duren and Taurean Prince out, Detroit moved to 17-12 and 10-5 on the road."
+  ],
+  "notable": [
+    {
+      "stat": "20-42",
+      "label": "Detroit 3PT",
+      "note": "48% from three, against OKC's 11-for-22"
+    },
+    {
+      "stat": "36",
+      "label": "Detroit assists",
+      "note": "On 46 made field goals, against OKC's 24 assists"
+    },
+    {
+      "stat": "16",
+      "label": "Detroit's biggest lead",
+      "note": "At 3:56 of the third quarter; OKC's biggest was 6"
+    },
+    {
+      "stat": "15-16",
+      "label": "Detroit FT",
+      "note": "94% at the line, against OKC's 18-for-21"
+    },
+    {
+      "stat": "19-13",
+      "label": "Turnovers, OKC to Detroit",
+      "note": "Detroit scored 18 points off turnovers and OKC 15"
+    },
+    {
+      "stat": "16-4",
+      "label": "Fast-break points",
+      "note": "Detroit had a 12-point edge in transition, while OKC led 54-46 in the paint"
+    }
+  ],
+  "story": [
+    "The game was tied 32-32 after one, and Detroit pulled away in the second, outscoring OKC 37-28 behind Ausar Thompson's dunks and assists, to lead 69-60 at the half.",
+    "Detroit stretched it to 16 in the third quarter and led 104-95 after three. Paul Reed and John Collins finished at the rim while Duncan Robinson and Daniss Jenkins kept hitting threes, and OKC could not get the lead under 9 going into the fourth.",
+    "OKC cut it to 106-103 early in the fourth, with Isaiah Hartenstein scoring inside, but Detroit answered and led 122-114 with 3:05 left. The Pistons closed it out 127-117, with Gilgeous-Alexander's 31 not enough for the Thunder."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "46-85 (54%)",
+      "opp": "44-80 (55%)"
+    },
+    {
+      "label": "3PT",
+      "det": "20-42 (48%)",
+      "opp": "11-22 (50%)"
+    },
+    {
+      "label": "FT",
+      "det": "15-16 (94%)",
+      "opp": "18-21 (86%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "33",
+      "opp": "38"
+    },
+    {
+      "label": "Assists",
+      "det": "36",
+      "opp": "24"
+    },
+    {
+      "label": "Steals",
+      "det": "7",
+      "opp": "6"
+    },
+    {
+      "label": "Blocks",
+      "det": "6",
+      "opp": "5"
+    },
+    {
+      "label": "Turnovers",
+      "det": "13",
+      "opp": "19"
+    },
+    {
+      "label": "Paint pts",
+      "det": "46",
+      "opp": "54"
+    }
+  ],
+  "share": "Pistons beat the Thunder 127-117 in OKC: 20 threes, Ausar Thompson's 13 assists and a 16-point lead made it 17-12.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910170"
+    }
+  ]
+},
 {
   "id": "g20261220",
   "date": "2026-12-20",
