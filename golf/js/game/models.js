@@ -1,6 +1,7 @@
 // Procedural low-poly models: every tree, cactus, rock and prop is built from code.
 import * as THREE from 'three';
 import { noise2, mulberry32 } from '../core/util.js';
+import { tex } from './assets.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 const _n3 = new THREE.Matrix3(), _c = new THREE.Color(), _p = new THREE.Vector3(), _nn = new THREE.Vector3();
@@ -8,106 +9,23 @@ const _n3 = new THREE.Matrix3(), _c = new THREE.Color(), _p = new THREE.Vector3(
 export const col = (hex) => new THREE.Color(hex);
 
 // Foliage atlas ---------------------------------------------------------------------------
-// One 1024px texture drawn in code: broadleaf clusters, conifer needles, palm fronds, grass,
-// plus a solid white patch used by trunks & other opaque parts. Colors are near-white so
-// per-vertex/instance color supplies the hue.
+// One 2048px texture assembled from photographed leaves, evergreen sprigs, grass blades and bark.
+// `mean` is each region's average linear color; dividing by it means vertex colors set the exact
+// on-screen hue while the photo supplies the variation.
+const area = (x, y, w, h, mean, pad = 2) => Object.assign([(x + pad) / 2048, 1 - (y + h - pad) / 2048, (x + w - pad) / 2048, 1 - (y + pad) / 2048], { gain: mean.map((m) => 1 / m) });
+const LEAF = [0.513, 0.514, 0.511], TUFT = [0.357, 0.372, 0.267], GRASS = [0.229, 0.236, 0.214];
 export const REG = {
-  leaf: [0, 0.5, 0.5, 1], needle: [0.5, 0.5, 1, 1], frond: [0, 0, 0.5, 0.5], grass: [0.5, 0.25, 1, 0.5], solid: [0.5, 0, 1, 0.25],
+  leaf: [area(0, 0, 512, 512, LEAF), area(512, 0, 512, 512, LEAF), area(0, 512, 512, 512, LEAF), area(512, 512, 512, 512, LEAF)],
+  tuft: [area(1024, 512, 512, 512, TUFT), area(1536, 512, 512, 512, TUFT)],
+  needle: area(1024, 0, 1024, 512, [0.412, 0.417, 0.412]),
+  frond: area(0, 1024, 512, 512, [0.473, 0.475, 0.36]),
+  grass: area(512, 1024, 1024, 512, GRASS), fescue: area(1536, 1024, 512, 512, [0.494, 0.423, 0.3]),
+  oakBark: area(0, 1536, 512, 512, [0.374, 0.375, 0.37], 4), pineBark: area(512, 1536, 512, 512, [0.33, 0.33, 0.332], 4),
+  birchBark: area(1024, 1536, 512, 512, [0.685, 0.65, 0.581], 4),
 };
-const SOLID_UV = [0.75, 0.125];
-let atlasTex = null;
-export function foliageTexture(renderer) {
-  if (atlasTex) return atlasTex;
-  const S = 1024, c = document.createElement('canvas');
-  c.width = c.height = S;
-  const g = c.getContext('2d');
-  const rnd = mulberry32(90210);
-  const gray = (lo, hi, warm = 0) => { const v = lo + rnd() * (hi - lo); return `rgb(${Math.min(255, v * (1 + warm * 0.06)) | 0},${v | 0},${Math.max(0, v * (0.86 - warm * 0.05)) | 0})`; };
-  // solid patch
-  g.fillStyle = '#ffffff'; g.fillRect(512, 768, 512, 256);
-  // broadleaf cluster (0..512, 0..512)
-  g.save(); g.beginPath(); g.rect(4, 4, 504, 504); g.clip();
-  g.strokeStyle = 'rgb(120,105,80)'; g.lineCap = 'round';
-  for (let i = 0; i < 7; i++) {
-    const a = rnd() * Math.PI * 2; g.lineWidth = 3 + rnd() * 3;
-    g.beginPath(); g.moveTo(256, 256); g.quadraticCurveTo(256 + Math.cos(a + 0.4) * 90, 256 + Math.sin(a + 0.4) * 90, 256 + Math.cos(a) * 200, 256 + Math.sin(a) * 200); g.stroke();
-  }
-  for (let i = 0; i < 520; i++) {
-    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 215;
-    const x = 256 + Math.cos(a) * r, y = 256 + Math.sin(a) * r;
-    const len = 13 + rnd() * 12, wid = len * (0.42 + rnd() * 0.15), rot = a + (rnd() - 0.5) * 1.6;
-    g.save(); g.translate(x, y); g.rotate(rot);
-    g.fillStyle = gray(200 + (r / 215) * 30, 255, rnd() < 0.3 ? 1 : 0);
-    g.beginPath(); g.moveTo(-len, 0); g.quadraticCurveTo(0, -wid * 1.25, len, 0); g.quadraticCurveTo(0, wid * 1.25, -len, 0); g.fill();
-    g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 1.2; g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-len * 0.8, 0); g.lineTo(len * 0.8, 0); g.stroke();
-    g.restore();
-  }
-  g.restore();
-  // conifer branch (512..1024, 0..512): branch runs left (trunk) -> right (tip), centered vertically
-  g.save(); g.beginPath(); g.rect(516, 4, 504, 504); g.clip();
-  const twig = (x0, y0, x1, y1, w, nl, nlen) => {
-    g.strokeStyle = 'rgb(110,95,75)'; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-    for (let i = 0; i < nl; i++) {
-      const t = i / nl, px = x0 + dx * t, py = y0 + dy * t, ln = nlen * (1 - t * 0.55) * (0.7 + rnd() * 0.5);
-      for (const s of [-1, 1]) {
-        const ang = s * (0.9 + rnd() * 0.4);
-        const nx = ux * Math.cos(ang) - uy * Math.sin(ang), ny = ux * Math.sin(ang) + uy * Math.cos(ang);
-        g.strokeStyle = gray(200, 255); g.lineWidth = 2.2;
-        g.beginPath(); g.moveTo(px, py); g.lineTo(px + nx * ln, py + ny * ln); g.stroke();
-      }
-    }
-  };
-  twig(520, 256, 1010, 256, 6, 90, 34);
-  for (let i = 0; i < 9; i++) {
-    const t = 0.1 + i * 0.09, x = 520 + 490 * t, s = i % 2 ? 1 : -1, l = 170 * (1 - t * 0.8);
-    twig(x, 256, x + l * 0.75, 256 + s * l * 0.75, 3, 30, 24);
-  }
-  g.restore();
-  // palm frond (0..512, 512..1024): rachis along x at y=768, leaflets to both sides
-  g.save(); g.beginPath(); g.rect(4, 516, 504, 504); g.clip();
-  for (let i = 0; i < 70; i++) {
-    const t = i / 70, x = 10 + t * 490, ln = 230 * Math.sin(Math.PI * Math.min(1, t * 1.05 + 0.04)) * (0.85 + rnd() * 0.2);
-    for (const s of [-1, 1]) {
-      g.fillStyle = gray(205, 255, 1);
-      g.beginPath(); g.moveTo(x, 768); g.quadraticCurveTo(x + ln * 0.35, 768 + s * ln * 0.55, x + ln * 0.42, 768 + s * ln * 0.98); g.lineTo(x + ln * 0.42 + 4, 768 + s * ln * 0.98); g.quadraticCurveTo(x + ln * 0.4 + 9, 768 + s * ln * 0.5, x + 9, 768); g.fill();
-    }
-  }
-  g.strokeStyle = 'rgb(200,190,140)'; g.lineWidth = 7; g.beginPath(); g.moveTo(6, 768); g.lineTo(506, 768); g.stroke();
-  g.restore();
-  // grass blades (512..1024, 512..768): bases on the bottom edge
-  g.save(); g.beginPath(); g.rect(516, 516, 504, 250); g.clip();
-  for (let i = 0; i < 260; i++) {
-    const x = 530 + rnd() * 470, h = 90 + rnd() * 150, lean = (rnd() - 0.5) * 70, w = 3 + rnd() * 4;
-    const grd = g.createLinearGradient(0, 766, 0, 766 - h);
-    const v = 215 + rnd() * 40;
-    grd.addColorStop(0, `rgb(${v * 0.72 | 0},${v * 0.76 | 0},${v * 0.62 | 0})`); grd.addColorStop(1, `rgb(${v | 0},${v | 0},${v * 0.82 | 0})`);
-    g.fillStyle = grd;
-    g.beginPath(); g.moveTo(x - w, 768); g.quadraticCurveTo(x + lean * 0.4, 766 - h * 0.6, x + lean, 766 - h); g.quadraticCurveTo(x + lean * 0.4 + w * 0.3, 766 - h * 0.6, x + w, 768); g.fill();
-  }
-  g.restore();
-  // Alpha bleed: transparent canvas pixels are black, which darkens leaf edges once mipmapped.
-  // Give every transparent texel a light foliage color (alpha stays 0) and flip rows for GL.
-  const src = g.getImageData(0, 0, S, S).data;
-  const data = new Uint8Array(S * S * 4);
-  for (let y = 0; y < S; y++) {
-    const sr = y * S * 4, dr = (S - 1 - y) * S * 4;
-    for (let x = 0; x < S * 4; x += 4) {
-      const a = src[sr + x + 3];
-      if (a === 0) { data[dr + x] = 205; data[dr + x + 1] = 210; data[dr + x + 2] = 190; data[dr + x + 3] = 0; }
-      else { data[dr + x] = src[sr + x]; data[dr + x + 1] = src[sr + x + 1]; data[dr + x + 2] = src[sr + x + 2]; data[dr + x + 3] = a; }
-    }
-  }
-  const t = new THREE.DataTexture(data, S, S, THREE.RGBAFormat);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
-  t.needsUpdate = true;
-  if (renderer) t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  atlasTex = t;
-  return t;
-}
-const ruv = (reg, u, v) => [reg[0] + (reg[2] - reg[0]) * u, reg[1] + (reg[3] - reg[1]) * v];
+const SOLID_UV = [0.875, 0.125];
+export function foliageTexture() { return tex.foliage; }
+const gained = (c, reg) => { c.r *= reg.gain[0]; c.g *= reg.gain[1]; c.b *= reg.gain[2]; return c; };const ruv = (reg, u, v) => [reg[0] + (reg[2] - reg[0]) * u, reg[1] + (reg[3] - reg[1]) * v];
 
 class GeoBuilder {
   constructor() { this.pos = []; this.nor = []; this.col = []; this.uv = []; }
@@ -154,14 +72,20 @@ class GeoBuilder {
         N.setXYZ(i, _v.x, _v.y, _v.z);
       }
     }
+    const U = o.reg ? g.attributes.uv : null, rep = o.rep || 1;
     for (let i = 0; i < P.count; i++) {
       this.pos.push(P.getX(i), P.getY(i), P.getZ(i));
       this.nor.push(N.getX(i), N.getY(i), N.getZ(i));
+      if (U) {
+        const k = i - (i % 3), m = Math.floor((U.getY(k) + U.getY(k + 1) + U.getY(k + 2)) / 3 * rep);
+        const fv = U.getY(i) * rep - m, q = ruv(o.reg, U.getX(i), m % 2 ? 1 - fv : fv);
+        this.uv.push(q[0], q[1]);
+      } else this.uv.push(SOLID_UV[0], SOLID_UV[1]);
       let c = o.color;
       if (typeof c === 'function') c = c(_p.set(P.getX(i), P.getY(i), P.getZ(i)), i);
       c = c || _c.set(1, 1, 1);
-      this.col.push(c.r, c.g, c.b);
-      this.uv.push(SOLID_UV[0], SOLID_UV[1]);
+      const gn = o.reg ? o.reg.gain : [1, 1, 1];
+      this.col.push(c.r * gn[0], c.g * gn[1], c.b * gn[2]);
     }
     g.dispose();
     return this;
@@ -200,7 +124,20 @@ const shade = (base, y0, y1, lo = 0.55, hi = 1.15) => (p) => {
   const t = Math.max(0, Math.min(1, (p.y - y0) / (y1 - y0)));
   return _c.copy(base).multiplyScalar(lo + (hi - lo) * t);
 };
-const speckled = (a, b, f, seed) => (p) => (noise2(p.x * f + p.z * 0.6, p.y * f, seed) > 0.25 ? _c.copy(b) : _c.copy(a));
+// Trunk: tapered, gently wandering, flared at the roots and wrapped in photographed bark
+function trunk(gb, rt, rb, h, reg, color, o = {}) {
+  const rep = Math.max(1, Math.round(h / (o.tile || 2.6))), sub = LOD.on ? 1 : 2, seg = LOD.on ? 6 : o.seg || 10;
+  const g = new THREE.CylinderGeometry(rt, rb, h, seg, rep * sub, true).translate(0, h / 2, 0);
+  const P = g.attributes.position, sd = o.seed || 0, wob = o.wobble ?? 0.12;
+  for (let i = 0; i < P.count; i++) {
+    const y = P.getY(i), a = Math.atan2(P.getZ(i), P.getX(i));
+    const k = y < 0.05 ? 1.45 + 0.25 * Math.sin(a * 5 + sd) : 1 + 0.05 * Math.sin(a * 3 + y * 1.7 + sd);
+    const t = y / h;
+    P.setX(i, P.getX(i) * k + Math.sin(t * 3.1 + sd) * wob * t); P.setZ(i, P.getZ(i) * k + Math.sin(t * 2.3 + sd * 2) * wob * t);
+  }
+  const top = h * 0.75;
+  gb.add(g, { reg, rep, pos: o.pos, rot: o.rot, color: (p) => _c.copy(color).multiplyScalar(0.95 - 0.35 * Math.max(0, Math.min(1, (p.y - top * 0.6) / top))) });
+}
 
 const LOD = { on: false, density: 1, size: 1 };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -220,7 +157,7 @@ function frond(gb, base, yaw, len, w, droop, color, tipColor, fan = false) {
   const reg = REG.frond;
   for (let i = 0; i < segs; i++) {
     const a = pts[i], b = pts[i + 1];
-    const ca = _c.copy(color).lerp(tipColor, a.t).clone(), cb = _c.copy(color).lerp(tipColor, b.t).clone();
+    const ca = gained(_c.copy(color).lerp(tipColor, a.t).clone(), reg), cb = gained(_c.copy(color).lerp(tipColor, b.t).clone(), reg);
     const n = V3(0, 1, 0);
     // left half (v 0.5 -> 1) and right half (v 0.5 -> 0)
     gb.quad([a.c, b.c, b.l, a.l], [ruv(reg, a.t, 0.5), ruv(reg, b.t, 0.5), ruv(reg, b.t, 1), ruv(reg, a.t, 1)], [ca, cb, cb, ca], [n, n, n, n]);
@@ -228,8 +165,8 @@ function frond(gb, base, yaw, len, w, droop, color, tipColor, fan = false) {
   }
 }
 // Crossed grass cards
-function grassCards(gb, n, h, w, color, tip, rnd, spread = 0.15) {
-  const reg = REG.grass;
+function grassCards(gb, n, h, w, color, tip, rnd, spread = 0.15, reg = REG.grass) {
+  color = gained(color.clone(), reg); tip = gained(tip.clone(), reg);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI + rnd() * 0.5;
     const ox = (rnd() - 0.5) * spread, oz = (rnd() - 0.5) * spread;
@@ -240,87 +177,109 @@ function grassCards(gb, n, h, w, color, tip, rnd, spread = 0.15) {
     gb.quad([p00, p10, p11, p01], [ruv(reg, 0, 0), ruv(reg, 1, 0), ruv(reg, 1, 1), ruv(reg, 0, 1)], [color, color, tip, tip], [n0, n0, n0, n0]);
   }
 }
-// Broadleaf canopy: dark inner volume + leaf-cluster cards scattered over each lobe
+// Canopy: each main lobe is broken into smaller boughs, and leaf sprays are scattered over their
+// surfaces. Shading comes from how deep a spray sits inside the crown (ambient occlusion).
 function leafCanopy(gb, rnd, blobs, base, o = {}) {
   const C = V3(...(o.center || [0, blobs[0][1], 0]));
   const sq = o.squash ?? 1;
-  let y0 = Infinity, y1 = -Infinity, R = 0;
-  for (const [x, y, z, r] of blobs) { y0 = Math.min(y0, y - r * sq); y1 = Math.max(y1, y + r * sq); R = Math.max(R, Math.hypot(x - C.x, z - C.z) + r); }
-  const reg = o.region || REG.leaf;
-  const tmp = new THREE.Vector3();
-  blobs.forEach(([x, y, z, r], bi) => {
-    if (o.core !== false) gb.add(blob(r * 0.74, 0), { pos: [x, y, z], scale: [1, sq, 1], color: _c.copy(base).multiplyScalar(0.42), jitter: r * 0.1, seed: bi * 3 + 1, radial: [C.x, C.y, C.z] });
-    const n = Math.round(r * r * (o.density ?? 2.6) * 0.75 * LOD.density) + (LOD.on ? 2 : 3);
+  let y0 = Infinity, y1 = -Infinity;
+  for (const [, y, , r] of blobs) { y0 = Math.min(y0, y - r * sq); y1 = Math.max(y1, y + r * sq); }
+  const regs = o.region ? [].concat(o.region.gain ? [o.region] : o.region) : REG.leaf;
+  const flat = regs[0] === REG.needle; // long boughs use 2:1 cards
+  const depthIn = (p) => { let m = 0; for (const [x, y, z, r] of blobs) m = Math.max(m, 1 - Math.hypot(p.x - x, (p.y - y) / sq, p.z - z) / r); return m; };
+  const boughs = [];
+  for (const [x, y, z, r] of blobs) {
+    if (r < 1.3) { boughs.push([x, y, z, r]); continue; }
+    boughs.push([x, y, z, r * 0.8]);
+    const n = Math.round((3 + r * 1.7) * (LOD.on ? 0.5 : 1));
     for (let k = 0; k < n; k++) {
-      const d = V3(rnd() * 2 - 1, rnd() * 2 - 1 + 0.25, rnd() * 2 - 1).normalize();
-      const p = V3(x, y, z).add(tmp.copy(d).multiplyScalar(r * (0.55 + rnd() * 0.45)).multiply(V3(1, sq, 1)));
-      const s = (o.cardSize ?? 1) * (1.2 + r * 0.38) * (0.8 + rnd() * 0.45) * 1.15 * LOD.size;
-      const fn = d.clone().add(V3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(1.2)).normalize();
+      const d = V3(rnd() * 2 - 1, rnd() * 1.7 - 0.6, rnd() * 2 - 1).normalize(), q = r * (0.55 + rnd() * 0.2);
+      boughs.push([x + d.x * q, y + d.y * q * sq, z + d.z * q, r * (0.34 + rnd() * 0.18)]);
+    }
+  }
+  if (o.core !== false) blobs.forEach(([x, y, z, r], bi) => {
+    gb.add(blob(r * 0.46, 0), { pos: [x, y, z], scale: [1, sq, 1], color: _c.copy(base).multiplyScalar(0.2), jitter: r * 0.12, seed: bi * 3 + 1, radial: [C.x, C.y, C.z] });
+  });
+  for (const [x, y, z, r] of boughs) {
+    const n = Math.max(LOD.on ? 1 : 2, Math.round((2 + r * r * 3.2) * ((o.density ?? 2.6) / 2.6) * LOD.density));
+    for (let k = 0; k < n; k++) {
+      const d = V3(0, 0, 0), p = V3(0, 0, 0);
+      let dep = 1;
+      for (let tr = 0; tr < 5 && dep > 0.42; tr++) {
+        d.set(rnd() * 2 - 1, rnd() * 2 - 0.8, rnd() * 2 - 1).normalize();
+        const q = r * (0.6 + rnd() * 0.45);
+        p.set(x + d.x * q, y + d.y * q * sq, z + d.z * q);
+        dep = depthIn(p);
+      }
+      const s = (o.cardSize ?? 1) * (1.2 + r * 0.42) * (0.75 + rnd() * 0.5) * LOD.size;
+      const fn = d.clone().add(V3(rnd() - 0.5, rnd() - 0.2, rnd() - 0.5).multiplyScalar(1.5)).normalize();
       const t1 = new THREE.Vector3().crossVectors(fn, Math.abs(fn.y) < 0.9 ? UP : V3(1, 0, 0)).normalize();
       const t2 = new THREE.Vector3().crossVectors(fn, t1);
-      const roll = rnd() * Math.PI * 2, cr = Math.cos(roll), sr = Math.sin(roll);
-      const u = t1.clone().multiplyScalar(cr).addScaledVector(t2, sr).multiplyScalar(s / 2);
-      const v = t2.clone().multiplyScalar(cr).addScaledVector(t1, -sr).multiplyScalar(s / 2);
+      const roll = flat ? (rnd() - 0.5) * 1.4 : rnd() * Math.PI * 2, cr = Math.cos(roll), sr = Math.sin(roll);
+      const u = t1.clone().multiplyScalar(cr).addScaledVector(t2, sr).multiplyScalar(s * (flat ? 0.75 : 0.5));
+      const v = t2.clone().multiplyScalar(cr).addScaledVector(t1, -sr).multiplyScalar(s * (flat ? 0.38 : 0.5));
       const ps = [p.clone().sub(u).sub(v), p.clone().add(u).sub(v), p.clone().add(u).add(v), p.clone().sub(u).add(v)];
-      const bright = 0.85 + rnd() * 0.3;
+      const reg = regs[Math.floor(rnd() * regs.length)];
+      const bright = 0.82 + rnd() * 0.36, warm = (rnd() - 0.4) * 0.22;
       const cols = ps.map((q) => {
-        const hy = (q.y - y0) / Math.max(0.1, y1 - y0);
-        const out = Math.min(1, Math.hypot(q.x - C.x, q.z - C.z) / Math.max(0.5, R));
-        return base.clone().multiplyScalar((0.55 + 0.4 * hy + 0.2 * out) * bright);
+        const hy = Math.max(0, Math.min(1, (q.y - y0) / Math.max(0.1, y1 - y0))), ao = 1 - 0.75 * Math.min(1, Math.max(0, depthIn(q)) / 0.5);
+        const c = base.clone().multiplyScalar(bright * (0.4 + 0.6 * ao) * (0.72 + 0.5 * hy));
+        c.r *= 1 + warm; c.b *= 1 - warm;
+        return gained(c, reg);
       });
-      const ns = ps.map((q) => q.clone().sub(C).normalize().lerp(fn, 0.25).normalize());
+      const bc = V3(x, y, z);
+      const ns = ps.map((q) => q.clone().sub(C).normalize().multiplyScalar(0.5).add(q.clone().sub(bc).normalize().multiplyScalar(0.6)).add(V3(0, 0.12, 0)).normalize());
       gb.quad(ps, [ruv(reg, 0, 0), ruv(reg, 1, 0), ruv(reg, 1, 1), ruv(reg, 0, 1)], cols, ns);
     }
-  });
-}
-// Conifer: stacked whorls of drooping needle-branch cards around a dark core
+  }
+}// Conifer: stacked whorls of drooping needle-branch cards around a dark core
 function conifer(gb, rnd, o) {
   const { H, R, tiers, base, y0 = 1.2 } = o;
-  const reg = REG.needle;
+  const reg = REG.needle, gap = (H - y0 - 0.8) / (tiers - 1);
+  gb.add(cone(R * 0.34, H - y0 - 0.6, LOD.on ? 5 : 8), { pos: [0, y0, 0], color: _c.copy(base).multiplyScalar(0.2), radial: [0, H * 0.4, 0], radialMix: 0.6 });
   for (let i = 0; i < tiers; i++) {
     const t = i / (tiers - 1), y = y0 + t * (H - y0 - 0.8), r = R * Math.pow(1 - t, 1.1) * 0.95 + 0.3;
-    gb.add(cone(r * 0.62, (H - y0) / tiers * 1.9, LOD.on ? 5 : 7), { pos: [0, y - 0.5, 0], color: _c.copy(base).multiplyScalar(0.38), jitter: 0.1, seed: i, radial: [0, y + 1, 0], radialMix: 0.6 });
-    const k = Math.max(3, Math.round((5 + r * 2) * LOD.density));
+    const k = Math.max(5, Math.round((8 + r * 3) * (LOD.on ? 0.55 : 1)));
     for (let j = 0; j < k; j++) {
       const a = (j / k) * Math.PI * 2 + rnd() * 0.5 + i * 0.9;
-      const droop = 0.22 + rnd() * 0.3 + t * 0.1;
-      const L = r * (0.95 + rnd() * 0.3), wdt = (0.6 + r * 0.32) * (0.9 + rnd() * 0.3) * LOD.size;
+      const droop = 0.26 + rnd() * 0.3 - Math.max(0, t - 0.6) * 2.2; // young growth near the tip points upward
+      const L = r * (0.72 + rnd() * 0.5), wdt = (0.75 + r * 0.42) * (0.85 + rnd() * 0.4) * LOD.size;
       const dir = V3(Math.cos(a) * Math.cos(droop), -Math.sin(droop), Math.sin(a) * Math.cos(droop));
       const side = new THREE.Vector3().crossVectors(dir, UP).normalize();
       const tilt = (rnd() - 0.5) * 0.9;
       side.applyAxisAngle(dir, tilt);
-      const b0 = V3(0, y + rnd() * 0.4, 0).addScaledVector(dir, 0.15);
+      const b0 = V3(0, y + (rnd() - 0.4) * gap * 1.1, 0).addScaledVector(dir, 0.15);
       const tip = b0.clone().addScaledVector(dir, L);
       const hw = side.clone().multiplyScalar(wdt / 2);
       const ps = [b0.clone().sub(hw.clone().multiplyScalar(0.5)), tip.clone().sub(hw), tip.clone().add(hw), b0.clone().add(hw.clone().multiplyScalar(0.5))];
       const shadeY = 0.6 + 0.5 * t;
-      const cIn = base.clone().multiplyScalar(0.5 * shadeY + 0.15), cOut = base.clone().multiplyScalar(1.05 * shadeY + 0.1);
+      const bv = 0.85 + rnd() * 0.3, cIn = gained(base.clone().multiplyScalar(0.42 * shadeY * bv), reg), cOut = gained(base.clone().multiplyScalar((1.05 * shadeY + 0.12) * bv), reg);
       const ns = ps.map((q) => V3(q.x, 0.55 * Math.hypot(q.x, q.z) + 0.3, q.z).normalize());
       gb.quad(ps, [ruv(reg, 0, 0.5 - 0.25), ruv(reg, 1, 0), ruv(reg, 1, 1), ruv(reg, 0, 0.5 + 0.25)], [cIn, cOut, cOut, cIn], ns);
     }
   }
   // spire
   for (let j = 0; j < 3; j++) {
-    const a = j * Math.PI / 3, s = V3(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.45);
-    const b = V3(0, H - 1.6, 0), tp = V3(0, H + 0.2, 0);
+    const a = j * Math.PI / 3, s = V3(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.3);
+    const b = V3(0, H - 2, 0), tp = V3(0, H + 0.5, 0);
     const n0 = V3(Math.cos(a + 1.57), 0.3, Math.sin(a + 1.57)).normalize();
-    const cc = base.clone().multiplyScalar(1.05);
-    gb.quad([b.clone().sub(s), b.clone().add(s), tp.clone().add(s.clone().multiplyScalar(0.2)), tp.clone().sub(s.clone().multiplyScalar(0.2))], [ruv(reg, 0.2, 0), ruv(reg, 0.2, 1), ruv(reg, 1, 1), ruv(reg, 1, 0)], [cc, cc, cc, cc], [n0, n0, n0, n0]);
+    const cc = gained(base.clone().multiplyScalar(1.05), reg);
+    gb.quad([b.clone().sub(s), b.clone().add(s), tp.clone().add(s.clone().multiplyScalar(0.04)), tp.clone().sub(s.clone().multiplyScalar(0.04))], [ruv(reg, 0.2, 0), ruv(reg, 0.2, 1), ruv(reg, 1, 1), ruv(reg, 1, 0)], [cc, cc, cc, cc], [n0, n0, n0, n0]);
   }
 }
 function blades(gb, n, h, spread, color, tip, rnd) { grassCards(gb, Math.max(2, Math.round(n / 8)), h, Math.max(0.35, spread * 2.2), color, tip, rnd, spread); }
 
 // Species ---------------------------------------------------------------------------------
-const BARK = col('#5a4331'), BARK_D = col('#3f2f22');
+const BARK = col('#6b5c4c'), BARK_D = col('#54463a'), BARK_P = col('#7a5a45'), BARK_W = col('#d5d0c4');
 function leafColor(kind, fall, rnd) {
   const sets = {
-    oak: fall ? ['#b8561e', '#c98a2c', '#9a3f1c', '#7a6a2a'] : ['#3f6b2a', '#4a7a31'],
-    maple: fall ? ['#d4411d', '#e8762a', '#f0aa30', '#b52a1a'] : ['#477d2e', '#558f36'],
-    birch: fall ? ['#e2b72e', '#f0cc4a'] : ['#6e9a3a', '#82aa47'],
-    aspen: fall ? ['#f0c232', '#e8a822'] : ['#79a43f', '#8cb04a'],
-    willow: fall ? ['#c8b03a'] : ['#7a9a3a'],
+    oak: fall ? ['#8f5c3a', '#9c7842', '#7d4f36', '#746a3c'] : ['#4a5f2c', '#546a32'],
+    maple: fall ? ['#94503a', '#a96f42', '#b08d4c', '#83453a'] : ['#52692f', '#5d7636'],
+    birch: fall ? ['#c9a43c', '#d2b352'] : ['#6f8740', '#7a914a'],
+    aspen: fall ? ['#d3ab3c', '#c99a30'] : ['#738b45', '#80964f'],
+    willow: fall ? ['#b39f44'] : ['#74873f'],
   };
-  const a = sets[kind] || ['#4a7a31'];
+  const a = sets[kind] || ['#546a32'];
   return col(a[Math.floor(rnd() * a.length)]).multiplyScalar(1.05);
 }
 // branching limbs that show through the leaf cards
@@ -328,14 +287,14 @@ function limbs(gb, rnd, n, y0, y1, len, r, color) {
   if (LOD.on) n = Math.min(n, 2);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + rnd() * 0.8, tilt = 0.6 + rnd() * 0.5, y = y0 + rnd() * (y1 - y0);
-    gb.add(cyl(r * 0.45, r, len * (0.7 + rnd() * 0.5), 4, true), { pos: [0, y, 0], rot: [Math.sin(a) * tilt, 0, Math.cos(a) * tilt], color });
+    gb.add(cyl(r * 0.45, r, len * (0.7 + rnd() * 0.5), 5, true), { pos: [0, y, 0], rot: [Math.sin(a) * tilt, 0, Math.cos(a) * tilt], color: color.clone().multiplyScalar(0.7), reg: REG.oakBark });
   }
 }
 
 const SPECIES = {
   oak(gb, rnd, o) {
     const leaf = leafColor('oak', o.fall, rnd);
-    gb.add(cyl(0.26, 0.45, 4.6, 8), { color: BARK, jitter: 0.05 });
+    trunk(gb, 0.26, 0.45, 5.4, REG.oakBark, BARK, { seed: o.v });
     limbs(gb, rnd, 5, 3.2, 4.6, 3.2, 0.2, BARK);
     const blobs = [[0, 7.8, 0, 3.1], [2.5, 6.8, 0.6, 2.4], [-2.3, 7, -0.8, 2.5], [0.6, 6.5, 2.4, 2.3], [-0.8, 6.3, -2.4, 2.3], [1.2, 8.8, -1.2, 2], [-1.4, 8.6, 1.3, 1.9]];
     blobs.forEach((b) => { b[0] += (rnd() - 0.5) * 0.8; b[2] += (rnd() - 0.5) * 0.8; b[3] *= 0.9 + rnd() * 0.2; });
@@ -343,44 +302,44 @@ const SPECIES = {
   },
   maple(gb, rnd, o) {
     const leaf = leafColor('maple', o.fall, rnd);
-    gb.add(cyl(0.22, 0.38, 4.4, 8), { color: BARK, jitter: 0.03 });
+    trunk(gb, 0.2, 0.36, 5.6, REG.oakBark, BARK, { seed: o.v });
     limbs(gb, rnd, 4, 3.5, 4.5, 2.8, 0.16, BARK);
     const blobs = [[0, 8, 0, 3], [1.9, 7, 0.8, 2.2], [-1.8, 7.2, -0.9, 2.3], [0.5, 9.8, 0.2, 2.1], [-0.4, 6.6, 1.9, 2], [0.4, 6.8, -2, 2]];
     leafCanopy(gb, rnd, blobs, leaf, { center: [0, 7.8, 0] });
   },
   birch(gb, rnd, o) {
     const leaf = leafColor('birch', o.fall, rnd);
-    gb.add(cyl(0.12, 0.2, 10, 7), { color: speckled(col('#ebe7de'), col('#2c2a28'), 3.2, o.v) });
-    gb.add(cyl(0.07, 0.1, 3, 5), { pos: [0, 5, 0], rot: [0, 0, 0.6], color: col('#e6e2d8') });
+    trunk(gb, 0.09, 0.2, 10, REG.birchBark, BARK_W, { seed: o.v, tile: 1.6, seg: 8, wobble: 0.3 });
+    gb.add(cyl(0.05, 0.08, 3, 5, true), { pos: [0, 5, 0], rot: [0, 0, 0.6], color: BARK_W, reg: REG.birchBark });
     const blobs = [];
     for (let i = 0; i < 6; i++) { const a = i * 2.1; blobs.push([Math.cos(a) * 1.1, 5 + i * 0.95, Math.sin(a) * 1.1, 1.4 + rnd() * 0.45]); }
-    leafCanopy(gb, rnd, blobs, leaf, { center: [0, 7.6, 0], squash: 1.2, cardSize: 0.75, density: 3.2 });
+    leafCanopy(gb, rnd, blobs, leaf, { center: [0, 7.6, 0], squash: 1.2, cardSize: 0.8, density: 3.6, core: false });
   },
   aspen(gb, rnd, o) {
     const leaf = leafColor('aspen', o.fall, rnd);
-    gb.add(cyl(0.1, 0.17, 10.5, 7), { color: speckled(col('#dcdccb'), col('#3a3a32'), 2.5, o.v) });
+    trunk(gb, 0.08, 0.17, 10.5, REG.birchBark, col('#c2c2ae'), { seed: o.v, tile: 1.8, seg: 8, wobble: 0.2 });
     const blobs = [];
     for (let i = 0; i < 4; i++) blobs.push([(rnd() - 0.5) * 1.2, 6 + i * 1.3, (rnd() - 0.5) * 1.2, 1.5]);
-    leafCanopy(gb, rnd, blobs, leaf, { center: [0, 7.6, 0], squash: 1.5, cardSize: 0.7, density: 3.4 });
+    leafCanopy(gb, rnd, blobs, leaf, { center: [0, 7.6, 0], squash: 1.5, cardSize: 0.75, density: 3.8, core: false });
   },
   pine(gb, rnd, o) {
-    gb.add(cyl(0.18, 0.34, 12.5, 8), { color: col('#6a4630'), jitter: 0.05 });
+    trunk(gb, 0.14, 0.34, 12.8, REG.pineBark, BARK_P, { seed: o.v, tile: 2, wobble: 0.35 });
     limbs(gb, rnd, 6, 9.5, 12, 2.6, 0.1, BARK_D);
-    const leaf = col('#3a6a30');
+    const leaf = col('#48603a');
     const bl = [[0, 12.6, 0, 2.2], [1.8, 11.4, 0.4, 1.8], [-1.6, 11.6, -0.6, 1.9], [0.3, 11, 1.8, 1.7], [-0.4, 10.6, -1.8, 1.6], [1, 13.4, -0.8, 1.4], [-2.2, 10.4, 1, 1.3]];
-    leafCanopy(gb, rnd, bl, leaf, { center: [0, 11.6, 0], squash: 0.55, region: REG.needle, cardSize: 1.1, density: 3 });
+    leafCanopy(gb, rnd, bl, leaf, { center: [0, 11.6, 0], squash: 0.55, region: REG.tuft, cardSize: 0.95, density: 3.2 });
   },
   spruce(gb, rnd, o) {
-    gb.add(cyl(0.16, 0.36, 4, 7), { color: BARK_D });
-    conifer(gb, rnd, { H: 15, R: 3.7, tiers: 9, base: col(rnd() < 0.5 ? '#2c5634' : '#335e3a') });
+    trunk(gb, 0.16, 0.34, 4, REG.pineBark, BARK_D);
+    conifer(gb, rnd, { H: 15, R: 3.7, tiers: 9, base: col(rnd() < 0.5 ? '#4a6343' : '#526b46') });
   },
   fir(gb, rnd, o) {
-    gb.add(cyl(0.14, 0.3, 3.5, 7), { color: BARK_D });
-    conifer(gb, rnd, { H: 16, R: 2.8, tiers: 10, base: col('#3a6a3c'), y0: 1 });
+    trunk(gb, 0.14, 0.28, 3.5, REG.pineBark, BARK_D);
+    conifer(gb, rnd, { H: 16, R: 2.8, tiers: 10, base: col('#546c47'), y0: 1 });
   },
   willow(gb, rnd, o) {
     const leaf = leafColor('willow', o.fall, rnd);
-    gb.add(cyl(0.35, 0.55, 3.4, 8), { color: BARK, jitter: 0.06 });
+    trunk(gb, 0.33, 0.55, 4, REG.oakBark, BARK, { seed: 3 });
     limbs(gb, rnd, 6, 2.8, 3.6, 3.4, 0.18, BARK);
     leafCanopy(gb, rnd, [[0, 6.2, 0, 4], [2, 5.4, 1, 2.6], [-2, 5.6, -1, 2.6]], leaf, { center: [0, 5, 0], squash: 0.75 });
     // hanging curtains
@@ -391,35 +350,39 @@ const SPECIES = {
       const out = V3(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.5);
       const b0 = c0.clone().add(out).setY(top - len);
       const n0 = V3(Math.cos(a), 0.4, Math.sin(a)).normalize();
-      const cT = leaf.clone().multiplyScalar(0.95), cB = leaf.clone().multiplyScalar(0.6);
+      const cT = gained(leaf.clone().multiplyScalar(0.95), reg), cB = gained(leaf.clone().multiplyScalar(0.75), reg);
       gb.quad([b0.clone().sub(side), b0.clone().add(side), c0.clone().add(side), c0.clone().sub(side)], [ruv(reg, 0, 1), ruv(reg, 1, 1), ruv(reg, 1, 0), ruv(reg, 0, 0)], [cB, cB, cT, cT], [n0, n0, n0, n0]);
     }
   },
   cypress(gb, rnd, o) {
-    gb.add(cyl(0.15, 0.25, 1.5, 6), { color: BARK_D });
-    const leaf = col('#3a603a');
+    trunk(gb, 0.15, 0.25, 1.8, REG.oakBark, BARK_D);
+    const leaf = col('#45593c');
     const blobs = [];
     for (let i = 0; i < 7; i++) blobs.push([(rnd() - 0.5) * 0.4, 1.8 + i * 1.35, (rnd() - 0.5) * 0.4, 1.5 - Math.abs(i - 2.5) * 0.15]);
     leafCanopy(gb, rnd, blobs, leaf, { center: [0, 6, 0], squash: 1.1, region: REG.needle, cardSize: 0.7, density: 3.5 });
   },
   monterey(gb, rnd, o) {
-    gb.add(cyl(0.25, 0.45, 3, 6), { rot: [0, 0, -0.25], color: BARK, jitter: 0.06 });
-    gb.add(cyl(0.16, 0.26, 3, 5), { pos: [0.7, 2.8, 0], rot: [0, 0, -0.9], color: BARK });
-    gb.add(cyl(0.14, 0.22, 2.4, 5), { pos: [0.5, 2.6, 0], rot: [0.7, 0, 0.4], color: BARK });
-    const leaf = col('#45683a');
+    trunk(gb, 0.25, 0.45, 3, REG.oakBark, BARK, { rot: [0, 0, -0.25], wobble: 0 });
+    gb.add(cyl(0.16, 0.26, 3, 6, true), { pos: [0.7, 2.8, 0], rot: [0, 0, -0.9], color: BARK, reg: REG.oakBark });
+    gb.add(cyl(0.14, 0.22, 2.4, 6, true), { pos: [0.5, 2.6, 0], rot: [0.7, 0, 0.4], color: BARK, reg: REG.oakBark });
+    const leaf = col('#4c5f3c');
     const p = [[2.5, 5.2, 0, 3.2], [0.2, 5.8, 0.5, 2.6], [3.8, 4.6, -0.6, 2.2], [1.4, 6.3, -1, 2.2], [-0.8, 4.8, -0.4, 1.8]];
     leafCanopy(gb, rnd, p, leaf, { center: [1.5, 5, 0], squash: 0.38, region: REG.needle, cardSize: 1.1 });
   },
   palm(gb, rnd, o) {
-    const segs = 9, bend = 0.06 + rnd() * 0.05;
-    let x = 0, y = 0, ang = 0;
-    for (let i = 0; i < segs; i++) {
-      const l = 1.08, r0 = 0.24 - i * 0.008;
-      gb.add(cyl(r0 - 0.02, r0, l, 7), { pos: [x, y, 0], rot: [0, 0, -ang], color: i % 2 ? col('#8a7356') : col('#6f5a42') });
-      x += Math.sin(ang) * l; y += Math.cos(ang) * l; ang += bend;
+    // one continuous curved trunk, ringed like the real thing
+    const segs = LOD.on ? 6 : 12, H = 9.7, bend = 0.55 + rnd() * 0.45, seg = LOD.on ? 5 : 9;
+    const g0 = new THREE.CylinderGeometry(0.16, 0.25, H, seg, segs, true).translate(0, H / 2, 0), P = g0.attributes.position;
+    let x = 0, y = 0;
+    const at = (h) => { const a = bend * h / H; return [(1 - Math.cos(a)) * H / bend, Math.sin(a) * H / bend, a]; };
+    for (let i = 0; i < P.count; i++) {
+      const h = P.getY(i), [cx, cy, a] = at(h), px = P.getX(i) * (h < 0.05 ? 1.5 : 1);
+      P.setXYZ(i, cx + px * Math.cos(a), cy - px * Math.sin(a), P.getZ(i) * (h < 0.05 ? 1.5 : 1));
     }
+    gb.add(g0, { reg: REG.pineBark, rep: 6, color: col('#8d7c66') });
+    [x, y] = at(H);
     const top = [x, y, 0];
-    const g = col('#5a9a38'), tip = col('#9ab855');
+    const g = col('#5f7d38'), tip = col('#8f9c52');
     const n = 11;
     for (let i = 0; i < n; i++) frond(gb, top, (i / n) * Math.PI * 2 + rnd() * 0.3, 4.4 + rnd() * 0.8, 1.15, 1.4 + rnd() * 0.6, g, tip);
     for (let i = 0; i < 5; i++) frond(gb, [top[0], top[1] + 0.2, 0], (i / 5) * Math.PI * 2 + 0.5, 2.8, 0.9, 0.15, g, tip);
@@ -427,10 +390,11 @@ const SPECIES = {
     for (let i = 0; i < 3; i++) gb.add(blob(0.16, 0), { pos: [top[0] + Math.cos(i * 2) * 0.25, top[1] - 0.25, Math.sin(i * 2) * 0.25], color: col('#6a4a20') });
   },
   fanpalm(gb, rnd, o) {
-    gb.add(cyl(0.26, 0.36, 11, 7), { color: (p) => _c.set('#8a7a66').multiplyScalar(0.85 + 0.15 * Math.sin(p.y * 6)) });
-    gb.add(new THREE.ConeGeometry(0.95, 2.6, 8, 1, true).translate(0, -1.3, 0), { pos: [0, 11.2, 0], rot: [Math.PI, 0, 0], color: col('#7a6040'), jitter: 0.12, seed: o.v });
-    const g = col('#5f9050'), tip = col('#80b066');
-    for (let i = 0; i < 18; i++) frond(gb, [0, 11, 0], (i / 18) * Math.PI * 2 + rnd() * 0.2, 2.1 + rnd() * 0.5, 1.0, 0.25 + rnd() * 0.4, g, tip, true);
+    trunk(gb, 0.24, 0.36, 11, REG.pineBark, col('#8a7d6c'), { seed: o.v, tile: 1.4, wobble: 0.25 });
+    // skirt of dead fans hanging under the crown
+    for (let i = 0; i < 9; i++) frond(gb, [0, 10.8, 0], (i / 9) * Math.PI * 2 + rnd() * 0.3, 1.3 + rnd() * 0.4, 0.6, 1.9 + rnd() * 0.5, col('#6b5a40'), col('#8c7856'), true);
+    const g = col('#64804c'), tip = col('#869a60');
+    for (let i = 0; i < 20; i++) frond(gb, [0, 11 + (i % 3) * 0.12, 0], (i / 20) * Math.PI * 6 + rnd() * 0.3, 2.1 + rnd() * 0.5, 0.85, -0.5 + (i % 3) * 0.55 + rnd() * 0.3, g, tip, true);
   },
   saguaro(gb, rnd, o) {
     const green = col('#5d7d3c'), dark = col('#466231');
@@ -479,7 +443,7 @@ const SPECIES = {
     leafCanopy(gb, rnd, blobs, leaf.clone().multiplyScalar(1.2), { center: [0, 3, 0], squash: 0.6, cardSize: 0.8, core: false, density: 3.5 });
   },
   bush(gb, rnd, o) {
-    const leaf = col(o.fall && rnd() < 0.5 ? '#b04a28' : rnd() < 0.5 ? '#4a8034' : '#558a38');
+    const leaf = col(o.fall && rnd() < 0.5 ? '#9a4c2e' : rnd() < 0.5 ? '#4c6630' : '#577036');
     const blobs = [];
     for (let i = 0; i < 4; i++) blobs.push([(rnd() - 0.5) * 1.2, 0.65 + rnd() * 0.4, (rnd() - 0.5) * 1.2, 0.75 + rnd() * 0.35]);
     leafCanopy(gb, rnd, blobs, leaf, { center: [0, 0.3, 0], cardSize: 0.55, density: 4 });
@@ -493,23 +457,23 @@ const SPECIES = {
     }
   },
   fern(gb, rnd, o) {
-    const g = col('#4a8a32'), t = col('#7ab048');
+    const g = col('#4c7030'), t = col('#789548');
     for (let i = 0; i < 11; i++) frond(gb, [0, 0.05, 0], (i / 11) * Math.PI * 2 + rnd() * 0.4, 1.3 + rnd() * 0.4, 0.38, 0.7, g, t);
   },
   gorse(gb, rnd, o) {
-    const leaf = col('#4a6a32'), fl = col('#f0d030');
+    const leaf = col('#4d6236'), fl = col('#e2c23a');
     const blobs = [];
     for (let i = 0; i < 4; i++) blobs.push([(rnd() - 0.5) * 1.4, 0.7 + rnd() * 0.3, (rnd() - 0.5) * 1.4, 0.75 + rnd() * 0.3]);
-    leafCanopy(gb, rnd, blobs, leaf, { center: [0, 0.3, 0], region: REG.needle, cardSize: 0.55, density: 4 });
+    leafCanopy(gb, rnd, blobs, leaf, { center: [0, 0.3, 0], region: REG.tuft, cardSize: 0.55, density: 4 });
     for (let i = 0; i < 30; i++) { const a = rnd() * Math.PI * 2, e = rnd() * 1.3, R = 1 + rnd() * 0.3; gb.add(blob(0.06, 0), { pos: [Math.cos(a) * Math.cos(e) * R, 0.6 + Math.sin(e) * 0.8, Math.sin(a) * Math.cos(e) * R], color: fl }); }
   },
   heather(gb, rnd, o) {
-    const a = col('#a070a8');
+    const a = col('#8a6a88');
     const blobs = [];
     for (let i = 0; i < 4; i++) blobs.push([(rnd() - 0.5) * 1.6, 0.18, (rnd() - 0.5) * 1.6, 0.6 + rnd() * 0.4]);
-    leafCanopy(gb, rnd, blobs, a, { center: [0, -0.2, 0], squash: 0.45, region: REG.needle, cardSize: 0.5, density: 4 });
+    leafCanopy(gb, rnd, blobs, a, { center: [0, -0.2, 0], squash: 0.45, region: REG.tuft, cardSize: 0.5, density: 4 });
   },
-  fescue(gb, rnd, o) { grassCards(gb, 5, 0.95, 0.9, col('#9a8a50'), col('#e0d090'), rnd, 0.25); },
+  fescue(gb, rnd, o) { grassCards(gb, 6, 1.0, 0.95, col('#8d7f50'), col('#c9b67c'), rnd, 0.3, REG.fescue); },
   reeds(gb, rnd, o) {
     const g = col('#5a7a3a'), br = col('#5a3a22');
     for (let i = 0; i < 9; i++) {
@@ -517,7 +481,7 @@ const SPECIES = {
       gb.add(cyl(0.015, 0.025, h, 4), { pos: [x, 0, z], rot: [(rnd() - 0.5) * 0.2, 0, (rnd() - 0.5) * 0.2], color: g });
       if (rnd() < 0.6) gb.add(cyl(0.045, 0.045, 0.22, 5), { pos: [x, h - 0.1, z], color: br });
     }
-    grassCards(gb, 4, 1.1, 0.9, col('#4f7a32'), col('#9aba5a'), rnd, 0.3);
+    grassCards(gb, 5, 1.2, 1.0, col('#4c6430'), col('#87984f'), rnd, 0.4);
   },
   flowers(gb, rnd, o) {
     const pal = ['#e8423f', '#f5c242', '#ffffff', '#b04ad8', '#ff8a3d', '#4a7ae8'].map(col);
@@ -570,7 +534,7 @@ const SPECIES = {
     for (let i = 0; i < 5; i++) gb.add(blob(0.25 + rnd() * 0.35, 0), { pos: [(rnd() - 0.5) * 1.6, 0.1, (rnd() - 0.5) * 1.6], scale: [1, 0.7, 1], color: col(rnd() < 0.5 ? '#8a8780' : '#9a958c'), jitter: 0.08, seed: i });
   },
   desertrock(gb, rnd, o) {
-    const layers = ['#b5703f', '#c98a55', '#a65f35', '#d39a65'].map(col);
+    const layers = ['#96755a', '#a98b6c', '#88674f', '#b59a7b'].map(col);
     let y = 0;
     for (let i = 0; i < 4; i++) {
       const h = 0.35 + rnd() * 0.3, w = 2.4 - i * 0.4 + rnd() * 0.3;
@@ -681,7 +645,7 @@ export function speciesGeometry(kind, variant = 0, opts = {}) {
   const gb = new GeoBuilder();
   const rnd = mulberry32(variant * 7919 + kind.length * 104729 + 3);
   // low-detail build for background trees: fewer, larger cards and simpler limbs
-  Object.assign(LOD, opts.lod ? { on: true, density: 0.42, size: 1.45 } : { on: false, density: 1, size: 1 });
+  Object.assign(LOD, opts.lod ? { on: true, density: 0.36, size: 1.55 } : { on: false, density: 1, size: 1 });
   try { fn(gb, rnd, { v: variant * 13 + 1, fall: !!opts.fall }); } finally { Object.assign(LOD, { on: false, density: 1, size: 1 }); }
   const g = gb.build();
   geoCache.set(key, g);
@@ -689,15 +653,22 @@ export function speciesGeometry(kind, variant = 0, opts = {}) {
 }
 export function hasSpecies(kind) { return !!SPECIES[kind]; }
 
-// Grass tuft for ground scatter
-export function tuftGeometry(variant = 0, height = 0.28) {
-  const gb = new GeoBuilder();
-  const rnd = mulberry32(variant + 77);
-  // three crossed grass cards; color comes from the instance (sampled from the ground)
-  grassCards(gb, 3, height, height * 1.6, new THREE.Color(0.7, 0.7, 0.7), new THREE.Color(1.15, 1.15, 1.1), rnd, height * 0.3);
-  return gb.build();
+// Unit grass tuft: crossed cards one unit tall. uv is 0..1; the grass shader picks the atlas region.
+export function tuftGeometry(cards = 3) {
+  const pos = [], uv = [], ix = [];
+  for (let i = 0; i < cards; i++) {
+    const a = (i / cards) * Math.PI + i * 0.35, cx = Math.cos(a) * 0.9, cz = Math.sin(a) * 0.9, ox = Math.sin(a) * 0.22 * (i - 1), oz = -Math.cos(a) * 0.22 * (i - 1);
+    pos.push(ox - cx, 0, oz - cz, ox + cx, 0, oz + cz, ox + cx, 1, oz + cz, ox - cx, 1, oz - cz);
+    uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+    const k = i * 4; ix.push(k, k + 1, k + 2, k, k + 2, k + 3);
+  }
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(ix);
+  return g;
 }
-
 // Golfer ---------------------------------------------------------------------------------
 export function buildGolfer(colors) {
   const root = new THREE.Group();

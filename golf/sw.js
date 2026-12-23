@@ -1,12 +1,13 @@
-﻿// Offline support: cache the app shell so the installed app works without a connection.
-const VERSION = 'ff-v3';
+// Offline support: cache the app shell so the installed app works without a connection.
+const VERSION = 'ff-v4';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/main.js', './js/vendor/three.module.min.js',
   './js/core/util.js', './js/core/data.js', './js/core/hole.js', './js/core/compile.js', './js/core/painter.js',
   './js/core/store.js', './js/core/share.js', './js/core/haptics.js', './js/core/audio.js',
-  './js/game/engine.js', './js/game/models.js', './js/game/scene.js', './js/game/physics.js', './js/game/swing.js', './js/game/play.js',
+  './js/game/engine.js', './js/game/assets.js', './js/game/ground.js', './js/game/sky.js', './js/game/models.js', './js/game/scene.js', './js/game/physics.js', './js/game/swing.js', './js/game/play.js',
   './js/editor/editor.js', './js/ui/ui.js', './js/ui/screens.js',
+  './textures/foliage_rgb.webp', './textures/foliage_a.webp', './textures/turf.webp', './textures/turf_n.webp', './textures/rough.webp', './textures/rough_n.webp', './textures/sand_n.webp',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
 ];
 self.addEventListener('install', (e) => {

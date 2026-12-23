@@ -18,10 +18,11 @@ export function initEngine(canvas) {
   canvasEl = canvas;
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: false });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; // film-like contrast and highlight roll-off
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // scenes request a refresh when a shadow actually changes
   engine.renderer = renderer;
   applyQuality();
   window.addEventListener('resize', resize);
@@ -34,9 +35,34 @@ export function applyQuality() {
   const q = qualityLevel();
   engine.quality = q;
   const dpr = window.devicePixelRatio || 1;
-  renderer.setPixelRatio(q === 'high' ? Math.min(dpr, 2) : q === 'medium' ? Math.min(dpr, 1.5) : 1);
+  baseRatio = q === 'high' ? Math.min(dpr, 2) : q === 'medium' ? Math.min(dpr, 1.5) : 1;
+  setLevel(0);
   renderer.shadowMap.enabled = q !== 'low';
   resize();
+}
+// Auto detail: if frames run long, lower resolution and grass density one step at a time.
+// Screens show frames in fixed steps (60, 30...), so one step may not visibly help: go all the way
+// down before judging. If even the lowest level is no faster, something else is capping the frame
+// rate (e.g. iOS Low Power Mode), so full detail is restored and left alone until the next launch.
+const LEVELS = [[1, 1], [0.86, 0.75], [0.74, 0.5], [0.64, 0.3]];
+let baseRatio = 1, level = 0, settled = false, samples = [], before = 0, skip = 0;
+function setLevel(n) {
+  level = n; samples = []; skip = 30;
+  renderer.setPixelRatio(Math.max(0.8, baseRatio * LEVELS[n][0]));
+  view?.setDetail?.(LEVELS[n][1]);
+}
+function watchFrameRate(ms) {
+  if (settled || ms > 250 || (getSettings().quality || 'auto') !== 'auto') return;
+  if (skip > 0) { skip--; return; }
+  samples.push(ms);
+  if (samples.length < 75) return;
+  const mid = samples.sort((a, b) => a - b)[45];
+  samples = [];
+  if (mid <= 19.5) { before = 0; return; }
+  if (!before) before = mid;
+  if (level < LEVELS.length - 1) { setLevel(level + 1); resize(); return; }
+  if (level && mid > before * 0.93) setLevel(0);
+  settled = true; resize();
 }
 export function resize() {
   if (!renderer) return;
@@ -48,6 +74,9 @@ export function resize() {
 }
 export function setView(v) {
   view = v;
+  before = 0; samples = []; skip = 90; // let a new scene finish compiling first
+  v?.setDetail?.(LEVELS[level][1]);
+  if (renderer) renderer.shadowMap.needsUpdate = true;
   if (v?.camera) { v.camera.aspect = window.innerWidth / window.innerHeight; v.camera.updateProjectionMatrix(); }
   canvasEl.style.visibility = v ? 'visible' : 'hidden';
   if (v) startLoop(); else cancelAnimationFrame(raf);
@@ -59,6 +88,7 @@ function startLoop() {
   const loop = (now) => {
     if (!view || document.hidden) return;
     raf = requestAnimationFrame(loop);
+    watchFrameRate(now - last);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     engine.time += dt;

@@ -5,7 +5,7 @@ Design golf holes, play them in 3D, collect your favorites, and build them into 
 ## Put it on GitHub Pages
 
 1. Create a new repository on GitHub (for example `fairway-forge`).
-2. Upload everything in this folder to the repository root: `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/` and `icons/`. You can drag the files onto the repo page with **Add file → Upload files**, or use GitHub Desktop.
+2. Upload everything in this folder to the repository root: `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `textures/` and `icons/`. You can drag the files onto the repo page with **Add file → Upload files**, or use GitHub Desktop.
 3. In the repo, open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
 4. After a minute your game is live at `https://<your-username>.github.io/<repo-name>/`.
 
@@ -30,5 +30,10 @@ Upload the changed files to the same repository. The app checks the network firs
 | `js/editor/` | The hole designer |
 | `js/ui/` | Menus, library, courses, stats, settings, UI toolkit |
 | `js/vendor/` | Three.js r170 (local copy so the app works offline) |
+| `textures/` | Photo textures for grass, sand, leaves and bark |
 
 To test locally, serve the folder with any static web server (the import map and service worker need `http://`, not `file://`).
+
+## Texture credits
+
+The files in `textures/` were made from public-domain (CC0) photo scans: Grass004, Grass005, Ground055S, LeafSet019, LeafSet024 and Foliage001 from [ambientCG](https://ambientcg.com), and bark_brown_02 and pine_bark from [Poly Haven](https://polyhaven.com).

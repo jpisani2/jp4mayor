@@ -11,6 +11,7 @@ import { uid, M2YD, mulberry32 } from '../core/util.js';
 import { h, icon, btn, modal, toast, confirmDialog, promptDialog, segmented, slider, toggle } from './ui.js';
 import { buildScene, to3 } from '../game/scene.js';
 import { setView, applyQuality, engine } from '../game/engine.js';
+import { loadTextures } from '../game/assets.js';
 
 let app = null;
 export function initScreens(api) { app = api; }
@@ -42,13 +43,14 @@ async function startHomeBackground() {
   if (homeBg) { setView(homeBg.view); return; }
   if (homeBuilding) return;
   homeBuilding = true;
-  try { await buildHomeBackground(); } finally { homeBuilding = false; }
+  try { await buildHomeBackground(); } catch (e) { console.warn('home background', e); } finally { homeBuilding = false; }
 }
 async function buildHomeBackground() {
   const holes = (await db.all('holes')).filter((h0) => h0.status === 'saved').sort((a, b) => b.updated - a.updated);
   const hole = holes[0] ? normalizeHole(holes[0]) : generateHole({ par: 4, climate: ['parkland', 'desert', 'tropical', 'alpine', 'autumn', 'links'][new Date().getDate() % 6], seed: 20240 + new Date().getDate() });
   hole.time = hole.time === 'midday' ? 'afternoon' : hole.time;
   await new Promise((r) => setTimeout(r, 60));
+  await loadTextures(engine.renderer);
   const world = compileHole(hole);
   const sc = buildScene(world, { quality: engine.quality === 'high' ? 'medium' : engine.quality, wind: { x: 1, y: 2 } });
   sc.golfer.group.visible = false; sc.ball.visible = false; sc.ballShadow.visible = false; sc.target.visible = false;

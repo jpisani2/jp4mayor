@@ -10,6 +10,7 @@ import { haptic } from '../core/haptics.js';
 import { renderThumb } from '../core/painter.js';
 import { buildScene, to3 } from './scene.js';
 import { setView, engine } from './engine.js';
+import { loadTextures } from './assets.js';
 import { simulate, calibrate, makeLaunch, puttRange, stimpDecel, lieFactor, BALL_R } from './physics.js';
 import { SwingInput } from './swing.js';
 import { h, icon, modal, btn, confetti, toast } from '../ui/ui.js';
@@ -43,6 +44,7 @@ export class PlaySession {
     this.state = 'loading';
     this.showLoading(true);
     await nextFrame();
+    await loadTextures(engine.renderer);
     if (this.sc) { this.sc.dispose(); this.sc = null; }
     const world = compileHole(hole);
     this.world = world;
@@ -71,7 +73,7 @@ export class PlaySession {
     this.updateHoleCard();
     const fitFov = () => { this.camera.fov = innerWidth < innerHeight ? 62 : 46; this.camera.updateProjectionMatrix(); };
     fitFov();
-    setView({ scene: this.sc.scene, camera: this.camera, update: (dt, t) => this.update(dt, t), onResize: () => { fitFov(); this.drawMinimap(); } });
+    setView({ scene: this.sc.scene, camera: this.camera, update: (dt, t) => this.update(dt, t), setDetail: (k) => this.sc?.setDetail(k), onResize: () => { fitFov(); this.drawMinimap(); } });
     startAmbience(world.climate.ambience, speed);
     this.showLoading(false);
     this.setupShot(true);
