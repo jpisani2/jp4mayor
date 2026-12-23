@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-23T12:55:00-05:00",
+  "updated": "2026-12-23T16:58:00-05:00",
   "games": [
     {
       "id": "g20261223",
@@ -15,11 +15,11 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Hawks short-handed",
-          "text": "ESPN lists Jalen Johnson (19.7 PTS, 8.9 REB, 6.2 AST; ankle), CJ McCollum (calf) and Aaron Wiggins (13.7 PPG; Achilles) out for Atlanta. Johnson and McCollum have a Dec. 26 return date, so Nickeil Alexander-Walker (20.9 PPG) and Onyeka Okongwu carry the load."
+          "text": "ESPN lists Jalen Johnson (19.7 PTS, 8.9 REB, 6.2 AST; ankle), CJ McCollum (calf) and Aaron Wiggins (13.7 PPG; Achilles) out for Atlanta. Johnson and McCollum have a Dec. 29 return date, so Nickeil Alexander-Walker (20.9 PPG) and Onyeka Okongwu carry the load."
         },
         {
           "title": "Thin middle again",
-          "text": "ESPN still lists Duren (hamstring), Cunningham (knee, Dec. 27) and Prince (knee surgery) out, though the AP preview calls Duren day-to-day after three missed games. John Collins played 31 minutes at OKC through right hamstring tightness and his status is one to watch. Collins and Paul Reed must handle Okongwu (8.0 REB) and a Hawks team that won 107-97 on Nov. 22."
+          "text": "ESPN's latest update (this afternoon) lists Duren (hamstring, Dec. 26 return date), Cunningham (knee, Dec. 27) and Prince (knee surgery) out, after the AP preview had called Duren day-to-day. John Collins played 31 minutes at OKC through right hamstring tightness and his status is one to watch. Collins and Paul Reed must handle Okongwu (8.0 REB) and a Hawks team that won 107-97 on Nov. 22."
         }
       ],
       "watch": [
@@ -56,11 +56,11 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (28 games)"
         }
       ],
-      "injuryNote": "ESPN lists Duren, Cunningham and Prince out for Detroit; the AP preview (via the Season Hub) lists Duren day-to-day, and NBC Sports flags Collins (right hamstring tightness) for the back-to-back. Atlanta has Johnson, McCollum, Wiggins, Gueye and Newell out. One aggregator (SportBusy) earlier listed Reed and Green as out, but ESPN does not and I found no confirmation, so check before tip.",
+      "injuryNote": "ESPN lists Duren (updated this afternoon), Cunningham and Prince out for Detroit; the earlier AP preview had Duren day-to-day, and NBC Sports flags Collins (right hamstring tightness) for the back-to-back. Atlanta has Johnson, McCollum, Wiggins, Gueye and Newell out. One aggregator (SportBusy) earlier listed Reed and Green as out, but ESPN does not and I found no confirmation, so check before tip.",
       "talkingPoints": [
         "We're 17-12 and still first in the Central.",
         "Back-to-back after the big win in OKC, and Atlanta has had two days off.",
-        "No Cade, Duren or Prince, but the Hawks are missing Jalen Johnson and McCollum.",
+        "No Cade, Duren or Prince, but the Hawks are missing Jalen Johnson and McCollum too.",
         "Ausar had 13 assists last night; Jenkins is averaging 19.2 over his last five.",
         "Atlanta won the first meeting 107-97 on Nov. 22.",
         "DraftKings now has the Hawks by 2.5 with a total of 219.5."
@@ -78,12 +78,12 @@ window.PISTONS_PREGAME = {
       "projNotes": {
         "Daniss Jenkins": "31 min as lead guard; ATL gives guards slightly fewer points",
         "Isaiah Joe": "27 min; assists per minute have run below his average",
-        "Paul Reed": "21 min vs. his 25 average; Duren out but depth is back",
+        "Paul Reed": "21 min vs. his 25 average; Duren now listed out; Reed picks up minutes",
         "Ausar Thompson": "29 min; assist rate has run below his average",
         "Tolu Smith": "13 min; role is an estimate",
         "Elijah Harkless": "13 min; role is an estimate"
       },
-      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (ATL -2.5, total 219.5) implies about 108.5 Detroit points. If Duren plays, Reed's and Collins' minutes drop.",
+      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (ATL -2.5, total 219.5) implies about 108.5 Detroit points. Duren is listed out, so Reed and Collins carry the frontcourt minutes.",
       "ouNotes": {
         "Ausar Thompson": "Assists per minute have run well below his average lately",
         "Isaiah Joe": "Assists per minute have run below his average",
@@ -93,7 +93,7 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 1",
         "text": "Just for fun: Atlanta is missing Johnson and McCollum, and Detroit just won at OKC despite the injuries; the back-to-back and a thin frontcourt keep it close. Pistons 109, Hawks 108."
       },
-      "share": "Pistons (17-12) at the Hawks (17-11) tonight, 7:00 ET. Back-to-back, no Cade; Duren day-to-day; ATL without Jalen Johnson. ATL -2.5.",
+      "share": "Pistons (17-12) at the Hawks (17-11) tonight, 7:00 ET. Back-to-back, no Cade or Duren; ATL without Jalen Johnson. ATL -2.5.",
       "sources": [
         {
           "title": "ESPN game page",
