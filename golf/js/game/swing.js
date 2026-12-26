@@ -28,7 +28,7 @@ export class SwingInput {
     this.pad.addEventListener('pointerdown', (e) => this.down(e));
     this.pad.addEventListener('pointermove', (e) => this.move(e));
     this.pad.addEventListener('pointerup', (e) => this.up(e));
-    this.pad.addEventListener('pointercancel', (e) => this.up(e, true));
+    this.pad.addEventListener('pointercancel', (e) => this.up(e));
     this.meter.addEventListener('pointerdown', (e) => { e.preventDefault(); this.tap(); });
     this.m = null;
   }
@@ -42,10 +42,16 @@ export class SwingInput {
     const sweetW = this.diff.perfect / lieAcc * 100 * 0.9;
     this.mSweet.style.width = `${sweetW}%`;
     this.hint.querySelector('span').textContent = putt ? 'Pull down for speed, then stroke up' : 'Pull down to power up, then swing up';
-    this.resetVisual();
+    this.cancel(); // a new club or setting starts the swing over
   }
   setEnabled(on) { this.enabled = on; this.root.classList.toggle('disabled', !on); if (!on) this.cancel(); }
-  cancel() { this.s = null; this.m = null; this.resetVisual(); }
+  // Drops a swing in progress, if there is one, and lets the golfer settle back to address
+  cancel() {
+    const was = this.s || this.m;
+    this.s = null; this.m = null;
+    this.resetVisual();
+    if (was) this.cb.onCancel?.();
+  }
   resetVisual() {
     this.svg.innerHTML = ''; this.read.textContent = ''; this.hint.style.opacity = '';
     this.mFill.style.width = '0%'; this.mMark.style.left = '0%'; this.mPow.style.display = 'none';
@@ -95,13 +101,7 @@ export class SwingInput {
     }
     this.drawSwipe(x, y);
   }
-  up(e, cancelled) {
-    const s = this.s;
-    if (!s || e.pointerId !== s.id) return;
-    this.s = null;
-    this.resetVisual();
-    if (!cancelled) this.cb.onCancel?.();
-  }
+  up(e) { if (this.s && e.pointerId === this.s.id) this.cancel(); }
   drawSwipe(x, y) {
     const s = this.s; if (!s) return;
     const lowY = s.y0 + s.low;

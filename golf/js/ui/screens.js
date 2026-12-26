@@ -4,11 +4,11 @@ import { CLIMATES, scoreName, TEE_SETS } from '../core/data.js';
 import { generateHole, emptyHole, holePar, holeYards, normalizeHole, defaultTee } from '../core/hole.js';
 import { compileHole } from '../core/compile.js';
 import { renderThumb } from '../core/painter.js';
-import { db, getSettings, saveSettings, storageInfo, exportAll, importAll, requestPersist, DEFAULT_SETTINGS } from '../core/store.js';
+import { db, getSettings, saveSettings, retrySettings, settingsKnown, storageInfo, exportAll, importAll, readBackup, newerThanBackup, requestPersist, DEFAULT_SETTINGS } from '../core/store.js';
 import { encodeHole, encodeCourse, decodePayload, shareLink } from '../core/share.js';
 import { applyVolumes, sfx, audioUnlock } from '../core/audio.js';
 import { uid, M2YD, mulberry32 } from '../core/util.js';
-import { h, icon, btn, modal, toast, confirmDialog, promptDialog, segmented, slider, toggle } from './ui.js';
+import { h, icon, btn, modal, toast, storageToast, confirmDialog, promptDialog, segmented, slider, toggle } from './ui.js';
 import { buildScene, to3 } from '../game/scene.js';
 import { setView, applyQuality, engine } from '../game/engine.js';
 import { loadTextures } from '../game/assets.js';
@@ -76,7 +76,10 @@ export function disposeHomeBg() { if (homeBg) { homeBg.sc.dispose(); homeBg = nu
 
 // Home --------------------------------------------------------------------------------
 export async function showHome() {
-  const rounds = (await db.all('rounds')).filter((r) => !r.complete).sort((a, b) => b.updated - a.updated);
+  // home always opens: it is where the game goes when something else fails
+  let readable = true;
+  const rounds = (await db.all('rounds').catch((e) => { readable = false; storageToast(e); return []; })).filter((r) => !r.complete && r.holeIds.length).sort((a, b) => b.updated - a.updated);
+  if (readable && await retrySettings()) applyVolumes();
   const standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   const el = screen('home',
     h('div', { class: 'home-shade' }),
@@ -238,6 +241,10 @@ export async function importPayload(text) {
 }
 
 // Courses -------------------------------------------------------------------------------
+// A round is also closed when one of its holes is deleted. Only one with every hole scored counts as played.
+const playedOut = (r) => r.complete && r.scores.filter(Boolean).length >= r.holeIds.length;
+const roundTotals = (r) => r.scores.filter(Boolean).reduce((a, s) => ({ strokes: a.strokes + s.strokes, toPar: a.toPar + s.strokes - s.par }), { strokes: 0, toPar: 0 });
+const parText = (n) => (n === 0 ? 'E' : n > 0 ? `+${n}` : `${n}`);
 export async function showCourses(playMode = false) {
   const courses = (await db.all('courses')).sort((a, b) => b.updated - a.updated);
   const holes = new Map((await db.all('holes')).map((x) => [x.id, normalizeHole(x)]));
@@ -249,21 +256,22 @@ export async function showCourses(playMode = false) {
     const hs = c.holes.map((id) => holes.get(id)).filter(Boolean);
     const par = hs.reduce((a, x) => a + holePar(x), 0);
     const len = hs.reduce((a, x) => a + holeYards(x, units()), 0);
-    const done = rounds.filter((r) => r.courseId === c.id && r.complete);
-    const bestR = done.length ? Math.min(...done.map((r) => r.scores.reduce((a, s) => a + s.strokes, 0))) : null;
+    // measured against the par of the holes that were played, which may not be the course's holes now
+    const done = rounds.filter((r) => r.courseId === c.id && playedOut(r)).map(roundTotals).sort((a, b) => a.toPar - b.toPar || a.strokes - b.strokes), best = done[0];
     list.append(h('button', { class: 'course-card', onclick: () => courseActions(c, hs, playMode) },
       h('div', { class: 'cc-strip' }, hs.slice(0, 6).map((x) => thumb(x, 70, 100))),
-      h('div', { class: 'cc-info' }, h('b', {}, c.name), h('span', {}, `${hs.length} holes · Par ${par} · ${len.toLocaleString()}${units() === 'm' ? 'm' : 'y'}`), h('span', { class: 'hcd-stat' }, bestR ? `Best round ${bestR} (${bestR - par >= 0 ? '+' : ''}${bestR - par}) · ${done.length} played` : 'Not played yet'))));
+      h('div', { class: 'cc-info' }, h('b', {}, c.name), h('span', {}, `${hs.length} holes · Par ${par} · ${len.toLocaleString()}${units() === 'm' ? 'm' : 'y'}`), h('span', { class: 'hcd-stat' }, best ? `Best round ${best.strokes} (${parText(best.toPar)}) · ${done.length} played` : 'Not played yet'))));
   }
   screen('lib courses',
     header(playMode ? 'Choose a Course' : 'Courses', () => showHome(), h('button', { class: 'hbtn', onclick: () => { if (saved.length < 3) { toast('Add at least 3 holes to your collection first'); return; } courseBuilder(null); } }, icon('plus'))),
     h('div', { class: 'scr-body' }, list));
 }
+const NO_HOLES = 'Its holes were deleted. Add some with Edit Course.';
 async function courseActions(c, hs, playMode) {
   if (playMode) { startRound(c, hs); return; }
   const v = await modal({ title: c.name, cls: 'sheet', body: h('div', { class: 'menu-list' },
-    menuItem('play', 'Play Round', `${hs.length} holes`, 'play'), menuItem('edit', 'Edit Course', 'Change holes and order', 'edit'),
-    menuItem('card', 'Scorecards', 'Past rounds on this course', 'cards'), menuItem('share', 'Share Course', 'All holes in one code', 'share'), menuItem('trash', 'Delete', 'Remove the course (holes are kept)', 'del')) });
+    menuItem('play', 'Play Round', hs.length ? `${hs.length} holes` : NO_HOLES, 'play', !hs.length), menuItem('edit', 'Edit Course', 'Change holes and order', 'edit'),
+    menuItem('card', 'Scorecards', 'Past rounds on this course', 'cards'), menuItem('share', 'Share Course', 'All holes in one code', 'share', !hs.length), menuItem('trash', 'Delete', 'Remove the course (holes are kept)', 'del')) });
   if (v === 'play') startRound(c, hs);
   else if (v === 'edit') courseBuilder(c);
   else if (v === 'share') shareCodeModal(`Share “${c.name}”`, await encodeCourse(c, hs));
@@ -271,13 +279,12 @@ async function courseActions(c, hs, playMode) {
   else if (v === 'del') { if (await confirmDialog('Delete course?', 'Your holes stay in your collection.', 'Delete', true)) { await db.del('courses', c.id); showCourses(); } }
 }
 async function courseCards(c, hs) {
-  const rounds = (await db.all('rounds')).filter((r) => r.courseId === c.id).sort((a, b) => b.updated - a.updated);
+  const rounds = (await db.all('rounds')).filter((r) => r.courseId === c.id && r.scores.some(Boolean)).sort((a, b) => b.updated - a.updated);
   const body = h('div', { class: 'round-list' });
   if (!rounds.length) body.append(h('p', { class: 'note' }, 'No rounds yet.'));
   for (const r of rounds) {
-    const sc = r.scores.filter(Boolean);
-    const tot = sc.reduce((a, s) => a + s.strokes, 0), tp = sc.reduce((a, s) => a + s.strokes - s.par, 0);
-    body.append(h('div', { class: 'round-row' }, h('b', {}, new Date(r.startedAt).toLocaleDateString()), h('span', {}, `${tot} (${tp === 0 ? 'E' : tp > 0 ? '+' + tp : tp})${r.complete ? '' : ' · in progress'}`),
+    const sc = r.scores.filter(Boolean), tot = roundTotals(r);
+    body.append(h('div', { class: 'round-row' }, h('b', {}, new Date(r.startedAt).toLocaleDateString()), h('span', {}, `${tot.strokes} (${parText(tot.toPar)})${playedOut(r) ? '' : r.complete ? ' · cut short' : ' · in progress'}`),
       h('div', { class: 'mini-scores' }, sc.map((s) => h('i', { class: `d${Math.max(-2, Math.min(2, s.strokes - s.par))}` }, s.strokes)))));
   }
   modal({ title: `${c.name} · Scorecards`, body, cls: 'sheet', actions: [{ label: 'Close', value: 1, cls: 'primary' }] });
@@ -317,6 +324,7 @@ async function courseBuilder(course) {
   showCourses();
 }
 async function startRound(course, hs) {
+  if (!hs.length) { toast(NO_HOLES, 3500); return; }
   const round = { id: uid(), courseId: course.id, courseName: course.name, holeIds: hs.map((x) => x.id), scores: [], startedAt: Date.now(), updated: Date.now(), complete: false };
   if (course.id !== 'random') await db.put('rounds', round);
   app.play(hs, { round: course.id === 'random' ? { ...round, courseId: null } : round });
@@ -332,7 +340,7 @@ async function resumeRound(r) {
 // Stats ---------------------------------------------------------------------------------
 export async function showStats() {
   const plays = (await db.all('plays')).sort((a, b) => b.date - a.date);
-  const rounds = (await db.all('rounds')).filter((r) => r.complete);
+  const rounds = (await db.all('rounds')).filter(playedOut);
   const u = units();
   const n = plays.length;
   const cnt = (f) => plays.filter(f).length;
@@ -360,12 +368,17 @@ export async function showStats() {
 // Settings -------------------------------------------------------------------------------
 export async function showSettings() {
   const s = getSettings();
-  const set = async (patch) => { await saveSettings(patch); applyVolumes(); };
+  const set = async (patch) => {
+    const late = !settingsKnown(); // the stored settings come in with this save, so show them
+    await saveSettings(patch); applyVolumes();
+    if (late) showSettings();
+  };
   const info = await storageInfo();
   const swatches = (key, colors) => h('div', { class: 'swatches' }, colors.map((c) => h('button', { class: `sw ${getSettings().golfer[key] === c ? 'on' : ''}`, style: { background: c }, onclick: (e) => { const g = { ...getSettings().golfer, [key]: c }; set({ golfer: g }); e.currentTarget.parentElement.querySelectorAll('.sw').forEach((x) => x.classList.remove('on')); e.currentTarget.classList.add('on'); } })));
   const fileIn = h('input', { type: 'file', accept: 'application/json,.json', style: { display: 'none' }, onchange: async () => {
     const f = fileIn.files[0]; if (!f) return;
-    try { await importAll(JSON.parse(await f.text()), true); toast('Backup restored'); showSettings(); } catch (e) { toast(e.message || 'Import failed'); }
+    fileIn.value = ''; // so the same file can be picked again
+    try { await restoreBackup(await f.text()); } catch (e) { toast(e.message || 'Import failed'); }
   } });
   screen('lib settings', header('Settings', () => showHome()),
     h('div', { class: 'scr-body' },
@@ -401,6 +414,23 @@ export async function showSettings() {
         btn('Reset settings', async () => { await saveSettings({ ...DEFAULT_SETTINGS }); applyVolumes(); toast('Settings reset'); showSettings(); }, 'ghost sm'),
         btn('Erase all data', async () => { if (await confirmDialog('Erase everything?', 'This permanently deletes every hole, course and score on this device. Export a backup first if you want to keep them.', 'Erase', true)) { for (const st of ['holes', 'courses', 'plays', 'rounds']) await db.clear(st); disposeHomeBg(); toast('All data erased'); showHome(); } }, 'danger sm')),
       h('p', { class: 'ver' }, 'Linksmith · v1.0')));
+}
+async function restoreBackup(text) {
+  const data = readBackup(text);
+  const newer = await newerThanBackup(data);
+  let choice = 'keep';
+  if (newer.length) {
+    const names = newer.slice(0, 3).map((o) => `“${o.name}”`).join(', ') + (newer.length > 3 ? ` and ${newer.length - 3} more` : '');
+    choice = await modal({
+      title: 'You have newer versions',
+      body: h('p', {}, `${names} changed on this device after this backup was made. Which should stay? Everything else in the backup is restored either way.`),
+      actions: [{ label: 'Keep newer', value: 'keep', cls: 'primary' }, { label: 'Use backup', value: 'backup', cls: 'danger' }, { label: 'Cancel', value: null, cls: 'ghost' }],
+    });
+    if (!choice) return;
+  }
+  await importAll(data, choice === 'backup');
+  toast(newer.length && choice === 'keep' ? 'Backup restored. Your newer versions were kept.' : 'Backup restored', 3500);
+  showSettings();
 }
 async function doExport() {
   const data = await exportAll();

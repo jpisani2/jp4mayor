@@ -19,7 +19,7 @@ The home-screen app has its **own storage**, separate from Safari. Everything yo
 
 ## Updating the game
 
-Upload the changed files to the same repository. The app checks the network first, so the next launch picks up the new version, and your saved data is not touched. If you change `sw.js`, also change `VERSION` at the top of the file.
+Upload the changed files to the same repository. The app checks the network first, so the next launch picks up the new version, and your saved data is not touched. If the signal is too weak to load in a few seconds, it opens the copy saved on your phone instead and picks up the new version another time. If you change `sw.js`, also change `VERSION` at the top of the file.
 
 ## How the code is organized
 

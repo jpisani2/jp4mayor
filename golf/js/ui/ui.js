@@ -28,6 +28,17 @@ export function toast(msg, ms = 2200) {
   setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, ms);
 }
 
+// Say so when something couldn't be stored or read. One problem often trips several calls at
+// once, so the same message isn't repeated while it is still showing.
+const told = new Map();
+export function storageToast(e) {
+  console.warn(e, e?.cause);
+  const msg = e?.message || 'Something went wrong with storage', now = Date.now();
+  if (now - (told.get(msg) || 0) < 5000) return;
+  told.set(msg, now);
+  toast(msg, 5000);
+}
+
 export function modal({ title, body, actions = [], cls = '', dismiss = true }) {
   return new Promise((resolve) => {
     const close = (v) => { wrap.classList.remove('show'); setTimeout(() => wrap.remove(), 250); resolve(v); };
@@ -35,7 +46,7 @@ export function modal({ title, body, actions = [], cls = '', dismiss = true }) {
       h('div', { class: 'modal' },
         title ? h('div', { class: 'modal-title' }, title) : null,
         h('div', { class: 'modal-body' }, body),
-        actions.length ? h('div', { class: 'modal-actions' }, actions.map((a) => btn(a.label, () => close(a.value ?? a.label), a.cls || ''))) : null));
+        actions.length ? h('div', { class: 'modal-actions' }, actions.map((a) => btn(a.label, () => close(a.value === undefined ? a.label : a.value), a.cls || ''))) : null));
     document.body.append(wrap);
     setTimeout(() => wrap.classList.add('show'), 16);
     wrap._close = close;

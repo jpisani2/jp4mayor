@@ -40,6 +40,9 @@ export function simulate(world, start, launch, opts = {}) {
   let t = 0, nextRec = 0, carry = null, landing = null, apex = start.h, bounces = 0;
   let lastDry = { x: p.x, y: p.y }, state = 'rest';
   const inTree = new Set();
+  const q = { ...p }; // where this step began
+  let held = null; // where it last came up against something on the ground
+  const hit = (c) => { const h = hitObstacle(c, p, q, v, rng, inTree, ev, dt); if (h) Object.assign(q, p); return h; };
   const dt = 1 / 240, maxT = opts.maxT || 40;
   const rec = () => { path.push({ t, x: p.x, y: p.y, h: p.h }); };
   rec();
@@ -48,6 +51,7 @@ export function simulate(world, start, launch, opts = {}) {
 
   while (t < maxT) {
     t += dt;
+    q.x = p.x; q.y = p.y; q.h = p.h;
     if (mode === 'flight') {
       const gnd0 = world.heightAt(p.x, p.y);
       const hAbove = Math.max(0, p.h - gnd0);
@@ -73,8 +77,7 @@ export function simulate(world, start, launch, opts = {}) {
       if (!world.inDomain(p.x, p.y)) { state = 'oob'; ev('oob'); break; }
       if (world.surfAt(p.x, p.y) !== S.WATER) lastDry = { x: p.x, y: p.y };
       // obstacles
-      const near = world.colliders.near(p.x, p.y);
-      for (const c of near) hitObstacle(c, p, v, rng, inTree, ev, dt);
+      for (const c of world.colliders.near(p.x, p.y)) hit(c);
       // flagstick
       if (flagIn) {
         const dxp = p.x - pin.x, dyp = p.y - pin.y, dp = Math.hypot(dxp, dyp);
@@ -137,7 +140,7 @@ export function simulate(world, start, launch, opts = {}) {
       const gx = ROLL_G * n[2] * n[0], gy = ROLL_G * n[2] * n[1], gh = -ROLL_G * (1 - n[2] * n[2]);
       const gmag = Math.hypot(gx, gy, gh);
       const sp = Math.hypot(v.x, v.y, v.h);
-      let decel = P.roll;
+      let decel = s === S.WATER ? 1 : P.roll; // the rim of a pond is a little above the water: the ball runs on down
       if (sp < 0.6 && s !== S.GREEN && s !== S.FRINGE) decel *= 1.6;
       // leftover backspin makes the ball check up after landing
       if (bs > 30) { decel += Math.min(6, bs * R * P.grab * 0.9); bs *= Math.exp(-dt * 3.5); }
@@ -166,7 +169,13 @@ export function simulate(world, start, launch, opts = {}) {
       const wl = world.waterAt(p.x, p.y);
       if (s2 === S.WATER && !Number.isNaN(wl) && wl > gnd + 0.02) { state = 'water'; p.h = wl; ev('splash', { speed: sp }); break; }
       // obstacles at ground level
-      for (const c of world.colliders.near(p.x, p.y)) if (c.solid || c.trunk || c.box) hitObstacle(c, p, v, rng, inTree, ev, dt);
+      let against = false;
+      for (const c of world.colliders.near(p.x, p.y)) if ((c.solid || c.trunk || c.box) && hit(c)) against = true;
+      // on a slope too steep to stop on, a ball leaning on something would tremble there forever
+      if (against) {
+        if (!held || Math.hypot(p.x - held.x, p.y - held.y) > 0.1) held = { x: p.x, y: p.y, t };
+        else if (t - held.t > 1) { state = 'rest'; break; }
+      }
       // cup
       const dxp = p.x - pin.x, dyp = p.y - pin.y, dp = Math.hypot(dxp, dyp);
       const hs = Math.hypot(v.x, v.y);
@@ -192,6 +201,7 @@ export function simulate(world, start, launch, opts = {}) {
   }
   rec();
   if (state === 'rest' && world.isOOB(p.x, p.y)) state = 'oob';
+  if (state === 'rest' && world.surfAt(p.x, p.y) === S.WATER) { state = 'water'; ev('splash', { speed: 0 }); } // it can't be played from there
   const end = { x: p.x, y: p.y, h: p.h, surf: world.surfAt(p.x, p.y) };
   return {
     path, events, end, state, carry: carry ?? Math.hypot(p.x - start.x, p.y - start.y), landing: landing || { x: p.x, y: p.y, surf: end.surf },
@@ -199,10 +209,11 @@ export function simulate(world, start, launch, opts = {}) {
   };
 }
 
-function hitObstacle(c, p, v, rng, inTree, ev, dt) {
+// Moves p (which began this step at q) out of anything solid and turns it back. Returns whether it touched.
+function hitObstacle(c, p, q, v, rng, inTree, ev, dt) {
   const dx = p.x - c.x, dy = p.y - c.y, hr = Math.hypot(dx, dy);
   const z = p.h - c.base;
-  if (z < -0.5) return;
+  if (z < -0.5) return false;
   const bounceCyl = (rad, height, rest, type) => {
     if (hr < rad + R && z < height) {
       const nx = dx / (hr || 1), ny = dy / (hr || 1), vd = v.x * nx + v.y * ny;
@@ -210,31 +221,15 @@ function hitObstacle(c, p, v, rng, inTree, ev, dt) {
         v.x -= (1 + rest) * vd * nx; v.y -= (1 + rest) * vd * ny;
         v.x *= 0.7; v.y *= 0.7; v.h *= 0.7;
         p.x = c.x + nx * (rad + R + 0.01); p.y = c.y + ny * (rad + R + 0.01);
-        ev(type);
+        if (vd < -0.3) ev(type);
       }
       return true;
     }
     return false;
   };
-  if (c.solid && bounceCyl(c.solid[0], c.solid[1], 0.35, c.kind === 'saguaro' || c.kind === 'pricklypear' || c.kind === 'barrel' ? 'cactus' : 'rock')) return;
-  if (c.trunk && bounceCyl(c.trunk[0], c.trunk[1] + (c.canopy ? c.canopy[0] - c.canopy[2] - c.trunk[1] : 0) * 0.5 + 0.01, 0.45, 'trunk')) return;
-  if (c.box) {
-    const cs = Math.cos(-c.r), sn = Math.sin(-c.r);
-    const lx = dx * cs - dy * sn, ly = dx * sn + dy * cs;
-    const [bx, bh, by] = c.box;
-    if (Math.abs(lx) < bx + R && Math.abs(ly) < by + R && z < bh) {
-      // push out along smallest axis
-      const px = bx + R - Math.abs(lx), py = by + R - Math.abs(ly), ph = bh - z;
-      const lvx = v.x * cs - v.y * sn, lvy = v.x * sn + v.y * cs;
-      let nlx = lvx, nly = lvy;
-      if (ph < px && ph < py && v.h < 0) { p.h = c.base + bh + R; v.h = -v.h * 0.3; }
-      else if (px < py) nlx = -lvx * 0.35; else nly = -lvy * 0.35;
-      const ic = Math.cos(c.r), is = Math.sin(c.r);
-      v.x = nlx * ic - nly * is; v.y = nlx * is + nly * ic;
-      ev('trunk');
-    }
-    return;
-  }
+  if (c.solid && bounceCyl(c.solid[0], c.solid[1], 0.35, c.kind === 'saguaro' || c.kind === 'pricklypear' || c.kind === 'barrel' ? 'cactus' : 'rock')) return true;
+  if (c.trunk && bounceCyl(c.trunk[0], c.trunk[1] + (c.canopy ? c.canopy[0] - c.canopy[2] - c.trunk[1] : 0) * 0.5 + 0.01, 0.45, 'trunk')) return true;
+  if (c.box) return hitBox(c, p, q, v, ev);
   if (c.canopy) {
     const [cy, rad, hh, dens] = c.canopy;
     const qd = (hr / rad) ** 2 + ((z - cy) / hh) ** 2;
@@ -253,6 +248,41 @@ function hitObstacle(c, p, v, rng, inTree, ev, dt) {
       v.x = v.x * damp + (rng() - 0.5) * sp * 0.5 * dt; v.y = v.y * damp + (rng() - 0.5) * sp * 0.5 * dt; v.h = v.h * damp + (rng() - 0.6) * sp * 0.4 * dt;
     }
   }
+  return false;
+}
+// Walls, benches, carts... The whole step is checked, not just its end: a fast ball covers more ground
+// in one step than a fence is thick.
+function hitBox(c, p, q, v, ev) {
+  const cs = Math.cos(c.r), sn = Math.sin(c.r), GAP = 0.002; // small, so settling on top makes no sound
+  const local = (o) => [(o.x - c.x) * cs + (o.y - c.y) * sn, (o.y - c.y) * cs - (o.x - c.x) * sn, o.h - c.base];
+  const a = local(q), b = local(p), half = [c.box[0] + R, c.box[2] + R, c.box[1] + R]; // the last is the top
+  let t0 = 0, t1 = 1, k = -1, side = 1; // k, side: the face it comes in through
+  for (let i = 0; i < 3; i++) {
+    const d = b[i] - a[i], low = i < 2 ? -half[i] : -Infinity;
+    if (Math.abs(d) < 1e-9) { if (a[i] <= low || a[i] >= half[i]) return false; continue; }
+    const tl = (low - a[i]) / d, th = (half[i] - a[i]) / d;
+    if (Math.min(tl, th) > t0) { t0 = Math.min(tl, th); k = i; side = th < tl ? 1 : -1; }
+    t1 = Math.min(t1, Math.max(tl, th));
+  }
+  if (t0 >= t1) return false;
+  const depth = (i) => half[i] - (i < 2 ? Math.abs(b[i]) : b[i]);
+  if (k < 0) { // it was already inside: out through the nearest face
+    k = [0, 1, 2].reduce((m, i) => (depth(i) < depth(m) ? i : m));
+    side = k < 2 && b[k] < 0 ? -1 : 1;
+  } else for (let i = 0; i < 3; i++) b[i] = a[i] + (b[i] - a[i]) * t0;
+  b[k] = side * (half[k] + GAP);
+  const u = [v.x * cs + v.y * sn, v.y * cs - v.x * sn, v.h], into = -u[k] * side;
+  if (into > 0) {
+    u[k] = side * into * 0.35;
+    if (into > 0.3) { for (let i = 0; i < 3; i++) if (i !== k) u[i] *= 0.7; ev('trunk'); }
+  }
+  if (k === 2 && Math.hypot(u[0], u[1]) < 0.8) { // nothing stays up there: it runs off the nearest edge
+    const e = depth(0) < depth(1) ? 0 : 1;
+    u[e] = b[e] < 0 ? -0.8 : 0.8;
+  }
+  p.x = c.x + b[0] * cs - b[1] * sn; p.y = c.y + b[0] * sn + b[1] * cs; p.h = c.base + b[2];
+  v.x = u[0] * cs - u[1] * sn; v.y = u[0] * sn + u[1] * cs; v.h = u[2];
+  return true;
 }
 
 // Club calibration --------------------------------------------------------------------
@@ -283,10 +313,21 @@ export function calibrate(powerScale = 1) {
 }
 
 // Turns swing input into launch conditions -----------------------------------------------
-export const PUTT_RANGES = [3, 5, 8, 12, 18, 25, 35, 50];
+export const PUTT_RANGES = [3, 5, 8, 12, 18, 25, 35, 50, 70, 100];
 export function puttRange(dist) {
   for (const r of PUTT_RANGES) if (r >= dist * 1.25) return r;
   return PUTT_RANGES[PUTT_RANGES.length - 1];
+}
+// How long a putt is on the flat that takes the same pace. Climbing costs speed, and so does a ridge on
+// the way even if the cup is no higher than the ball. Never less than the real distance.
+export function puttPlays(world, ball, decel) {
+  const pin = world.pin, d = Math.hypot(pin.x - ball.x, pin.y - ball.y), h0 = world.heightAt(ball.x, ball.y);
+  let plays = d;
+  for (let i = 1; i <= 16; i++) {
+    const k = i / 16, rise = world.heightAt(ball.x + (pin.x - ball.x) * k, ball.y + (pin.y - ball.y) * k) - h0;
+    plays = Math.max(plays, d * k + rise * ROLL_G / decel);
+  }
+  return plays;
 }
 export function lieFactor(club, lie, nearGreen) {
   const L = SURF[lie] || SURF[S.ROUGH];

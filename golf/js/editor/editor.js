@@ -1,7 +1,7 @@
 // Hole designer: top-down touch editor with quick stamps and deep per-object tuning.
 import { SHAPES, SHAPE_ORDER, CLIMATES, OBJ, OBJ_CATS, TIMES, WIND_MODES, TEE_SETS, SAND_COLORS, WATER_COLORS, PATH_MATERIALS } from '../core/data.js';
 import {
-  shapePoly, makeShape, makeFeature, makeObject, FEATURES, holeTees, holePar, suggestPar, generateHole, teeSpot, routeLength, normalizeHole,
+  shapePoly, makeShape, makeFeature, makeObject, FEATURES, holeTees, holePar, suggestPar, generateHole, teeSpot, routeLength, normalizeHole, cupSpot,
 } from '../core/hole.js';
 import { compileHole } from '../core/compile.js';
 import { paintHole, tone } from '../core/painter.js';
@@ -9,7 +9,7 @@ import { pointInPoly, distToPolyline, simplify, polyCentroid, polyArea, clamp, M
 import { db, getSettings } from '../core/store.js';
 import { sfx } from '../core/audio.js';
 import { haptic } from '../core/haptics.js';
-import { h, icon, btn, slider, segmented, toggle, select, toast, confirmDialog, promptDialog, modal } from '../ui/ui.js';
+import { h, icon, btn, slider, segmented, toggle, select, toast, storageToast, confirmDialog, promptDialog, modal } from '../ui/ui.js';
 
 const AREA_TYPES = Object.keys(SHAPES).filter((k) => SHAPES[k].kind === 'area');
 const TREE_COLORS = {
@@ -37,12 +37,12 @@ export class Editor {
     this.small = matchMedia('(max-width: 759px), (max-height: 500px)'); // phones: settings open as a slim bar
     this.sheetPart = {}; // last setting used, per kind of item
     this.sheetFull = !this.small.matches;
+    this.save = debounce(() => this.persist(), 500);
+    this.recomputeDeb = debounce(() => this.recompute(), 250);
     this.buildDom();
     this.fit();
     this.recompute();
     this.loop();
-    this.save = debounce(() => this.persist(), 500);
-    this.recomputeDeb = debounce(() => this.recompute(), 250);
   }
 
   // ----------------------------------------------------------------- DOM
@@ -88,7 +88,8 @@ export class Editor {
     const tees = holeTees(this.hole);
     const len = tees.length ? tees[0].len : 0;
     this.root.querySelector('.ed-name').textContent = this.hole.name;
-    this.root.querySelector('.ed-meta').textContent = `Par ${holePar(this.hole)} · ${u === 'm' ? Math.round(len) + ' m' : Math.round(len * M2YD) + ' yds'} · ${CLIMATES[this.hole.climate].name}${this.hole.status === 'saved' ? ' · ★' : ''}`;
+    this.root.querySelector('.ed-meta').classList.toggle('warn', !!this.unsaved);
+    this.root.querySelector('.ed-meta').textContent = this.unsaved ? 'Not saved yet' : `Par ${holePar(this.hole)} · ${u === 'm' ? Math.round(len) + ' m' : Math.round(len * M2YD) + ' yds'} · ${CLIMATES[this.hole.climate].name}${this.hole.status === 'saved' ? ' · ★' : ''}`;
     this.root.querySelector('.ed-undo').disabled = !this.undoStack.length;
     this.root.querySelector('.ed-redo').disabled = !this.redoStack.length;
   }
@@ -510,6 +511,7 @@ export class Editor {
 
   // ----------------------------------------------------------------- hit testing
   findShape(id) { return this.hole.shapes.find((s) => s.id === id); }
+  cupOn(sh) { return sh.type === 'green' && pointInPoly(this.hole.pin.x, this.hole.pin.y, shapePoly(sh)); }
   featureHandles(f) {
     const c = Math.cos(f.rot || 0), s = Math.sin(f.rot || 0);
     const rotD = f.ry + 28 / this.scale;
@@ -680,9 +682,10 @@ export class Editor {
       case 'feature': hit.f.x += dx; hit.f.y += dy; if (this.sel?.id !== hit.f.id) this.select({ kind: 'feature', id: hit.f.id }); this.recomputeDeb(); break;
       case 'shape':
         if (this.sel?.id !== hit.shape.id) this.select({ kind: 'shape', id: hit.shape.id });
+        dr.cup ??= this.cupOn(hit.shape);
         for (const q of hit.shape.pts) { q[0] += dx; q[1] += dy; }
         if (hit.shape.props.sx != null) { hit.shape.props.sx += dx; hit.shape.props.sy += dy; }
-        if (hit.shape.type === 'green' && pointInPoly(this.hole.pin.x - dx, this.hole.pin.y - dy, shapePoly(hit.shape))) { /* keep pin with green */ }
+        if (dr.cup) { this.hole.pin.x += dx; this.hole.pin.y += dy; }
         break;
       default: break;
     }
@@ -693,11 +696,16 @@ export class Editor {
     this.pointers.delete(e.pointerId);
     if (this.pinch) { if (this.pointers.size < 2) this.pinch = null; this.drag = null; return; }
     const dr = this.drag; this.drag = null;
-    if (!dr || cancelled) return;
+    if (!dr) return;
+    if (this.pending?.kind === 'brush' || this.pending?.kind === 'erase') { this.pending = null; this.commit(); this.dirty = true; return; }
+    if (cancelled) { // interrupted, by a call or a swipe home: keep what was already moved, drop a half-drawn outline
+      if (this.pending?.kind === 'lasso') this.pending = null;
+      if (dr.committed) { this.commit(); this.refreshSheet(); }
+      this.dirty = true; return;
+    }
     this.tapAt = dr.last;
     const [wx, wy] = this.s2w(...dr.last);
     const mode = this.tool.mode;
-    if (this.pending?.kind === 'brush' || this.pending?.kind === 'erase') { this.pending = null; this.commit(); this.dirty = true; return; }
     if (dr.committed && dr.moved) { this.commit(); if (dr.hit?.kind === 'shape' || dr.hit?.kind === 'point') this.refreshSheet(); return; }
     if (!dr.moved) {
       // tap
@@ -724,12 +732,16 @@ export class Editor {
     if (mode === 'place' && this.pending?.kind === 'lasso') {
       const pts = this.pending.pts; this.pending = null;
       const area = SHAPES[this.tool.key].kind === 'area';
-      const eps = Math.max(0.6, 4 / this.scale);
+      let eps = Math.max(0.6, 4 / this.scale);
       let simp = simplify(pts, eps);
       if (area) {
         if (simp.length > 2 && Math.hypot(simp[0][0] - simp[simp.length - 1][0], simp[0][1] - simp[simp.length - 1][1]) < eps * 3) simp.pop();
         if (simp.length < 3 || polyArea(simp) < 2) { this.placeAt(...pts[0]); return; }
-        while (simp.length > 40) simp = simplify(simp, eps *= 1.5);
+        while (simp.length > 40) { // few enough points to edit by hand
+          const fewer = simplify(simp, eps *= 1.5);
+          if (fewer.length < 3) break;
+          simp = fewer;
+        }
       } else if (simp.length < 2) return;
       this.pushUndo();
       const sh = makeShape(this.tool.key, 0, 0, { pts: simp.map((q) => [q[0], q[1]]) });
@@ -864,10 +876,30 @@ export class Editor {
     this.afterHistory();
   }
   afterHistory() {
+    this.hole.updated = Date.now(); // stepping back is still the latest work
     if (this.sel && !this.selectedItem()) this.select(null); else this.refreshSheet();
+    // open settings belong to the hole object they were opened on: open them again on this one, as they were
+    if (this.holeSheetOpen) {
+      const full = this.sheetFull, top = this.sheet.scrollTop;
+      this.openHoleSheet(); this.setSheetFull(full); this.sheet.scrollTop = top;
+    } else if (this.sel?.kind === 'route' && this.sheetKey === 'route' && this.sheet.classList.contains('show')) { this.sel.point = null; this.openRouteSheet(); }
     this.save(); this.recompute(); this.updateTop(); this.dirty = true;
   }
-  async persist() { try { await db.put('holes', this.hole); } catch (e) { console.warn(e); } }
+  // Returns whether the hole is stored. If it isn't, the title bar says so and it keeps trying.
+  async persist() {
+    if (this.dead) return true;
+    clearTimeout(this.retry);
+    const was = this.unsaved;
+    try { await db.put('holes', this.hole); this.unsaved = false; } catch (e) {
+      this.unsaved = true;
+      if (!was) storageToast(e);
+      clearTimeout(this.retry);
+      this.retry = setTimeout(() => this.persist(), 5000);
+    }
+    if (was && !this.unsaved) toast('Saved');
+    if (!!was !== this.unsaved && !this.dead) this.updateTop();
+    return !this.unsaved;
+  }
 
   // ----------------------------------------------------------------- selection & inspector
   selectedItem() {
@@ -957,7 +989,14 @@ export class Editor {
     return h('div', { class: 'sh-actions' }, ...extra, btn(`${icon('copy').outerHTML}<span>Duplicate</span>`, onDup, 'ghost sm'), btn(`${icon('trash').outerHTML}<span>Delete</span>`, onDel, 'danger sm'));
   }
   transformRow(sh) {
-    const xf = (fn) => () => { this.pushUndo(); const c = polyCentroid(sh.pts); sh.pts = sh.pts.map((p) => fn(p, c)); if (sh.props.sx != null) { const q = fn([sh.props.sx, sh.props.sy], c); sh.props.sx = q[0]; sh.props.sy = q[1]; } this.commit(); };
+    const xf = (fn) => () => {
+      this.pushUndo();
+      const c = polyCentroid(sh.pts), pin = this.hole.pin, cup = this.cupOn(sh);
+      sh.pts = sh.pts.map((p) => fn(p, c));
+      if (sh.props.sx != null) { const q = fn([sh.props.sx, sh.props.sy], c); sh.props.sx = q[0]; sh.props.sy = q[1]; }
+      if (cup) [pin.x, pin.y] = fn([pin.x, pin.y], c);
+      this.commit();
+    };
     const rot = (a) => xf((p, c) => { const dx = p[0] - c[0], dy = p[1] - c[1], co = Math.cos(a), si = Math.sin(a); return [c[0] + dx * co - dy * si, c[1] + dx * si + dy * co]; });
     const scl = (k) => xf((p, c) => [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k]);
     const stretch = (kx) => xf((p, c) => { const a = this.holeAxis(); const dx = p[0] - c[0], dy = p[1] - c[1]; const u = dx * Math.cos(a) - dy * Math.sin(a), v = dx * Math.sin(a) + dy * Math.cos(a); const u2 = u * kx; return [c[0] + u2 * Math.cos(a) + v * Math.sin(a), c[1] - u2 * Math.sin(a) + v * Math.cos(a)]; });
@@ -983,13 +1022,26 @@ export class Editor {
         add('Direction', dialRow('Slope direction (downhill)', P.slopeDir, ch((v) => { P.slopeDir = v; })));
         add('Slope', slider({ label: 'Slope', min: 0, max: 5, step: 0.1, value: P.slope, unit: '%', onInput: ch((v) => { P.slope = v; }) }));
         add('Undulation', slider({ label: 'Undulation', min: 0, max: 1.5, step: 0.05, value: P.undulation, fmt: (v) => (v < 0.2 ? 'Flat' : v < 0.6 ? 'Gentle' : v < 1 ? 'Rolling' : 'Wild'), onInput: ch((v) => { P.undulation = v; }) }));
-        add('Tiers', h('div', { class: 'row' }, h('span', {}, 'Tiers'), segmented([[0, 'None'], [1, 'Two-tier'], [2, 'Three-tier']], P.tiers, ch((v) => { P.tiers = v; }))));
+        add('Tiers', h('div', { class: 'row' }, h('span', {}, 'Tiers'), segmented([[0, 'None'], [1, 'Two-tier'], [2, 'Three-tier']], P.tiers, ch((v) => {
+          P.tiers = v;
+          if (this.cupOn(sh)) this.hole.pin = cupSpot(sh, this.hole.pin.x, this.hole.pin.y); // not on the new step
+        }))));
         add('Tier height', slider({ label: 'Tier step height', min: 0.2, max: 1.5, step: 0.05, value: P.tierH, unit: ' m', onInput: ch((v) => { P.tierH = v; }) }));
         add('Elevation', slider({ label: 'Elevation', min: -2, max: 3, step: 0.1, value: P.elevation, fmt: (v) => (v > 0.15 ? `Raised ${v.toFixed(1)}m` : v < -0.15 ? `Sunken ${(-v).toFixed(1)}m` : 'At grade'), onInput: ch((v) => { P.elevation = v; }) }));
         add('Speed', slider({ label: 'Green speed (Stimp)', min: 7, max: 14, step: 0.5, value: P.stimp, fmt: (v) => `${v} ${v < 9 ? '· slow' : v < 11 ? '· medium' : v < 12.5 ? '· fast' : '· lightning'}`, onInput: ch((v) => { P.stimp = v; }, false) }));
         add('Firmness', h('div', { class: 'row' }, h('span', {}, 'Firmness'), segmented([[0, 'Soft'], [1, 'Medium'], [2, 'Firm']], P.firmness, ch((v) => { P.firmness = v; }, false))));
         add('Fringe', slider({ label: 'Fringe width', min: 0, max: 3, step: 0.1, value: P.fringe, unit: ' m', onInput: ch((v) => { P.fringe = v; }, false) }));
-        add('Pin', btn('Random pin position', () => { this.pushUndo(); const poly = shapePoly(sh); const c = polyCentroid(poly); for (let i = 0; i < 40; i++) { const x = c[0] + (Math.random() - 0.5) * 20, y = c[1] + (Math.random() - 0.5) * 20; if (pointInPoly(x, y, poly) && distToPolyline(x, y, poly, true) > 3) { this.hole.pin = { x, y }; break; } } this.commit(); }, 'ghost sm'));
+        add('Pin', btn('Random pin position', () => {
+          this.pushUndo();
+          const poly = shapePoly(sh);
+          let p = polyCentroid(poly);
+          for (let i = 0; i < 40; i++) {
+            const [x, y] = [p[0] + (Math.random() - 0.5) * 20, p[1] + (Math.random() - 0.5) * 20];
+            if (pointInPoly(x, y, poly) && distToPolyline(x, y, poly, true) > 3) { p = [x, y]; break; }
+          }
+          this.hole.pin = cupSpot(sh, ...p);
+          this.commit();
+        }, 'ghost sm'));
         break;
       case 'tee':
         add('Markers', h('div', { class: 'row' }, h('span', {}, 'Tee markers'), segmented(Object.entries(TEE_SETS).map(([k, v]) => [k, v.label]), P.set, ch((v) => { P.set = v; }, false))));
@@ -1040,7 +1092,13 @@ export class Editor {
     const u = this.settings.units;
     const info = !line ? `${u === 'm' ? Math.round(area) + ' m²' : Math.round(area * 10.764).toLocaleString() + ' sq ft'}` : '';
     const dup = () => { this.pushUndo(); const c = deepClone(sh); c.id = uid(); c.pts = c.pts.map((p) => [p[0] + 8, p[1] + 8]); if (c.props.sx != null) { c.props.sx += 8; c.props.sy += 8; } this.hole.shapes.push(c); this.commit(); this.select({ kind: 'shape', id: c.id }); };
-    const del = () => { if (sh.type === 'tee' && this.hole.shapes.filter((s) => s.type === 'tee').length <= 1) { toast('A hole needs at least one tee box'); return; } this.pushUndo(); this.hole.shapes = this.hole.shapes.filter((s) => s !== sh); this.commit(); this.select(null); };
+    const del = () => {
+      const other = this.hole.shapes.find((s) => s !== sh && s.type === sh.type);
+      if (!other && (sh.type === 'tee' || sh.type === 'green')) { toast(`A hole needs at least one ${sh.type === 'tee' ? 'tee box' : 'green'}`); return; }
+      this.pushUndo();
+      if (this.cupOn(sh)) this.hole.pin = cupSpot(other, ...polyCentroid(shapePoly(other))); // the cup goes to the green that is left
+      this.hole.shapes = this.hole.shapes.filter((s) => s !== sh); this.commit(); this.select(null);
+    };
     this.sheetFrame(`${def.label}${info ? ` · ${info}` : ''}`, { key: sh.type, dup, del },
       part('Resize', this.transformRow(sh)), kids, part('Points', pointTools), part('', this.actionsRow(dup, del)));
   }
@@ -1147,20 +1205,31 @@ export class Editor {
     if (!tees.length) { toast('Add a tee box first'); return false; }
     const onGreen = this.hole.shapes.some((s) => s.type === 'green' && pointInPoly(this.hole.pin.x, this.hole.pin.y, shapePoly(s)));
     if (!onGreen) { toast('Place the pin on a green'); return false; }
+    const { width, length, decor, pin } = this.hole, past = decor.oobEdge ? 0 : 50; // with no boundary, play can go on a little way
+    if ([[pin.x, pin.y], ...tees.map(teeSpot)].some(([x, y]) => Math.abs(x) > width / 2 + past || y < -45 - past || y > length + past)) {
+      toast('A tee or the pin is outside the property. Make the property bigger in Hole Settings, or move it back in.', 4500); return false;
+    }
     return true;
   }
   async play() {
-    if (!this.validate()) return;
-    await this.persist();
+    if (!this.validate() || !await this.canLeave('Play anyway')) return;
     this.destroy();
     this.onPlay?.(this.hole);
   }
   async exit() {
-    await this.persist();
+    if (!await this.canLeave('Leave anyway')) return;
     this.destroy();
     this.onExit?.(this.hole);
   }
-  destroy() { this.dead = true; window.removeEventListener('resize', this.onResize); this.root.remove(); }
+  // Saves first. If that fails, the player decides whether to go on without the latest changes.
+  async canLeave(label) {
+    if (this.leaving) return false;
+    this.leaving = true;
+    const ok = await this.persist() || await confirmDialog('Hole not saved', `The latest changes to “${this.hole.name}” couldn’t be stored and may be lost if you go on. Cancel to stay here while the game keeps trying.`, label, true);
+    this.leaving = false;
+    return ok;
+  }
+  destroy() { this.dead = true; clearTimeout(this.retry); window.removeEventListener('resize', this.onResize); this.root.remove(); }
 }
 
 // helpers ---------------------------------------------------------------------------------

@@ -255,24 +255,32 @@ export function buildScene(world, opts = {}) {
   const haze = toneMapped(env.horizon, exposure);
   scene.fog = new THREE.Fog(haze, 90, 4300 / (time.haze || 1));
   scene.background = haze;
-  const clouds = bakeClouds(engine.renderer, C.clouds, sunDir);
-  disposables.push(clouds);
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(5000, 32, 16), skyMaterial(env, clouds.texture, shared.time));
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(5000, 32, 16), skyMaterial(env, null, shared.time));
   sky.renderOrder = -10; sky.frustumCulled = false;
   scene.add(sky); disposables.push(sky.geometry, sky.material);
 
   // Image-based lighting: prefilter the sky into an environment map so every surface gets
   // soft, directional sky light and subtle reflections.
-  const pmrem = new THREE.PMREMGenerator(engine.renderer);
   const envScene = new THREE.Scene();
-  const envSky = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), skyMaterial({ ...env, groundHaze: new THREE.Color(C.sky.ground).multiplyScalar(0.55) }, clouds.texture, shared.time));
+  const envSky = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), skyMaterial({ ...env, groundHaze: new THREE.Color(C.sky.ground).multiplyScalar(0.55) }, null, shared.time));
   envScene.add(envSky);
-  const envRT = pmrem.fromScene(envScene, 0.02, 0.1, 200);
-  pmrem.dispose();
-  scene.environment = envRT.texture;
   scene.environmentIntensity = time.elev < 10 ? 1.05 : lowSun ? 0.85 : 0.62;
   engine.renderer.toneMappingExposure = exposure;
-  disposables.push(envRT, envSky.geometry, envSky.material);
+  // Both are drawn straight into graphics memory with no other copy, so when a phone has taken that
+  // memory back they have to be made again (update() checks), or the course would be left nearly black.
+  let clouds = null, envRT = null, madeIn = -1;
+  function bakeSky() {
+    clouds?.dispose(); envRT?.dispose();
+    madeIn = engine.context;
+    clouds = bakeClouds(engine.renderer, C.clouds, sunDir);
+    sky.material.uniforms.uCl.value = envSky.material.uniforms.uCl.value = clouds.texture;
+    const pmrem = new THREE.PMREMGenerator(engine.renderer);
+    envRT = pmrem.fromScene(envScene, 0.02, 0.1, 200);
+    pmrem.dispose();
+    scene.environment = envRT.texture;
+  }
+  bakeSky();
+  disposables.push({ dispose() { clouds.dispose(); envRT.dispose(); } }, envSky.geometry, envSky.material);
   shared.sunCol.value.copy(env.sunCol);
 
   const hemi = new THREE.HemisphereLight(new THREE.Color(mix(top, '#ffffff', 0.5)), new THREE.Color(C.sky.ground), time.hemi * 0.45 + (lowSun ? 0.3 : 0));
@@ -508,6 +516,7 @@ export function buildScene(world, opts = {}) {
   function setClearing(on, lens) { clearOn = on; clearLens = lens; }
 
   function update(dt, t, camera, focus) {
+    if (madeIn !== engine.context) { bakeSky(); treeShade.redraw(); shadowDirty = true; }
     shared.time.value = t;
     sky.position.copy(camera.position);
     camera.updateMatrixWorld();

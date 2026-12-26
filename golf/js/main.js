@@ -5,7 +5,7 @@ import { initEngine, setView } from './game/engine.js';
 import { PlaySession } from './game/play.js';
 import { Editor } from './editor/editor.js';
 import { initScreens, showHome, showLibrary, importPayload, disposeHomeBg } from './ui/screens.js';
-import { toast } from './ui/ui.js';
+import { toast, storageToast } from './ui/ui.js';
 import { normalizeHole } from './core/hole.js';
 
 const api = {
@@ -18,20 +18,22 @@ const api = {
       onExit: (res) => { if (res.edit) api.edit(res.edit); else showHome(); },
     });
     window.__ff.session = s;
-    s.start().catch((e) => { console.error(e); toast('Something went wrong loading the hole'); showHome(); });
+    s.start().catch((e) => { console.error(e); toast('Something went wrong loading the hole'); s.exit({}); });
   },
   edit(hole) {
     setView(null);
     document.querySelectorAll('.screen').forEach((s) => s.remove());
     window.__ff.editor = new Editor({
       hole,
-      onExit: (h) => { showLibrary(false, h.status === 'saved' ? 'saved' : 'draft'); },
+      onExit: (h) => { showLibrary(false, h.status === 'saved' ? 'saved' : 'draft').catch((e) => { storageToast(e); showHome(); }); },
       onPlay: (h) => api.play([h], {}),
     });
   },
 };
 
 window.__ff = { api, db };
+// Any save or load that fails without its own handling still gets a message
+window.addEventListener('unhandledrejection', (e) => { if (e.reason?.name === 'StorageError') { e.preventDefault(); storageToast(e.reason); } });
 async function boot() {
   await loadSettings();
   initEngine(document.getElementById('gl'));

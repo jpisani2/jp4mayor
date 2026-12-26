@@ -11,10 +11,10 @@ import { renderThumb } from '../core/painter.js';
 import { buildScene, to3 } from './scene.js';
 import { setView, engine } from './engine.js';
 import { loadTextures } from './assets.js';
-import { simulate, calibrate, makeLaunch, puttRange, stimpDecel, lieFactor, BALL_R } from './physics.js';
+import { simulate, calibrate, makeLaunch, puttRange, puttPlays, stimpDecel, lieFactor, BALL_R } from './physics.js';
 import { SwingInput } from './swing.js';
 import { blockersIn, blockage, insideCanopy, clearestView } from './sight.js';
-import { h, icon, modal, btn, confetti, toast } from '../ui/ui.js';
+import { h, icon, modal, btn, confetti, toast, storageToast } from '../ui/ui.js';
 
 const LOAD_LINES = ['Mowing the fairways…', 'Raking the bunkers…', 'Cutting the cup…', 'Rolling the greens…', 'Checking the wind…', 'Planting the trees…'];
 const nextFrame = () => new Promise((r) => setTimeout(r, 50));
@@ -25,6 +25,7 @@ export class PlaySession {
     this.holes = opts.holes;
     this.index = opts.index || 0;
     this.round = opts.round || null;
+    this.waiting = new Map(); // scores not stored yet: id -> [store, record]
     this.settings = getSettings();
     this.cal = calibrate(this.settings.power || 1);
     this.camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.05, 9000);
@@ -33,21 +34,48 @@ export class PlaySession {
     this.lookK = 0; // how tightly the view tracks a ball in flight (0: follow camK)
     this.lensClear = 0;
     this.shake = 0;
+    this.run = 0; // counts hole attempts, so nothing left over from one can touch the next
     this.root = h('div', { class: 'hud' });
     document.getElementById('app').append(this.root);
     this.buildHud();
+    this.onHide = () => { if (document.hidden) this.swing.cancel(); };
+    document.addEventListener('visibilitychange', this.onHide);
   }
 
   // ------------------------------------------------------------------ lifecycle
-  async start() { audioUnlock(); await this.loadHole(this.index); }
+  async start() { audioUnlock(); await this.go(this.index); }
+  // Opens a hole. If that fails, the player can try again or leave rather than be stuck on the loading screen.
+  async go(i) {
+    try { await this.loadHole(i); } catch (e) {
+      console.error(e);
+      setView(null); stopAmbience();
+      const v = await modal({
+        title: 'This hole didn’t load', dismiss: false,
+        body: h('p', {}, `Something went wrong opening ${this.hole ? `“${this.hole.name}”` : 'it'}. Try again, or exit and come back to it later.`),
+        actions: [{ label: 'Try Again', value: 'retry', cls: 'primary' }, { label: 'Exit', value: 'exit', cls: 'ghost' }],
+      });
+      if (v === 'retry') await this.go(i); else this.exit({});
+    }
+  }
+  // Runs fn after a pause in play, unless the player has restarted or left by then. Waits while the menu is open.
+  later(fn, ms) {
+    const run = this.run;
+    setTimeout(() => {
+      if (run !== this.run) return;
+      if (this.paused) this.onResume = fn; else fn();
+    }, ms);
+  }
   async loadHole(i) {
+    const run = ++this.run;
     this.index = i;
     const hole = this.holes[i];
     this.hole = hole;
-    this.state = 'loading';
+    this.state = 'loading'; this.over = false; this.onResume = null;
+    this.swing.setEnabled(false);
     this.showLoading(true);
     await nextFrame();
     await loadTextures(engine.renderer);
+    if (run !== this.run) return;
     if (this.sc) { this.sc.dispose(); this.sc = null; }
     const world = compileHole(hole);
     this.world = world;
@@ -83,6 +111,9 @@ export class PlaySession {
     if (this.settings.intro) this.startIntro(); else this.snapCamera();
   }
   async exit(result) {
+    this.run++; this.state = 'done';
+    document.removeEventListener('visibilitychange', this.onHide);
+    this.swing.setEnabled(false);
     stopAmbience();
     setView(null);
     if (this.sc) this.sc.dispose();
@@ -301,10 +332,8 @@ export class PlaySession {
     const ideal = this.idealPower();
     this.swing.configure({ mode: this.settings.swing, difficulty: this.settings.difficulty, lieAcc: c.putter ? 1 : L.acc, ideal, putt: c.putter });
   }
-  puttRangeM() {
-    const b = this.ball, pin = this.world.pin;
-    return puttRange(Math.hypot(pin.x - b.x, pin.y - b.y));
-  }
+  puttRangeM() { return puttRange(puttPlays(this.world, this.ball, this.greenDecel())); }
+  greenDecel() { return stimpDecel(this.world.greenAt(this.ball.x, this.ball.y)?.stimp ?? 10); }
   idealPower() {
     const c = this.club(), b = this.ball, pin = this.world.pin;
     const d = Math.hypot(pin.x - b.x, pin.y - b.y);
@@ -382,8 +411,7 @@ export class PlaySession {
     const sc = this.sc;
     if (c.putter) {
       const pw = this.previewPower ?? this.idealPower() ?? 0.5;
-      const g = w.greenAt(b.x, b.y);
-      const L = makeLaunch(c, this.cal, { power: pw, acc: 0, lie: b.lie, heading: this.aim.heading, puttRange: this.puttRangeM(), greenDecel: stimpDecel(g ? g.stimp : 10) });
+      const L = makeLaunch(c, this.cal, { power: pw, acc: 0, lie: b.lie, heading: this.aim.heading, puttRange: this.puttRangeM(), greenDecel: this.greenDecel() });
       const r = simulate(w, start, L, { flagIn: false, seed: 3 });
       const frac = diff.puttLine;
       const n = Math.max(2, Math.floor(r.path.length * frac));
@@ -472,7 +500,7 @@ export class PlaySession {
     const w = this.world, b = this.ball;
     const r = routeTo(w, [b.x, b.y]);
     const pin = w.pin;
-    const dir = [pin.x - b.x, pin.y - b.y]; const dl = Math.hypot(...dir); dir[0] /= dl; dir[1] /= dl;
+    const dir = [pin.x - b.x, pin.y - b.y]; const dl = Math.hypot(...dir) || 1; dir[0] /= dl; dir[1] /= dl;
     const pts = [], looks = [];
     const H = (x, y) => w.heightAt(x, y);
     pts.push(to3(b.x - dir[0] * 25, b.y - dir[1] * 25, H(b.x, b.y) + 22));
@@ -520,10 +548,9 @@ export class PlaySession {
   impact() {
     const res = this.swingRes, c = this.club(), b = this.ball, w = this.world;
     const d = Math.hypot(w.pin.x - b.x, w.pin.y - b.y);
-    const g = w.greenAt(b.x, b.y);
     const L = makeLaunch(c, this.cal, {
       power: res.power, acc: res.acc, lie: b.onTee ? S.TEE : b.lie, shot: this.aim.shot, spin: this.aim.spin, heading: this.aim.heading,
-      nearGreen: d < 45, puttRange: this.puttRangeM(), greenDecel: stimpDecel(g ? g.stimp : 10),
+      nearGreen: d < 45, puttRange: this.puttRangeM(), greenDecel: this.greenDecel(),
     });
     const flagIn = b.lie !== S.GREEN;
     const r = simulate(w, { x: b.x, y: b.y, h: b.h }, L, { wind: this.wind, seed: (Math.random() * 1e9) | 0, flagIn });
@@ -667,12 +694,15 @@ export class PlaySession {
     const from = b.onTee ? S.TEE : b.lie;
     const shot = { club: f.club.id, power: +f.res.power.toFixed(2), acc: +f.res.acc.toFixed(2), from, to: r.end.surf, carry: +r.carry.toFixed(1), total: +r.total.toFixed(1), state: r.state };
     this.shots.push(shot);
-    if (this.strokes === 1 && this.par >= 4 && r.state === 'rest') {
-      this.holeStats.fairway = r.end.surf === S.FAIRWAY || r.end.surf === S.FIRSTCUT;
-      this.holeStats.drive = r.total;
+    const lost = r.state === 'water' || r.state === 'oob';
+    if (this.strokes === 1 && this.par >= 4) {
+      // a drive lost to water or out of bounds is a missed fairway; one that goes in is neither hit nor missed
+      if (r.state !== 'holed') this.holeStats.fairway = !lost && (r.end.surf === S.FAIRWAY || r.end.surf === S.FIRSTCUT);
+      if (!lost) this.holeStats.drive = r.total;
     }
+    const inTwoUnder = !lost && this.strokes <= this.par - 2; // early enough for a green in regulation
     let delay = 1500;
-    if (r.state === 'holed') { this.holeOut(); return; }
+    if (r.state === 'holed') { if (inTwoUnder) this.holeStats.gir = true; this.holeOut(); return; }
     if (r.state === 'water') {
       this.strokes++; this.penalties++;
       this.banner('Splash!', 'Penalty stroke · drop at the hazard', 'bad', 2000);
@@ -698,7 +728,7 @@ export class PlaySession {
         delay = 1300;
       } else {
         let main = fmt(r.total);
-        if (s === S.GREEN && this.strokes <= this.par - 2) main = 'On in regulation!';
+        if (s === S.GREEN && inTwoUnder) main = 'On in regulation!';
         else if (s === S.GREEN) main = 'On the green';
         else if (s === S.BUNKER) main = 'In the bunker';
         else if (f.res.perfect && (s === S.FAIRWAY)) main = 'Great shot!';
@@ -706,11 +736,16 @@ export class PlaySession {
       }
     }
     this.lipped = false;
-    if (w.surfAt(b.x, b.y) === S.GREEN && this.strokes <= this.par - 2) this.holeStats.gir = true;
+    if (inTwoUnder && w.surfAt(b.x, b.y) === S.GREEN) this.holeStats.gir = true;
+    const most = Math.max(10, this.par + 6);
+    if (this.strokes >= most) {
+      this.over = true;
+      this.later(() => { this.banner('Picked up', 'Maximum strokes reached', 'bad', 1800); this.strokes = most; this.later(() => this.finishHole(), 1800); }, delay);
+      return;
+    }
     // gimme: tap in anything inside 18 inches (except on Pro)
     if (r.state === 'rest' && this.settings.difficulty !== 'pro' && w.surfAt(b.x, b.y) === S.GREEN && Math.hypot(w.pin.x - b.x, w.pin.y - b.y) < 0.45) {
-      setTimeout(() => {
-        if (this.state !== 'result') return;
+      this.later(() => {
         this.strokes++; this.putts++;
         this.shots.push({ club: 'PT', power: 0, acc: 0, from: S.GREEN, to: S.GREEN, carry: 0, total: 0, state: 'holed', tapin: true });
         sfx.cup(); haptic('success');
@@ -718,25 +753,19 @@ export class PlaySession {
       }, delay);
       return;
     }
-    if (this.strokes >= Math.max(10, this.par + 6)) {
-      setTimeout(() => { this.banner('Picked up', 'Maximum strokes reached', 'bad', 1800); this.strokes = Math.max(10, this.par + 6); setTimeout(() => this.finishHole(), 1800); }, delay);
-      return;
-    }
-    setTimeout(() => { if (this.state === 'result') this.setupShot(); }, delay);
+    this.later(() => this.setupShot(), delay);
   }
+  // Back from the water toward where the shot was played: the first dry, playable spot, or that shot's own spot
   findDrop(pt, origin) {
-    const w = this.world;
-    let x = pt.x, y = pt.y;
-    let dx = origin.x - x, dy = origin.y - y; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-    for (let i = 0; i < 60; i++) {
-      const s = w.surfAt(x, y);
-      if (i > 1 && s !== S.WATER && s !== S.BUNKER && !w.isOOB(x, y) && Number.isNaN(w.waterAt(x, y))) break;
-      x += dx * 1.2; y += dy * 1.2;
+    const w = this.world, d = Math.hypot(origin.x - pt.x, origin.y - pt.y);
+    for (let back = 2.4; back < d; back += 1.2) {
+      const x = lerp(pt.x, origin.x, back / d), y = lerp(pt.y, origin.y, back / d), s = w.surfAt(x, y);
+      if (s !== S.WATER && s !== S.BUNKER && !w.isOOB(x, y) && Number.isNaN(w.waterAt(x, y))) return [x, y];
     }
-    return [x, y];
+    return [origin.x, origin.y];
   }
   holeOut() {
-    this.state = 'holed';
+    this.state = 'holed'; this.over = true;
     const sn = scoreName(this.strokes, this.par);
     const diff = this.strokes - this.par;
     const cls = diff <= -1 ? 'great' : diff === 0 ? 'good' : 'bad';
@@ -746,27 +775,37 @@ export class PlaySession {
     const pin = this.world.pin;
     this.ballPos = { x: pin.x, y: pin.y, h: this.world.pinHeight - 0.05 };
     this.holedT = 0;
-    setTimeout(() => this.finishHole(), 2700);
+    this.later(() => this.finishHole(), 2700);
   }
   async finishHole() {
-    this.state = 'done';
+    this.state = 'done'; this.over = true;
     this.swing.setEnabled(false);
     const rec = {
       id: uid(), holeId: this.hole.id, holeName: this.hole.name, date: Date.now(), par: this.par, strokes: this.strokes, putts: this.putts,
       penalties: this.penalties, fairway: this.holeStats.fairway, gir: this.holeStats.gir, drive: Math.round(this.holeStats.drive),
       shots: this.shots, roundId: this.round?.id || null, courseId: this.round?.courseId || null, climate: this.hole.climate, tee: this.tee.set,
     };
-    try { await db.put('plays', rec); } catch (e) { console.warn(e); }
+    this.waiting.set(rec.id, ['plays', rec]);
     if (this.round) {
       this.round.scores[this.index] = { holeId: this.hole.id, par: this.par, strokes: this.strokes, putts: this.putts, fairway: rec.fairway, gir: rec.gir };
       this.round.complete = this.round.scores.filter(Boolean).length >= this.holes.length;
       this.round.updated = Date.now();
-      try { await db.put('rounds', this.round); } catch (e) { console.warn(e); }
+      this.waiting.set(this.round.id, ['rounds', this.round]);
     }
+    await this.saveScores();
     this.showHoleSummary(rec);
   }
+  // Scores stay in this.waiting until they are stored, so one that fails is sent again with the next.
+  async saveScores() {
+    for (const [id, [store, r]] of this.waiting) {
+      try { await db.put(store, r); this.waiting.delete(id); } catch (e) { console.warn(e, e.cause); this.saveError = e.message; return; } // the summary shows it
+    }
+  }
   async showHoleSummary(rec) {
-    const plays = (await db.all('plays')).filter((p) => p.holeId === this.hole.id);
+    let plays = [];
+    // the summary must always appear, even if past scores can't be read
+    try { plays = (await db.all('plays')).filter((p) => p.holeId === this.hole.id); } catch (e) { console.warn(e, e.cause); }
+    if (!plays.some((p) => p.id === rec.id)) plays.push(rec);
     const best = Math.min(...plays.map((p) => p.strokes));
     const u = this.settings.units;
     const diff = rec.strokes - rec.par;
@@ -780,8 +819,10 @@ export class PlaySession {
         rec.par >= 4 ? stat('Fairway', rec.fairway == null ? '–' : rec.fairway ? '✓' : '✗') : null,
         stat('Green in Reg', rec.gir ? '✓' : '✗'), stat('Putts', rec.putts), rec.drive ? stat('Drive', u === 'm' ? `${rec.drive}m` : `${Math.round(rec.drive * M2YD)}y`) : null,
         stat('Penalties', rec.penalties), stat('Best here', Number.isFinite(best) ? best : rec.strokes), stat('Played', plays.length)),
-      this.round ? this.scorecardTable() : null);
+      this.round ? this.scorecardTable() : null,
+      this.waiting.size ? h('p', { class: 'hs-warn' }, this.saveError) : null);
     const actions = [];
+    if (this.waiting.size) actions.push({ label: 'Try Saving Again', value: 'retry', cls: 'gold' });
     if (this.round && !last) actions.push({ label: `Next Hole ›`, value: 'next', cls: 'primary' });
     if (this.round && last) actions.push({ label: 'Finish Round', value: 'finish', cls: 'primary' });
     if (!this.round) actions.push({ label: 'Play Again', value: 'again', cls: 'primary' });
@@ -789,12 +830,16 @@ export class PlaySession {
     if (!this.round) actions.push({ label: 'Edit Hole', value: 'edit', cls: 'ghost' });
     actions.push({ label: 'Exit', value: 'exit', cls: 'ghost' });
     const v = await modal({ title: null, body, actions, cls: 'sheet', dismiss: false });
-    if (v === 'next') this.loadHole(this.index + 1);
-    else if (v === 'again') this.loadHole(this.index);
-    else if (v === 'save') {
+    if (v === 'next') this.go(this.index + 1);
+    else if (v === 'again') this.go(this.index);
+    else if (v === 'retry') {
+      await this.saveScores();
+      if (!this.waiting.size) toast('Score saved');
+      this.showHoleSummary(rec);
+    } else if (v === 'save') {
+      const was = this.hole.status;
       this.hole.status = 'saved'; this.hole.updated = Date.now();
-      await db.put('holes', this.hole);
-      toast('Added to your collection ★');
+      try { await db.put('holes', this.hole); toast('Added to your collection ★'); } catch (e) { this.hole.status = was; storageToast(e); }
       this.showHoleSummary(rec);
     } else if (v === 'edit') this.exit({ edit: this.hole });
     else if (v === 'finish') this.roundSummary();
@@ -836,18 +881,25 @@ export class PlaySession {
 
   // ------------------------------------------------------------------ pickers & menus
   async pauseMenu() {
-    if (this.state === 'flight' || this.state === 'swing') return;
+    // once the hole is over, its summary is about to open and has its own way out
+    if (this.over || this.paused || ['loading', 'swing', 'flight'].includes(this.state)) return;
+    this.swing.cancel(); // the 3-tap meter would run on behind the menu
+    this.paused = true;
     const s = this.settings;
     const body = h('div', { class: 'pause' },
       h('div', { class: 'row' }, h('span', {}, 'Swing control'), segmentedSmall([['swipe', 'Swipe'], ['meter', '3-Tap Meter']], s.swing, async (v) => { this.settings = await saveSettings({ swing: v }); this.configureSwing(); })),
       h('div', { class: 'row' }, h('span', {}, 'Difficulty'), segmentedSmall([['beginner', 'Beginner'], ['amateur', 'Amateur'], ['pro', 'Pro']], s.difficulty, async (v) => { this.settings = await saveSettings({ difficulty: v }); this.configureSwing(); this.previewDirty = true; })),
       this.round ? this.scorecardTable() : null);
     const v = await modal({ title: 'Paused', body, actions: [{ label: 'Resume', value: 'resume', cls: 'primary' }, { label: 'Restart Hole', value: 'restart', cls: 'ghost' }, { label: 'Quit', value: 'quit', cls: 'danger' }], cls: 'sheet' });
-    if (v === 'restart') this.loadHole(this.index);
+    const next = this.onResume;
+    this.paused = false; this.onResume = null;
+    if (v === 'restart') this.go(this.index);
     else if (v === 'quit') this.exit({});
+    else next?.();
   }
   async clubPicker() {
     if (this.state !== 'aim') return;
+    this.swing.cancel();
     const u = this.settings.units, b = this.ball;
     const grid = h('div', { class: 'club-grid' });
     let chosen = null;
@@ -861,6 +913,7 @@ export class PlaySession {
   }
   async shotPicker() {
     if (this.state !== 'aim' || this.club().putter) return;
+    this.swing.cancel();
     const grid = h('div', { class: 'shot-grid' });
     let chosen = null;
     for (const [k, st] of Object.entries(SHOT_TYPES)) {
@@ -873,6 +926,7 @@ export class PlaySession {
   }
   async spinPicker() {
     if (this.state !== 'aim' || this.club().putter) return;
+    this.swing.cancel();
     const pad = h('div', { class: 'spin-pad' }, h('div', { class: 'sp-ball' }, h('i', { class: 'sp-dot' })), h('div', { class: 'sp-labels' }, h('span', { class: 't' }, 'TOPSPIN · more roll'), h('span', { class: 'b' }, 'BACKSPIN · stops fast'), h('span', { class: 'l' }, 'DRAW'), h('span', { class: 'r' }, 'FADE')));
     const ballEl = pad.querySelector('.sp-ball'), dot = pad.querySelector('.sp-dot');
     const set = (x, y) => { const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.aim.spin = { x, y }; dot.style.transform = `translate(${x * 60}px, ${y * 60}px)`; };

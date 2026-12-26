@@ -1,8 +1,8 @@
 // Hole data model, geometry helpers and the procedural hole generator.
 import { SHAPES, CLIMATES, NAME_WORDS, OBJ, TEE_SETS } from './data.js';
 import {
-  uid, mulberry32, splineClosed, splineOpen, polyCentroid, pointInPoly, blobPoints, clamp,
-  fbm, distToPolyline, polyArea, M2YD, DEG, polylineLength,
+  uid, mulberry32, splineClosed, splineOpen, polyCentroid, polyBBox, pointInPoly, blobPoints, clamp,
+  fbm, smoothstep, hashStr, distToPolyline, polyArea, M2YD, DEG, polylineLength,
 } from './util.js';
 
 export const HOLE_VERSION = 1;
@@ -85,6 +85,40 @@ export function greenAt(hole, x, y) {
   return null;
 }
 
+// The shape of a green's surface: height at any point, relative to the ground it is built on
+export function greenRelief(green) {
+  const P = green.props, poly = shapePoly(green), c = polyCentroid(poly), rad = Math.sqrt(polyArea(poly) / Math.PI);
+  const sd = (P.slopeDir || 0) * DEG, dx = Math.sin(sd), dy = Math.cos(sd), seed = hashStr(green.id) % 9973;
+  const tiers = P.tiers | 0, tierH = P.tierH ?? 0.6, steps = tiers === 1 ? [0] : tiers === 2 ? [-0.38, 0.38] : [];
+  return (x, y) => {
+    const along = (x - c[0]) * dx + (y - c[1]) * dy;
+    let h = -(P.slope / 100) * along + (P.undulation || 0) * 0.42 * fbm(x / 7.5, y / 7.5, seed, 2);
+    for (const b of steps) h -= tierH * smoothstep(b - 0.13, b + 0.13, along / rad);
+    return h;
+  };
+}
+// Where to cut the cup: as near as possible to a wanted spot, but where the ground around it is gentle
+// enough for a ball to stop, and in from the edge. On a green with no such place, the gentlest there is.
+export function cupSpot(green, x, y) {
+  const relief = greenRelief(green), poly = shapePoly(green), bb = polyBBox(poly);
+  const slopeAt = (px, py) => Math.hypot(relief(px + 0.5, py) - relief(px - 0.5, py), relief(px, py + 0.5) - relief(px, py - 0.5));
+  const steepest = (px, py) => {
+    let s = slopeAt(px, py);
+    for (const r of [0.8, 1.6]) for (let a = 0; a < 8; a++) s = Math.max(s, slopeAt(px + Math.cos(a * Math.PI / 4) * r, py + Math.sin(a * Math.PI / 4) * r));
+    return s;
+  };
+  const GENTLE = 0.035, spots = [[x, y]];
+  for (let py = bb.y0; py <= bb.y1; py += 0.75) for (let px = bb.x0; px <= bb.x1; px += 0.75) spots.push([px, py]);
+  let best = null, least = Infinity;
+  for (const s of spots.map((p) => ({ x: p[0], y: p[1], d: Math.hypot(p[0] - x, p[1] - y) })).sort((a, b) => a.d - b.d)) {
+    if (!pointInPoly(s.x, s.y, poly) || distToPolyline(s.x, s.y, poly, true) < 2.5) continue;
+    const st = steepest(s.x, s.y);
+    if (st <= GENTLE) return { x: s.x, y: s.y };
+    if (st < least) { least = st; best = { x: s.x, y: s.y }; }
+  }
+  return best || { x, y };
+}
+
 // Hole creation ------------------------------------------------------------------
 export function emptyHole(par = 4, climate = 'parkland') {
   const len = par === 3 ? 170 : par === 4 ? 370 : 500;
@@ -123,8 +157,9 @@ export function randomName(climate, rnd) {
 
 // Normalize / migrate loaded holes
 export function normalizeHole(h) {
-  const b = baseHole(h.par || 4, h.climate || 'parkland');
-  const out = { ...b, ...h };
+  const climate = CLIMATES[h.climate] ? h.climate : 'parkland';
+  const b = baseHole(h.par || 4, climate);
+  const out = { ...b, ...h, climate };
   out.terrain = { ...b.terrain, ...(h.terrain || {}) };
   out.decor = { ...b.decor, ...(h.decor || {}) };
   out.wind = { ...b.wind, ...(h.wind || {}) };
@@ -312,6 +347,7 @@ export function generateHole({ par = 4, climate = 'parkland', seed = Math.floor(
     if (pointInPoly(px, py, gPoly)) { hole.pin = { x: px, y: py }; break; }
     hole.pin = { x: end[0], y: end[1] };
   }
+  hole.pin = cupSpot(green, hole.pin.x, hole.pin.y);
 
   // --- Tees
   const teeDefs = par === 3 ? [['blue', 0], ['white', R(14, 22)], ['red', R(32, 45)]] : [['black', -R(10, 16)], ['blue', 0], ['white', R(20, 30)], ['red', R(48, 65)]];

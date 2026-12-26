@@ -1,7 +1,7 @@
 // Compiles a hole design into a playable world: heightfield, surface map,
 // water levels, colliders and auto-generated decoration.
 import { S, SHAPES, SHAPE_ORDER, OBJ, CLIMATES } from './data.js';
-import { shapePoly, holeTees, greens } from './hole.js';
+import { shapePoly, holeTees, greenRelief } from './hole.js';
 import {
   clamp, lerp, smoothstep, fbm, mulberry32, polyBBox, pointInPoly, polyCentroid, distanceTransform,
   distToSeg, polyArea, hashStr, M2YD, polylineLength,
@@ -66,12 +66,8 @@ export function compileHole(hole, opts = {}) {
   const H = { x0, y0, hr, hw, hh, heights };
   const hAt = (x, y) => bilinear(H, x, y);
 
-  // Window helper on the height grid
-  const win = (bb, pad) => {
-    const i0 = Math.max(0, Math.floor((bb.x0 - pad - x0) / hr)), i1 = Math.min(hw - 1, Math.ceil((bb.x1 + pad - x0) / hr));
-    const j0 = Math.max(0, Math.floor((bb.y0 - pad - y0) / hr)), j1 = Math.min(hh - 1, Math.ceil((bb.y1 + pad - y0) / hr));
-    return { i0, j0, w: i1 - i0 + 1, h: j1 - j0 + 1, gx: x0 + i0 * hr, gy: y0 + j0 * hr };
-  };
+  // The part of the height grid around a shape. It is empty (w and h are 0) for one wholly beyond the grid.
+  const win = (bb, pad) => gridWindow(bb, pad, x0, y0, hr, hw, hh);
 
   const shapesOf = (types) => hole.shapes.filter((s) => types.includes(s.type));
 
@@ -101,18 +97,7 @@ export function compileHole(hole, opts = {}) {
     const c = polyCentroid(poly);
     const rad = Math.sqrt(polyArea(poly) / Math.PI);
     const h0 = hAt(c[0], c[1]) + elev;
-    const sd = (P.slopeDir || 0) * Math.PI / 180;
-    const dx = Math.sin(sd), dy = Math.cos(sd);
-    const gseed = hashStr(g.id) % 9973;
-    const tiers = P.tiers | 0, tierH = P.tierH ?? 0.6;
-    const bounds = tiers === 1 ? [0] : tiers === 2 ? [-0.38, 0.38] : [];
-    const target = (x, y) => {
-      const along = (x - c[0]) * dx + (y - c[1]) * dy;
-      let h = h0 - (P.slope / 100) * along;
-      h += (P.undulation || 0) * 0.42 * fbm(x / 7.5, y / 7.5, gseed, 2);
-      for (const b of bounds) h -= tierH * smoothstep(b - 0.13, b + 0.13, along / rad);
-      return h;
-    };
+    const relief = greenRelief(g), target = (x, y) => h0 + relief(x, y);
     for (let j = 0; j < w.h; j++) for (let i = 0; i < w.w; i++) {
       const k = j * w.w + i, gi = (w.j0 + j) * hw + w.i0 + i;
       const t2 = mask[k] ? 1 : 1 - smoothstep(0, F, dOut[k] * hr);
@@ -139,6 +124,7 @@ export function compileHole(hole, opts = {}) {
   for (const wt of shapesOf(['water'])) {
     const P = wt.props, poly = shapePoly(wt), bb = polyBBox(poly);
     const w = win(bb, 6);
+    if (!w.w) continue;
     const mask = rasterPoly(poly, w.gx, w.gy, hr, w.w, w.h);
     const dIn = distanceTransform(mask, w.w, w.h, true);
     const dOut = distanceTransform(mask, w.w, w.h, false);
@@ -170,6 +156,7 @@ export function compileHole(hole, opts = {}) {
     for (let pass = 0; pass < 6; pass++) lv = lv.map((v, i) => (lv[Math.max(0, i - 1)] + v + lv[Math.min(lv.length - 1, i + 1)]) / 3);
     const bb = polyBBox(pts);
     const w = win(bb, halfW + bank + 1);
+    if (!w.w) continue;
     const dist = new Float32Array(w.w * w.h).fill(1e9), lvl = new Float32Array(w.w * w.h);
     for (let s = 0; s < pts.length - 1; s++) {
       const a = pts[s], b = pts[s + 1], R = halfW + bank;
@@ -228,11 +215,7 @@ export function compileHole(hole, opts = {}) {
   const sw = Math.ceil((x1 - x0) / sr), sh = Math.ceil((y1 - y0) / sr);
   const surf = new Uint8Array(sw * sh).fill(hole.ground === 'native' ? S.NATIVE : S.ROUGH);
   const oob = new Uint8Array(sw * sh);
-  const swin = (bb, pad) => {
-    const i0 = Math.max(0, Math.floor((bb.x0 - pad - x0) / sr)), i1 = Math.min(sw - 1, Math.ceil((bb.x1 + pad - x0) / sr));
-    const j0 = Math.max(0, Math.floor((bb.y0 - pad - y0) / sr)), j1 = Math.min(sh - 1, Math.ceil((bb.y1 + pad - y0) / sr));
-    return { i0, j0, w: i1 - i0 + 1, h: j1 - j0 + 1, gx: x0 + i0 * sr, gy: y0 + j0 * sr };
-  };
+  const swin = (bb, pad) => gridWindow(bb, pad, x0, y0, sr, sw, sh);
   const LOW = new Set([S.ROUGH, S.DEEP, S.NATIVE, S.MULCH, S.OOB]);
   const ordered = [...hole.shapes].sort((a, b) => SHAPE_ORDER.indexOf(a.type) - SHAPE_ORDER.indexOf(b.type));
   for (const sh of ordered) {
@@ -305,6 +288,13 @@ export function compileHole(hole, opts = {}) {
   world.colliders = buildColliders(world, all);
   world.ms = performance.now() - t0;
   return world;
+}
+
+function gridWindow(bb, pad, x0, y0, res, nx, ny) {
+  const i0 = Math.max(0, Math.floor((bb.x0 - pad - x0) / res)), i1 = Math.min(nx - 1, Math.ceil((bb.x1 + pad - x0) / res));
+  const j0 = Math.max(0, Math.floor((bb.y0 - pad - y0) / res)), j1 = Math.min(ny - 1, Math.ceil((bb.y1 + pad - y0) / res));
+  const some = i1 >= i0 && j1 >= j0;
+  return { i0, j0, w: some ? i1 - i0 + 1 : 0, h: some ? j1 - j0 + 1 : 0, gx: x0 + i0 * res, gy: y0 + j0 * res };
 }
 
 export function bilinear(H, x, y) {

@@ -109,25 +109,28 @@ export function surfaceMask(world) {
 // Soft tree shadows for the whole hole, cast along the sun direction
 export function treeShadeTexture(world, mask, sunDir) {
   const ppm = 1.5, W = mask.xf.z, H = mask.xf.w;
-  const c = document.createElement('canvas');
-  c.width = Math.min(1024, Math.round(W * ppm)); c.height = Math.min(2048, Math.round(H * ppm));
-  const g = c.getContext('2d');
-  g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
-  g.setTransform(c.width / W, 0, 0, -c.height / H, -world.x0 * c.width / W, c.height + world.y0 * c.height / H);
+  const c = document.createElement('canvas'), g = c.getContext('2d'), t = new THREE.CanvasTexture(c);
+  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
   const sl = Math.hypot(sunDir.x, sunDir.z) || 1e-3, k = Math.min(3.5, sl / Math.max(0.05, sunDir.y));
   const ux = -sunDir.x / sl, uy = sunDir.z / sl, ang = Math.atan2(uy, ux); // world y is -z
-  for (const o of [...world.hole.objects, ...world.decor]) {
-    const cp = OBJ[o.kind]?.col?.canopy;
-    if (!cp || OBJ[o.kind].cat !== 'tree') continue;
-    const s = o.s || 1, r = cp[1] * s, len = cp[0] * s * k;
-    g.save(); g.translate(o.x + ux * len, o.y + uy * len); g.rotate(ang); g.scale(Math.min(3, Math.hypot(1, k * cp[2] / cp[1])), 1);
-    const gr = g.createRadialGradient(0, 0, r * 0.45, 0, 0, r);
-    gr.addColorStop(0, 'rgba(255,255,255,0.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.restore();
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
-  t.onUpdate = () => { c.width = c.height = 1; t.onUpdate = null; };
+  // The canvas is emptied once its picture is in graphics memory, so losing that means drawing it again
+  t.redraw = () => {
+    c.width = Math.min(1024, Math.round(W * ppm)); c.height = Math.min(2048, Math.round(H * ppm));
+    g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+    g.setTransform(c.width / W, 0, 0, -c.height / H, -world.x0 * c.width / W, c.height + world.y0 * c.height / H);
+    for (const o of [...world.hole.objects, ...world.decor]) {
+      const cp = OBJ[o.kind]?.col?.canopy;
+      if (!cp || OBJ[o.kind].cat !== 'tree') continue;
+      const s = o.s || 1, r = cp[1] * s, len = cp[0] * s * k;
+      g.save(); g.translate(o.x + ux * len, o.y + uy * len); g.rotate(ang); g.scale(Math.min(3, Math.hypot(1, k * cp[2] / cp[1])), 1);
+      const gr = g.createRadialGradient(0, 0, r * 0.45, 0, 0, r);
+      gr.addColorStop(0, 'rgba(255,255,255,0.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.restore();
+    }
+    t.needsUpdate = true;
+    t.onUpdate = () => { c.width = c.height = 1; t.onUpdate = null; };
+  };
+  t.redraw();
   return t;
 }
 

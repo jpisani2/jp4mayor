@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { getSettings } from '../core/store.js';
 
 let renderer = null, view = null, raf = 0, last = 0, canvasEl = null;
-export const engine = { renderer: null, quality: 'high', time: 0 };
+export const engine = { renderer: null, quality: 'high', time: 0, context: 0 }; // context: goes up when graphics memory was lost and is back, empty
 
 export function qualityLevel() {
   const q = getSettings().quality;
@@ -28,6 +28,8 @@ export function initEngine(canvas) {
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && view) startLoop(); });
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); });
+  // Three.js reloads what it has copies of; scenes see the new number and redraw the rest themselves
+  canvas.addEventListener('webglcontextrestored', () => { engine.context++; renderer.shadowMap.needsUpdate = true; samples = []; skip = 90; });
   resize();
 }
 export function applyQuality() {
