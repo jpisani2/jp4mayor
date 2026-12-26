@@ -110,10 +110,12 @@ export class SwingInput {
     const tol = 0.42 * this.diff.tol, pz = this.diff.perfect * tol / this.lieAcc;
     const up = 220;
     const zx = Math.tan(pz) * up, ax = Math.tan(tol) * up;
+    // near the pad's right edge the numbers go left of the finger, clear of the side buttons and the screen edge
+    const flip = s.x0 + 90 > s.r.width;
     let ideal = '';
     if (this.ideal != null) {
       const iy = s.y0 + clamp(this.ideal, 0, 1.12) * s.maxPx;
-      ideal = `<line x1="${s.x0 - 26}" y1="${iy}" x2="${s.x0 + 26}" y2="${iy}" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round"/><text x="${s.x0 + 32}" y="${iy + 4}" fill="#7CFFB2" font-size="11" font-weight="700">PIN</text>`;
+      ideal = `<line x1="${s.x0 - 26}" y1="${iy}" x2="${s.x0 + 26}" y2="${iy}" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round"/><text x="${s.x0 + (flip ? -32 : 32)}" y="${iy + 4}" text-anchor="${flip ? 'end' : 'start'}" fill="#7CFFB2" font-size="11" font-weight="700">PIN</text>`;
     }
     this.svg.innerHTML = `
       <line x1="${s.x0}" y1="${s.y0}" x2="${s.x0}" y2="${s.y0 + s.maxPx}" stroke="rgba(255,255,255,.18)" stroke-width="10" stroke-linecap="round"/>
@@ -125,7 +127,8 @@ export class SwingInput {
       <line x1="${s.lowX}" y1="${lowY}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>` : ''}
       <circle cx="${x}" cy="${y}" r="16" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>`;
     this.read.textContent = `${Math.round(p * 100)}%`;
-    this.read.style.top = `${lowY}px`; this.read.style.left = `${s.x0 + 30}px`;
+    this.read.style.top = `${lowY}px`; this.read.style.left = `${s.x0 + (flip ? -30 : 30)}px`;
+    this.read.style.transform = `translate(${flip ? '-100%' : '0'}, -50%)`;
     this.read.style.color = col;
   }
   finish(power, acc, tempo) {

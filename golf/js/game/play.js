@@ -929,7 +929,7 @@ export class PlaySession {
     this.swing.cancel();
     const pad = h('div', { class: 'spin-pad' }, h('div', { class: 'sp-ball' }, h('i', { class: 'sp-dot' })), h('div', { class: 'sp-labels' }, h('span', { class: 't' }, 'TOPSPIN · more roll'), h('span', { class: 'b' }, 'BACKSPIN · stops fast'), h('span', { class: 'l' }, 'DRAW'), h('span', { class: 'r' }, 'FADE')));
     const ballEl = pad.querySelector('.sp-ball'), dot = pad.querySelector('.sp-dot');
-    const set = (x, y) => { const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.aim.spin = { x, y }; dot.style.transform = `translate(${x * 60}px, ${y * 60}px)`; };
+    const set = (x, y) => { const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.aim.spin = { x, y }; dot.style.transform = `translate(${x * 230}%, ${y * 230}%)`; }; // % of the dot, which shrinks with the ball in landscape
     set(this.aim.spin.x, this.aim.spin.y);
     const mv = (e) => { const r = ballEl.getBoundingClientRect(); set(((e.clientX - r.left) / r.width - 0.5) * 2.2, ((e.clientY - r.top) / r.height - 0.5) * 2.2); };
     ballEl.addEventListener('pointerdown', (e) => { (() => { try { ballEl.setPointerCapture(e.pointerId); } catch { /* synthetic */ } })(); mv(e); });

@@ -243,6 +243,9 @@ h4 { margin: 18px 0 8px; font-size: 12px; letter-spacing: .14em; text-transform:
 .spin-ball { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #c9d0cb); position: relative; display: grid; place-items: center; }
 .spin-ball i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); transition: transform .2s; }
 .hud-bottom { position: absolute; left: calc(var(--sal) + 10px); right: calc(var(--sar) + 10px); bottom: calc(var(--sab) + 10px); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+/* the empty middle of the bottom row lets aiming drags through */
+.hud.aiming .hud-bottom { pointer-events: none; }
+.hud.aiming .hud-bottom > * { pointer-events: auto; }
 .club-sel { display: flex; align-items: center; gap: 6px; }
 .club-sel .hbtn { font-size: 26px; line-height: 1; }
 .club-info { display: grid; place-items: center; min-width: 92px; height: 54px; padding: 0 10px; border-radius: 16px; background: var(--panel); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); }
@@ -438,7 +441,14 @@ h4 { margin: 18px 0 8px; font-size: 12px; letter-spacing: .14em; text-transform:
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .swing-root { height: 52vh; bottom: calc(var(--sab) + 64px); }
-  .swipe-pad { left: auto; width: 46vw; }
+  /* a slim strip beside the side buttons: the rest of the course stays free for aiming */
+  .swipe-pad { left: auto; right: calc(var(--sar) + 66px); width: clamp(130px, 19vw, 170px); background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.09)); border-color: rgba(255,255,255,.28); }
+  .swipe-hint { padding: 0 12px; }
+  /* sits in the bottom row, between the club and the shot shape */
+  .meter { left: calc(var(--sal) + 216px); right: calc(var(--sar) + 134px); bottom: -54px; }
+  .spin-pad { padding: 26px 0; }
+  .sp-ball { width: 124px; height: 124px; }
+  .sp-dot { width: 20px; height: 20px; }
   .hud-info { top: calc(var(--sat) + 8px); }
   .minimap { top: calc(var(--sat) + 80px); height: 120px; width: 74px; }
   .logo { top: 4vh; }
