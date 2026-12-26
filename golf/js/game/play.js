@@ -13,6 +13,7 @@ import { setView, engine } from './engine.js';
 import { loadTextures } from './assets.js';
 import { simulate, calibrate, makeLaunch, puttRange, stimpDecel, lieFactor, BALL_R } from './physics.js';
 import { SwingInput } from './swing.js';
+import { blockersIn, blockage, insideCanopy, clearestView } from './sight.js';
 import { h, icon, modal, btn, confetti, toast } from '../ui/ui.js';
 
 const LOAD_LINES = ['Mowing the fairways…', 'Raking the bunkers…', 'Cutting the cup…', 'Rolling the greens…', 'Checking the wind…', 'Planting the trees…'];
@@ -29,6 +30,8 @@ export class PlaySession {
     this.camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.05, 9000);
     this.camPos = new THREE.Vector3(0, 30, 30); this.camLook = new THREE.Vector3();
     this.camPosT = this.camPos.clone(); this.camLookT = this.camLook.clone(); this.camK = 4;
+    this.lookK = 0; // how tightly the view tracks a ball in flight (0: follow camK)
+    this.lensClear = 0;
     this.shake = 0;
     this.root = h('div', { class: 'hud' });
     document.getElementById('app').append(this.root);
@@ -276,7 +279,7 @@ export class PlaySession {
     this.sc.flagStick.visible = true;
     this.sc.cupGlow.visible = onGreen;
     this.sc.golfer.setClub(this.club().id);
-    this.backPower = 0; this.previewPower = null;
+    this.backPower = 0; this.previewPower = null; this.lookK = 0;
     this.placeGolfer();
     this.state = 'aim';
     this.configureSwing();
@@ -526,7 +529,7 @@ export class PlaySession {
     const r = simulate(w, { x: b.x, y: b.y, h: b.h }, L, { wind: this.wind, seed: (Math.random() * 1e9) | 0, flagIn });
     this.strokes++; this.followT = 0;
     if (b.lie === S.GREEN || c.putter) this.putts++;
-    this.flight = { r, t: 0, ev: 0, start: { ...b }, club: c, res, tracer: [], landCam: null, putt: c.putter, short: r.carry < 45 || c.putter };
+    this.flight = { r, t: 0, ev: 0, start: { ...b }, club: c, res, tracer: [], cam: null, cutAt: 0, putt: c.putter, short: r.carry < 45 || c.putter };
     this.ff = 1;
     sfx.impact(c.id, res.perfect ? 1 : 0.7);
     haptic(c.putter ? 'light' : 'impact');
@@ -539,15 +542,58 @@ export class PlaySession {
     else if (res.tempo === 'slow') this.banner('Decelerated', '', 'warn', 900);
     this.el.ff.classList.toggle('show', !this.flight.short && r.duration > 4);
     setTimeout(() => this.el.ff.classList.remove('show'), 2500);
-    // plan landing camera
-    if (!this.flight.short) {
-      const lp = r.landing, sx = b.x, sy = b.y;
-      let dx = lp.x - sx, dy = lp.y - sy; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
-      const side = Math.cos(this.aim.heading) * (lp.x - sx) > 0 ? -1 : 1;
-      const px = lp.x - dx * 26 + (-dy) * 16 * side, py = lp.y - dy * 26 + dx * 16 * side;
-      const ph = Math.max(w.heightAt(px, py) + 4, w.heightAt(lp.x, lp.y) + 6 + r.apex * 0.12);
-      this.flight.landCam = to3(px, py, ph);
+    if (!c.putter) this.planFlightCamera(this.flight);
+  }
+  // The whole flight is known at impact, so choose up front where to film it from: the first spot,
+  // in order of preference, with a clear line to the ball past trees and hills.
+  planFlightCamera(f) {
+    const w = this.world, r = f.r, s = f.start, lp = r.landing;
+    const landT = r.events.find((e) => e.type === 'land' || e.type === 'splash')?.t ?? r.duration;
+    const points = [];
+    for (const p of r.path) if (!points.length || p.t - points[points.length - 1].t >= 0.2) points.push({ ...p, weight: p.t > landT - 0.6 ? 2 : 1 });
+    points.push({ ...r.path[r.path.length - 1], weight: 4 }); // where it stops matters most
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of points) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    const list = blockersIn(w, x0 - 40, y0 - 40, x1 + 40, y1 + 40);
+    if (f.short) {
+      // one camera behind the shot that climbs as the ball flies
+      const views = [[6, 0, 10], [6, 0, 5], [6, 0, 1.5], [6, 3.5, 5], [6, -3.5, 5], [5, 5, 1.5], [5, -5, 1.5], [3.5, 0, 0], [3.5, 3, 0], [3.5, -3, 0], [9, 0, 14], [2, 7, 3], [2, -7, 3]]
+        .map(([back, side, rise], i) => ({ back, side, rise, penalty: i * 0.015 }));
+      for (const v of views) v.at = (p) => this.shortCam(f, v, p.t, p, p.t >= landT);
+      f.cam = clearestView(w, list, views, points);
+      return;
     }
+    // watch from behind while the ball climbs away, then cut to a camera by the landing spot
+    let dx = lp.x - s.x, dy = lp.y - s.y; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+    const near = Math.cos(this.aim.heading) * (lp.x - s.x) > 0 ? -1 : 1;
+    const nominal = clamp(landT * 0.5, 0.8, 2.8), views = [];
+    [[26, 16], [26, -16], [30, 5], [18, 11], [18, -11], [36, 16], [36, -16], [13, 20], [13, -20], [-15, 18], [-15, -18]].forEach(([back, side], i) => {
+      const x = lp.x - dx * back - dy * side * near, y = lp.y - dy * back + dx * side * near;
+      const h0 = Math.max(w.heightAt(x, y) + 4, w.heightAt(lp.x, lp.y) + 6 + r.apex * 0.12);
+      for (const up of [0, 6, 14, 24]) { const c = { x, y, h: h0 + up }; views.push({ ...c, at: () => c, penalty: i * 0.012 + up * 0.012 + (w.inDomain(x, y) ? 0 : 0.6) }); }
+    });
+    f.cam = clearestView(w, list, views, points.filter((p) => p.t >= nominal));
+    // cut early if the ball goes behind something that the landing camera can see past
+    const tee = { x: this.camPos.x, y: -this.camPos.z, h: this.camPos.y };
+    const lost = points.find((p) => p.t > 0.7 && p.t < nominal && blockage(w, list, tee, p) >= 1 && blockage(w, list, f.cam, p) < 1);
+    f.cutAt = lost ? lost.t : nominal;
+  }
+  // Turn the view partway from the ball toward the spot it is heading for, keeping the ball well inside the frame
+  lookAhead(f, ball) {
+    const lp = f.r.landing, c = this.camPos, land = to3(lp.x, lp.y, this.world.heightAt(lp.x, lp.y));
+    const az = (p) => Math.atan2(p.x - c.x, p.z - c.z), el = (p) => Math.atan2(p.y - c.y, Math.hypot(p.x - c.x, p.z - c.z));
+    const tall = this.camera.fov * Math.PI / 360, wide = Math.atan(Math.tan(tall) * this.camera.aspect);
+    const k = f.cut ? 1 : smoothstep(0.4, 1.6, f.t); // stay on the ball itself just after impact
+    const a = az(ball) + k * clamp(angleDiff(az(land), az(ball)) * 0.5, -wide * 0.25, wide * 0.25);
+    const e = el(ball) + k * clamp((el(land) - el(ball)) * 0.5, -tall * 0.45, tall * 0.45), d = ball.distanceTo(c);
+    return new THREE.Vector3(c.x + Math.sin(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, c.z + Math.cos(a) * Math.cos(e) * d);
+  }
+  shortCam(f, v, t, b, landed) {
+    const sn = Math.sin(this.aim.heading), cs = Math.cos(this.aim.heading), s = f.start;
+    const c = { x: s.x - sn * v.back + cs * v.side, y: s.y - cs * v.back - sn * v.side, h: s.h + 2.5 + Math.min(v.rise, t * 2) };
+    if (landed) { c.x = (c.x + b.x - sn * 8) / 2; c.y = (c.y + b.y - cs * 8) / 2; c.h = (c.h + b.h + 3.5) / 2; }
+    c.h = Math.max(c.h, this.world.heightAt(c.x, c.y) + 0.4);
+    return c;
   }
   updateFlight(dt) {
     const f = this.flight, r = f.r, w = this.world;
@@ -573,14 +619,13 @@ export class PlaySession {
       const hd = this.aim.heading;
       this.camPosT.copy(to3(f.start.x - Math.sin(hd) * 2.4, f.start.y - Math.cos(hd) * 2.4, f.start.h + 1.2)).lerp(to3(x - Math.sin(hd) * 2.6, y - Math.cos(hd) * 2.6, hh + 1.1), Math.min(1, f.t / 2.5));
       this.camLookT.copy(ballV); this.camK = 3;
-    } else if (f.short || !f.landCam) {
-      const hd = this.aim.heading;
-      const behind = to3(f.start.x - Math.sin(hd) * 6, f.start.y - Math.cos(hd) * 6, f.start.h + 2.5 + Math.min(10, f.t * 2));
-      this.camPosT.copy(behind); this.camLookT.copy(ballV); this.camK = 3;
-      if (f.landed) { const back = to3(x - Math.sin(hd) * 8, y - Math.cos(hd) * 8, hh + 3.5); this.camPosT.lerp(back, 0.5); }
     } else {
-      if (f.t < 0.8) { this.camLookT.copy(ballV); this.camK = 6; }
-      else { this.camPosT.copy(f.landCam); this.camLookT.copy(ballV); this.camK = f.t < 2.2 ? 1.3 : 2.5; }
+      this.lookK = 10 * (this.ff || 1); this.camK = f.short ? 3 : 6;
+      const cut = !f.short && !f.cut && f.t >= f.cutAt;
+      if (f.short) { const c = this.shortCam(f, f.cam, f.t, this.ballPos, f.landed); this.camPosT.copy(to3(c.x, c.y, c.h)); }
+      else if (cut) { f.cut = true; this.camPosT.copy(to3(f.cam.x, f.cam.y, f.cam.h)); this.camPos.copy(this.camPosT); this.lensClear = 0; }
+      this.camLookT.copy(f.landed ? ballV : this.lookAhead(f, ballV));
+      if (cut) this.camLook.copy(this.camLookT);
     }
     if (f.t >= r.duration) this.endFlight();
   }
@@ -879,17 +924,22 @@ export class PlaySession {
       this.holedT += dt;
       const pin = w.pin, a = this.holedT * 0.25;
       this.camPosT.copy(to3(pin.x + Math.sin(a) * 5, pin.y - Math.cos(a) * 5, w.pinHeight + 1.6));
-      this.camLookT.copy(to3(pin.x, pin.y, w.pinHeight + 0.2)); this.camK = 2;
+      this.camLookT.copy(to3(pin.x, pin.y, w.pinHeight + 0.2)); this.camK = 2; this.lookK = 0;
     }
     // ball
     const bp = this.ballPos || { x: this.ball.x, y: this.ball.y, h: this.ball.h };
-    sc.ball.position.set(bp.x, bp.h + (0.034 - BALL_R), -bp.y);
-    sc.ball.visible = this.state !== 'done' || true;
     const gh = w.heightAt(bp.x, bp.y);
     const air = bp.h - gh;
+    // a true-size ball is under a pixel wide from far away: never let it shrink past a small dot
+    sc.ball.position.set(bp.x, bp.h, -bp.y);
+    const pxPerM = innerHeight / (2 * Math.tan(this.camera.fov * Math.PI / 360) * Math.max(0.1, this.camPos.distanceTo(sc.ball.position)));
+    const big = Math.max(1, 2.4 / (0.034 * pxPerM));
+    sc.ball.scale.setScalar(big);
+    sc.ball.position.y = Math.max(bp.h - BALL_R + 0.034, Math.min(bp.h, gh + BALL_R) - BALL_R + 0.034 * big);
+    sc.ballGhost.visible = this.state === 'flight' && !this.flight.putt;
     sc.ballShadow.position.set(bp.x + 0.0, gh + 0.01, -bp.y);
     sc.ballShadow.material.opacity = clamp(0.4 - air * 0.03, 0, 0.4);
-    const ss = 1 + air * 0.05; sc.ballShadow.scale.set(ss, 1, ss);
+    const ss = big * (1 + air * 0.05); sc.ballShadow.scale.set(ss, 1, ss);
     // ripples
     for (let i = this.ripples.length - 1; i >= 0; i--) {
       const r = this.ripples[i]; r.t += dt;
@@ -904,7 +954,7 @@ export class PlaySession {
     // camera smoothing
     if (this.state !== 'intro') {
       const k = 1 - Math.exp(-dt * this.camK);
-      this.camPos.lerp(this.camPosT, k); this.camLook.lerp(this.camLookT, Math.min(1, k * 1.6));
+      this.camPos.lerp(this.camPosT, k); this.camLook.lerp(this.camLookT, this.lookK ? 1 - Math.exp(-dt * this.lookK) : Math.min(1, k * 1.6));
       // keep above terrain
       const ch = w.heightAt(this.camPos.x, -this.camPos.z) + 0.4;
       if (this.camPos.y < ch) this.camPos.y = ch;
@@ -912,6 +962,12 @@ export class PlaySession {
     this.camera.position.copy(this.camPos);
     if (this.shake > 0) { this.shake -= dt; const s = this.shake * 0.08; this.camera.position.x += (Math.random() - 0.5) * s; this.camera.position.y += (Math.random() - 0.5) * s; }
     this.camera.lookAt(this.camLook);
+    // leaves dissolve in front of the ball, and all around the lens when the camera is in among them
+    const cx = this.camPos.x, cy = -this.camPos.z, ch = this.camPos.y, near = w.colliders.near(cx, cy);
+    const crowded = this.state !== 'intro' && (insideCanopy(near, cx, cy, ch) || (this.state === 'aim' && !this.overview && blockage(w, [...near, ...w.colliders.near(bp.x, bp.y)], { x: cx, y: cy, h: ch }, bp) > 0));
+    const reach = crowded ? Math.min(12, this.camPos.distanceTo(sc.ball.position)) : 2.5;
+    this.lensClear = this.lensClear ? lerp(this.lensClear, reach, 1 - Math.exp(-dt * 8)) : reach;
+    sc.setClearing(this.state === 'intro' ? 0 : 1, this.lensClear);
     sc.update(dt, t, this.camera, sc.ball.position);
   }
 }

@@ -1,5 +1,7 @@
 // Persistent storage on IndexedDB. Everything lives on this device, inside the
 // installed home-screen app's own storage.
+// The game was first called Fairway Forge. Keep 'fairway-forge' here and in the backup
+// format below: changing it would hide existing saves and reject older backup files.
 const DB_NAME = 'fairway-forge';
 const DB_VER = 1;
 const STORES = ['holes', 'courses', 'plays', 'rounds', 'kv'];
@@ -90,7 +92,7 @@ export async function exportAll() {
   return data;
 }
 export async function importAll(data, merge = true) {
-  if (!data || data.app !== 'fairway-forge') throw new Error('Not a Fairway Forge backup file');
+  if (!data || data.app !== 'fairway-forge') throw new Error('Not a Linksmith backup file');
   for (const s of STORES) {
     if (!Array.isArray(data[s])) continue;
     if (!merge) await db.clear(s);

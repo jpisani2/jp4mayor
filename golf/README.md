@@ -1,10 +1,10 @@
-# Fairway Forge
+# Linksmith
 
 Design golf holes, play them in 3D, collect your favorites, and build them into courses. It runs on your phone as an installable web app with no build step and no server.
 
 ## Put it on GitHub Pages
 
-1. Create a new repository on GitHub (for example `fairway-forge`).
+1. Create a new repository on GitHub (for example `linksmith`).
 2. Upload everything in this folder to the repository root: `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `textures/` and `icons/`. You can drag the files onto the repo page with **Add file → Upload files**, or use GitHub Desktop.
 3. In the repo, open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
 4. After a minute your game is live at `https://<your-username>.github.io/<repo-name>/`.

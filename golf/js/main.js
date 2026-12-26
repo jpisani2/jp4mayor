@@ -57,5 +57,5 @@ async function boot() {
 }
 boot().catch((e) => {
   console.error(e);
-  document.body.insertAdjacentHTML('beforeend', `<div style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:16px system-ui;padding:24px;text-align:center;background:#0d1a12">Fairway Forge couldn't start: ${String(e.message || e)}</div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:16px system-ui;padding:24px;text-align:center;background:#0d1a12">Linksmith couldn't start: ${String(e.message || e)}</div>`);
 });

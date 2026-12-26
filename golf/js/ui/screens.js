@@ -81,7 +81,7 @@ export async function showHome() {
   const el = screen('home',
     h('div', { class: 'home-shade' }),
     h('div', { class: 'logo' }, h('div', { class: 'logo-mark' }, h('span', { class: 'lm-flag' }), h('span', { class: 'lm-ball' })),
-      h('h1', {}, 'FAIRWAY', h('b', {}, 'FORGE')), h('p', {}, 'Design it. Play it. Master it.')),
+      h('h1', {}, 'LINK', h('b', {}, 'SMITH')), h('p', {}, 'Design it. Play it. Master it.')),
     h('div', { class: 'home-actions' },
       rounds[0] ? h('button', { class: 'resume-card', onclick: () => resumeRound(rounds[0]) }, h('b', {}, 'Resume round'), h('span', {}, `${rounds[0].courseName} · hole ${rounds[0].scores.filter(Boolean).length + 1} of ${rounds[0].holeIds.length}`)) : null,
       h('div', { class: 'big-row' },
@@ -206,11 +206,11 @@ function shareCodeModal(title, code) {
   const ta = h('textarea', { class: 'field code', readonly: true }, code);
   modal({
     title, cls: 'sheet',
-    body: h('div', {}, h('p', { class: 'note' }, 'Anyone with Fairway Forge can import this. Opening the link imports it automatically.'), ta,
+    body: h('div', {}, h('p', { class: 'note' }, 'Anyone with Linksmith can import this. Opening the link imports it automatically.'), ta,
       h('div', { class: 'sh-actions' },
         btn('Copy code', async () => { try { await navigator.clipboard.writeText(code); toast('Code copied'); } catch { ta.select(); document.execCommand('copy'); toast('Code copied'); } }, 'ghost'),
         btn('Copy link', async () => { try { await navigator.clipboard.writeText(link); toast('Link copied'); } catch { toast('Copy failed'); } }, 'ghost'),
-        navigator.share ? btn('Share…', () => navigator.share({ title: 'Fairway Forge hole', url: link }).catch(() => {}), 'primary') : null)),
+        navigator.share ? btn('Share…', () => navigator.share({ title: 'Linksmith hole', url: link }).catch(() => {}), 'primary') : null)),
     actions: [{ label: 'Done', value: 'x', cls: 'primary' }],
   });
 }
@@ -400,15 +400,15 @@ export async function showSettings() {
         fileIn,
         btn('Reset settings', async () => { await saveSettings({ ...DEFAULT_SETTINGS }); applyVolumes(); toast('Settings reset'); showSettings(); }, 'ghost sm'),
         btn('Erase all data', async () => { if (await confirmDialog('Erase everything?', 'This permanently deletes every hole, course and score on this device. Export a backup first if you want to keep them.', 'Erase', true)) { for (const st of ['holes', 'courses', 'plays', 'rounds']) await db.clear(st); disposeHomeBg(); toast('All data erased'); showHome(); } }, 'danger sm')),
-      h('p', { class: 'ver' }, 'Fairway Forge · v1.0')));
+      h('p', { class: 'ver' }, 'Linksmith · v1.0')));
 }
 async function doExport() {
   const data = await exportAll();
   const json = JSON.stringify(data);
-  const name = `fairway-forge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  const name = `linksmith-backup-${new Date().toISOString().slice(0, 10)}.json`;
   const file = new File([json], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'Fairway Forge backup' }); return; } catch { /* fall through */ }
+    try { await navigator.share({ files: [file], title: 'Linksmith backup' }); return; } catch { /* fall through */ }
   }
   const a = h('a', { href: URL.createObjectURL(file), download: name });
   document.body.append(a); a.click(); a.remove();

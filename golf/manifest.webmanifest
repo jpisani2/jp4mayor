@@ -1,6 +1,6 @@
 {
-  "name": "Fairway Forge",
-  "short_name": "Fairway Forge",
+  "name": "Linksmith",
+  "short_name": "Linksmith",
   "description": "Design golf holes and courses, then play them in 3D.",
   "start_url": "./",
   "scope": "./",

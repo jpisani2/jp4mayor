@@ -33,7 +33,7 @@ export async function encodePayload(obj) {
 export async function decodePayload(code) {
   code = code.trim();
   const m = code.match(/FF1([zj])\.([A-Za-z0-9_-]+)/);
-  if (!m) throw new Error('That does not look like a Fairway Forge code');
+  if (!m) throw new Error('That does not look like a Linksmith code');
   let bytes = unb64url(m[2]);
   if (m[1] === 'z') bytes = await pipe(bytes, new DecompressionStream('deflate-raw'));
   return JSON.parse(new TextDecoder().decode(bytes));

@@ -12,7 +12,8 @@ import { getSettings } from '../core/store.js';
 
 export const to3 = (x, y, h) => new THREE.Vector3(x, h, -y);
 
-const shared = { time: { value: 0 }, wind: { value: new THREE.Vector2(0.3, 0) }, sunView: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(1, 1, 1) }, shadowCenter: { value: new THREE.Vector3() } };
+const shared = { time: { value: 0 }, wind: { value: new THREE.Vector2(0.3, 0) }, sunView: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(1, 1, 1) }, shadowCenter: { value: new THREE.Vector3() },
+  ballView: { value: new THREE.Vector4(0, 0, -1, 0) }, lensClear: { value: 0 } }; // ball in view space (w: on/off) and radius kept free of leaves around the camera
 
 // Foliage: leaf-atlas texture with alpha-to-coverage edges, wind sway and light glowing through leaves
 function swayMaterial(opts) {
@@ -25,8 +26,19 @@ function swayMaterial(opts) {
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = shared.time; sh.uniforms.uWind = shared.wind; sh.uniforms.uSway = sway; sh.uniforms.uSwayBase = base;
     sh.uniforms.uSunView = shared.sunView; sh.uniforms.uSunCol = shared.sunCol; sh.uniforms.uTrans = trans;
+    sh.uniforms.uBall = shared.ballView; sh.uniforms.uLens = shared.lensClear;
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uSunView; uniform vec3 uSunCol; uniform float uTrans;')
+      .replace('#include <common>', '#include <common>\nuniform vec3 uSunView; uniform vec3 uSunCol; uniform float uTrans; uniform vec4 uBall; uniform float uLens;')
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        // see-through window: foliage between the camera and the ball dissolves, as does foliage at the lens
+        float ballD = length(uBall.xyz), along = dot(-vViewPosition, uBall.xyz) / max(ballD, 0.001);
+        float hole = clamp(along * 0.17, 0.5, 6.0), offLine = length(-vViewPosition - uBall.xyz * (along / max(ballD, 0.001)));
+        float seeThru = uBall.w * (1.0 - smoothstep(hole * 0.55, hole, offLine)) * step(0.0, along) * (1.0 - smoothstep(ballD - 0.5, ballD - 0.1, along));
+        #ifdef USE_MAP
+          if (vMapUv.y < 0.26) seeThru *= 0.72; // bark turns translucent rather than leaving a gap in the trunk
+        #endif
+        seeThru = max(seeThru, 1.0 - smoothstep(uLens * 0.6, uLens + 0.001, length(vViewPosition)));
+        if (seeThru > 0.004 && seeThru >= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;`)
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
         // foliage cards are lit by their canopy-shaped normals on both sides (no back-face flip)
         normal = normalize(vNormal);`)
@@ -449,6 +461,9 @@ export function buildScene(world, opts = {}) {
 
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.034, 20, 14), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, emissive: 0x222222 }));
   scene.add(ball);
+  // faint copy drawn over everything, so a ball in flight still shows behind a hill or a rock
+  const ballGhost = new THREE.Mesh(ball.geometry, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
+  ballGhost.renderOrder = 7; ballGhost.visible = false; ball.add(ballGhost);
   const ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
   scene.add(ballShadow);
 
@@ -489,9 +504,15 @@ export function buildScene(world, opts = {}) {
   flagPivot.rotation.y = -windAngle + 0;
   const ws = windVec.length();
 
+  let clearOn = 0, clearLens = 0;
+  function setClearing(on, lens) { clearOn = on; clearLens = lens; }
+
   function update(dt, t, camera, focus) {
     shared.time.value = t;
     sky.position.copy(camera.position);
+    camera.updateMatrixWorld();
+    const bv = fwd.copy(ball.position).applyMatrix4(camera.matrixWorldInverse);
+    shared.ballView.value.set(bv.x, bv.y, bv.z, clearOn); shared.lensClear.value = clearLens;
     shared.sunView.value.copy(sunDir).transformDirection(camera.matrixWorldInverse);
     // flag wave
     const P = flagGeo.attributes.position.array;
@@ -529,7 +550,7 @@ export function buildScene(world, opts = {}) {
     if (grid) { grid.geometry.dispose(); grid.material.dispose(); }
     tracer.geo.dispose(); aimArc.geo.dispose(); puttLine.geo.dispose();
   }
-  return { scene, env, sun, sunDir, update, dispose, ball, ballShadow, tracer, aimArc, puttLine, target, golfer, setGreenGrid, pinGroup, flagStick, terrain, cupGlow, setNearGrass: grass.setBall, setDetail: grass.setDensity };
+  return { scene, env, sun, sunDir, update, dispose, setClearing, ball, ballGhost, ballShadow, tracer, aimArc, puttLine, target, golfer, setGreenGrid, pinGroup, flagStick, terrain, cupGlow, setNearGrass: grass.setBall, setDetail: grass.setDensity };
 }
 
 function makeFountain(f, disposables) {
