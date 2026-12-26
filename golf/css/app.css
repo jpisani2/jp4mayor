@@ -356,20 +356,64 @@ h4 { margin: 18px 0 8px; font-size: 12px; letter-spacing: .14em; text-transform:
 .tr-item.on { border-color: var(--gold); background: rgba(255,211,74,.12); color: #fff; }
 .tr-ic { width: 44px; height: 44px; }
 .tr-sep { flex: none; align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding: 0 4px; border-left: 1px solid var(--line); }
-.ed-brushbar { position: absolute; left: calc(var(--sal) + 10px); right: calc(var(--sar) + 10px); bottom: calc(var(--sab) + 160px); display: none; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 16px; background: rgba(8,16,11,.85); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); z-index: 3; }
+.ed-brushbar { position: absolute; left: calc(var(--sal) + 10px); right: calc(var(--sar) + 10px); bottom: calc(var(--sab) + 178px); display: none; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 16px; background: rgba(8,16,11,.85); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); z-index: 3; }
 .ed-brushbar.show { display: flex; }
 .ed-brushbar .slider { flex: 1; margin: 0; min-width: 70px; }
 .ed-brushbar .sl-top { font-size: 11px; margin-bottom: 0; }
 .ed-brushbar input[type=range] { height: 22px; }
 .ed-brushbar .seg button { padding: 6px 8px; font-size: 12px; }
+.bb-last { display: none; flex: 1; min-width: 0; align-items: center; justify-content: flex-end; gap: 6px; }
+.bb-last .btn { min-width: 0; min-height: 34px; padding: 0 10px; font-size: 12px; }
+.bb-last .btn > span { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.bb-last .btn > span > span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 759px), (max-height: 500px) {
+  .ed-brushbar[data-mode=single] .bb-last { display: flex; }
+  .ed-brushbar[data-mode=single] .slider { display: none; }
+}
 .editor.sheet-open .ed-brushbar, .editor.sheet-open .ed-tray { opacity: 0; pointer-events: none; }
 .ed-donebar { position: absolute; left: 50%; bottom: calc(var(--sab) + 240px); transform: translateX(-50%); display: none; gap: 8px; z-index: 4; }
 .ed-donebar.show { display: flex; }
 .ed-sheet { position: absolute; left: 0; right: 0; bottom: calc(var(--sab) + 64px); max-height: 52vh; overflow: auto; padding: 0 16px 16px; background: rgba(15,28,21,.97); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; transform: translateY(120%); transition: transform .28s cubic-bezier(.2,.9,.3,1); z-index: 4; touch-action: pan-y; box-shadow: 0 -10px 40px rgba(0,0,0,.4); }
 .ed-sheet.show { transform: none; }
-.ed-sheet.collapsed { max-height: 62px; overflow: hidden; }
 .sh-head { position: sticky; top: 0; display: flex; align-items: center; gap: 10px; padding: 14px 0 8px; background: rgba(15,28,21,.97); z-index: 1; }
 .sh-head b { flex: 1; font-size: 16px; }
+.sh-head { touch-action: none; }
+.sh-more .ic { transition: transform .2s; transform: rotate(180deg); }
+.sh-tabs, .slim-only { display: none; }
+.sh-del { color: #ff8a7c; }
+/* Slim settings: one control at a time, so the course stays in view while designing */
+.ed-sheet.slim { overflow: hidden; padding: 0 12px 6px; border-radius: 18px 18px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.3); }
+.slim .slim-only { display: inline-grid; }
+.slim .sh-more .ic { transform: none; }
+.slim .sh-head { gap: 6px; padding: 10px 0 2px; }
+.slim .sh-head b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.slim .off, .slim h4 { display: none; }
+.slim .sec { padding: 0; border: 0; }
+.slim .sh-body { min-height: 56px; max-height: 30vh; overflow: hidden auto; scrollbar-width: none; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; touch-action: pan-y; }
+.slim .slider, .slim .row, .slim .sh-xf, .slim .sh-points, .slim .sh-actions, .slim .note { margin: 0; }
+.slim .slider + .row { margin-top: 4px; }
+.slim .sl-top { margin-bottom: 0; }
+.slim input[type=range] { margin: 0; }
+.slim .row { flex-wrap: nowrap; }
+.slim .row > .field { flex: 1; min-width: 0; padding-top: 9px; padding-bottom: 9px; }
+.slim .row > .seg { min-width: 0; }
+.slim .seg, .slim .climate-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; touch-action: pan-x; scrollbar-width: none; }
+.slim .seg button { flex: none; }
+.slim .cl-card { flex: none; width: 118px; min-height: 52px; padding: 8px 10px; }
+.slim .cl-card span { display: none; }
+.slim .sh-points { flex-wrap: nowrap; }
+.slim .sh-points .note { flex: 1; }
+.slim .btn.sm { padding: 0 10px; }
+.slim .dial-row .note { display: none; }
+.slim .dial { width: 56px; height: 56px; }
+.slim .dial-arrow { inset: 5px; }
+.slim .dial-arrow::before { border-bottom-width: 22px; border-left-width: 6px; border-right-width: 6px; margin-left: -6px; }
+.slim .dn { display: none; }
+.slim .sh-tabs { position: relative; display: flex; gap: 6px; overflow-x: auto; margin: 2px -12px 0; padding: 2px 12px 4px; touch-action: pan-x; scrollbar-width: none; }
+.slim .sh-tabs:empty { display: none; }
+.slim .seg::-webkit-scrollbar, .slim .climate-grid::-webkit-scrollbar, .slim .sh-tabs::-webkit-scrollbar { display: none; }
+.sh-tabs button { flex: none; min-height: 34px; padding: 0 13px; border-radius: 17px; background: rgba(255,255,255,.07); font-size: 12.5px; font-weight: 700; color: var(--dim); }
+.sh-tabs button.on { background: rgba(255,211,74,.16); color: var(--gold); }
 .sh-grab { position: absolute; top: 5px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: rgba(255,255,255,.25); }
 .sh-xf { display: flex; gap: 6px; margin: 4px 0 8px; }
 .xbtn { flex: 1; height: 38px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid var(--line); font-size: 18px; font-weight: 700; }

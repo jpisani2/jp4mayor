@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from './merge.js';
 import { tex } from './assets.js';
+import { poseHands, GRIP } from './grip.js';
 
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -17,19 +18,28 @@ const SLEEVE = 0.215; // polo sleeve length from the shoulder joint
 // eyes on target 0..1, right heel lift, shoulder reach
 const BACK = [
   [0, 0, 0, 1, 0.13, 0.01, 0, [0.03, 0.8, 0.47], null, [1, 0, 0], 0, 0, 0],
-  [0.7, 0.18, 0.55, 1, 0.09, -0.015, 0, [-0.4, 0.86, 0.42], [-1, 0.03, 0.12], [0.2, -0.35, 0.9], 0, 0, 0.15],
+  [0.7, 0.18, 0.55, 1, 0.09, -0.015, 0, [-0.4, 0.85, 0.42], [-0.99, 0.05, 0.12], [0.2, 0, 0.9], 0, 0, 0.15],
   [1.6, 0.5, 1.15, 0.98, 0.0, -0.025, 0, [-0.52, 1.28, 0.2], [-0.12, 0.95, -0.3], [0.1, 0.2, 1], 0, 0, 0.3],
-  [2.7, 0.8, 1.6, 0.95, -0.03, -0.02, 0.005, [-0.3, 1.63, 0.02], [0.93, 0.18, -0.1], [0, 0.6, 0.8], 0, 0, 0.4],
+  [2.7, 0.8, 1.6, 0.95, -0.03, -0.02, 0.005, [-0.33, 1.63, 0.05], [0.85, 0.51, -0.2], [0.25, 0.22, 0.86], 0, 0, 0.4],
 ];
 const THROUGH = [
-  [2.7, 0.8, 1.6, 0.95, -0.03, -0.02, 0.005, [-0.3, 1.63, 0.02], [0.93, 0.18, -0.1], [0, 0.6, 0.8], 0, 0, 0.4],
-  [1.6, 0.1, 1.0, 1.0, 0.08, 0.05, -0.02, [-0.42, 1.12, 0.2], [-0.35, 0.86, -0.4], [0.1, 0.3, 1], 0, 0.05, 0.3],
-  [0.7, -0.35, 0.4, 1.02, 0.17, 0.09, -0.01, [-0.17, 0.82, 0.38], [-0.95, 0.2, 0.05], [0.25, -0.2, 0.9], 0, 0.2, 0.12],
-  [0, -0.65, -0.2, 1, 0.22, 0.11, 0.01, [0.13, 0.82, 0.45], null, [1, 0, 0], 0, 0.35, 0],
-  [-0.7, -0.95, -0.75, 0.92, 0.24, 0.13, 0.02, [0.5, 0.95, 0.42], [0.96, 0.02, 0.22], [0.2, 0.3, -0.9], 0.1, 0.55, 0.1],
+  [2.7, 0.8, 1.6, 0.95, -0.03, -0.02, 0.005, [-0.33, 1.63, 0.05], [0.85, 0.51, -0.2], [0.25, 0.22, 0.86], 0, 0, 0.4],
+  [1.6, 0.1, 1.0, 1.0, 0.08, 0.05, -0.02, [-0.42, 1.12, 0.2], [-0.37, 0.86, -0.37], [0, 0.27, 1], 0, 0.05, 0.3],
+  [0.7, -0.35, 0.4, 1.02, 0.17, 0.09, -0.01, [-0.17, 0.81, 0.38], [-0.97, 0.21, 0.05], [0.32, 0.09, 0.85], 0, 0.2, 0.12],
+  [0, -0.65, -0.2, 1.09, 0.195, 0.085, -0.018, [0.08, 0.8, 0.47], null, [1, 0, 0], 0, 0.35, 0],
+  [-0.7, -0.95, -0.75, 0.92, 0.24, 0.13, 0.02, [0.48, 0.93, 0.4], [0.91, 0.36, 0.23], [0.27, 0.2, -0.89], 0.1, 0.55, 0.1],
   [-1.6, -1.3, -1.3, 0.62, 0.2, 0.16, 0.03, [0.5, 1.4, 0.1], [0.25, 0.93, -0.25], [0, -0.2, -1], 0.6, 0.85, 0.2],
-  [-2.9, -1.55, -1.85, 0.12, 0.1, 0.2, 0.045, [0.2, 1.62, -0.24], [-0.82, -0.3, 0.42], [0, -0.7, -0.7], 1, 1.15, 0.25],
+  [-2.9, -1.55, -1.85, 0.12, 0.1, 0.2, 0.045, [0.2, 1.62, -0.18], [-0.69, -0.52, 0.52], [0.44, -0.4, -0.04], 1, 1.15, 0.25],
 ];
+// Address posture for the longest and shortest clubs (others blend between them) and for the putter:
+// forward bend, half stance width, ball position, hands [x,y,z], extra side tilt, share of the club's
+// length the hands sit above the ground, and how far each shoulder reaches forward and down
+const STANCE = {
+  long: { bend: 0.75, width: 0.25, ball: 0.13, hands: [0.04, 0.7, 0.33], side: 0.06, lie: 0.85, L: [0.16, -0.03], R: [0.25, 0.25] },
+  short: { bend: 0.68, width: 0.17, ball: 0.01, hands: [0.02, 0.73, 0.34], side: 0, lie: 0.79, L: [0.2, -0.05], R: [0.23, 0.25] },
+  putt: { bend: 0.8, width: 0.15, ball: 0.05, hands: [0, 0.69, 0.13], side: 0.1, lie: 0.96, L: [0.18, -0.05], R: [0.4, -0.05] },
+};
+const blend = (a, b, t) => (Array.isArray(a) ? a.map((x, i) => lerp(x, b[i], t)) : lerp(a, b, t));
 const flat = (r) => [r[1], r[2], r[3], r[4], r[5], r[6], ...r[7], r[10], r[11], r[12]];
 for (const T of [BACK, THROUGH]) T.forEach((r) => { r.num = flat(r); });
 
@@ -64,14 +74,16 @@ export function parseGolfer(buf) {
   const nv = meta.verts; let o = 4 + n;
   const take = (T, len) => { const a = new T(buf, o, len); o += a.byteLength; return a; };
   const p = take(Int16Array, nv * 4), nor = take(Int8Array, nv * 4), uv = take(Uint16Array, nv * 2), si = take(Uint8Array, nv * 4), sw = take(Uint8Array, nv * 4), zone = take(Uint8Array, nv * 4), idx = take(Uint16Array, meta.tris * 3);
-  const pos = new Float32Array(nv * 3), uvf = new Float32Array(nv * 2), zn = new Float32Array(nv * 2), glove = meta.bones.indexOf('L_Hand');
+  const pos = new Float32Array(nv * 3), uvf = new Float32Array(nv * 2), zn = new Float32Array(nv * 2);
   for (let i = 0; i < nv; i++) {
     for (let k = 0; k < 3; k++) pos[i * 3 + k] = p[i * 4 + k] / 10000;
     uvf[i * 2] = uv[i * 2] / 65535; uvf[i * 2 + 1] = 1 - uv[i * 2 + 1] / 65535;
     let z = zone[i * 4] / 40; if (z === 2 && pos[i * 3] > 0) z = 6; // left hand wears the glove
     zn[i * 2] = z; zn[i * 2 + 1] = zone[i * 4 + 1] / 255 * 0.64;
   }
-  void glove;
+  const J = {}; meta.bones.forEach((b, i) => { J[b] = v3(...meta.joints[i]); });
+  const H = {}; for (const s of ['L', 'R']) H[s] = { f: v3(...meta.hand[s].f), k: v3(...meta.hand[s].k), p: v3(...meta.hand[s].p) };
+  const tris = poseHands({ pos, nor, idx, si, sw, zone: (i) => zn[i * 2], setFade: (i, v) => { zn[i * 2 + 1] = v; }, bones: meta.bones, joints: J, frames: H });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 4, true));
@@ -79,9 +91,7 @@ export function parseGolfer(buf) {
   g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4));
   g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4, true));
   g.setAttribute('aZone', new THREE.BufferAttribute(zn, 2));
-  g.setIndex(new THREE.BufferAttribute(idx, 1));
-  const J = {}; meta.bones.forEach((b, i) => { J[b] = v3(...meta.joints[i]); });
-  const H = {}; for (const s of ['L', 'R']) H[s] = { f: v3(...meta.hand[s].f), k: v3(...meta.hand[s].k), p: v3(...meta.hand[s].p) };
+  g.setIndex(new THREE.BufferAttribute(tris, 1));
   return { geo: g, bones: meta.bones, J, H, means: meta.means };
 }
 
@@ -102,9 +112,9 @@ function bodyMaterial(colors, means) {
         const vec3 LW = vec3(0.3, 0.6, 0.1);
         float lr = dot(tx, LW) / dot(mn, LW);
         if (zi == 5) diffuseColor.rgb = tx;
-        else if (zi == 2 || zi == 3) { diffuseColor.rgb = tn * min(tx / mn, vec3(1.6)); gRough = 0.72; }
+        else if (zi == 2 || zi == 3) { diffuseColor.rgb = tn * mix(min(tx / mn, vec3(1.6)), vec3(1.0), zi == 2 ? vZone.y : 0.0); gRough = 0.72; }
         else if (zi == 4) diffuseColor.rgb = tn * clamp(pow(lr, 0.5), 0.35, 1.05);
-        else if (zi == 6) diffuseColor.rgb = tn * clamp(pow(lr, 0.6), 0.3, 1.05);
+        else if (zi == 6) diffuseColor.rgb = tn * mix(clamp(pow(lr, 0.6), 0.3, 1.05), 0.95, vZone.y);
         else {
           diffuseColor.rgb = tn * clamp(pow(lr, 0.9), 0.0, 1.5);
           if (zi == 0) { // polo sleeve ends in a hem; past it is bare arm
@@ -191,7 +201,7 @@ export function buildGolfer(colors) {
   const head = new THREE.Mesh(new THREE.BufferGeometry(), dark);
   club.add(grip, shaft, head);
 
-  let id = 'DR', len = 1.13, putt = false, bend0 = 0.62, crouch = 0, stance = 0.25, ballX = 0.12, hands0 = v3(0.03, 0.8, 0.47);
+  let id = 'DR', len = 1.13, putt = false, S = STANCE.long, bend0 = S.bend, crouch = 0, stance = S.width, ballX = S.ball, hands0 = v3(...S.hands);
   const ground = { L: 0, R: 0 };
   const pos = {}, rot = {}; names.forEach((n) => { pos[n] = v3(); rot[n] = new THREE.Quaternion(); });
   const off = (a, b, q) => _t3.copy(J[b]).sub(J[a]).applyQuaternion(q);
@@ -213,9 +223,8 @@ export function buildGolfer(colors) {
     pos[end].copy(mid).addScaledVector(b2, l2);
   }
 
-  const DIAG = 0.62; // the shaft crosses the palm diagonally
-  const wristOff = (s, q) => H[s].f.clone().multiplyScalar(0.082).addScaledVector(H[s].p, 0.03).applyQuaternion(q);
-  const gripAxis = {}; for (const s of ['L', 'R']) gripAxis[s] = H[s].k.clone().multiplyScalar(Math.cos(DIAG)).addScaledVector(H[s].f, Math.sin(DIAG));
+  const wristOff = (s, q) => H[s].f.clone().multiplyScalar(GRIP.f).addScaledVector(H[s].p, GRIP.p).applyQuaternion(q);
+  const gripAxis = {}; for (const s of ['L', 'R']) gripAxis[s] = H[s].k.clone().multiplyScalar(Math.cos(GRIP.diag)).addScaledVector(H[s].f, Math.sin(GRIP.diag));
 
   const clubFrame = (c, fn) => align(Y, X, c.clone().negate().normalize(), fn);
   const addressShaft = (g) => { // from the hands to a club head resting at the ball
@@ -245,6 +254,8 @@ export function buildGolfer(colors) {
       const frame = (T, s, out) => { out.copy(frameOf(T[s.i], T === BACK ? addr?.c || addressShaft(hands0) : impactShaft())); return out.slerp(frameOf(T[s.i + 1], T === BACK ? addr?.c || addressShaft(hands0) : impactShaft()), s.t); };
       if (sb) { frame(BACK, sb, qClub); if (st) qClub.slerp(frame(THROUGH, st, qb), down); } else frame(THROUGH, st, qClub);
     }
+    const atBall = putt ? 1 : clamp(1 - Math.abs(a) / 0.7, 0, 1) * (1 - clamp(opts.down || 0, 0, 1)); // how much of the address posture remains
+    P.side += S.side * atBall;
     const breathe = opts.t ? Math.sin(opts.t * 1.7) : 0;
     const bend = bend0 * P.bend + breathe * 0.004;
 
@@ -281,7 +292,7 @@ export function buildGolfer(colors) {
     for (const s of ['L', 'R']) {
       const cl = s + '_Clavicle', on = s === 'L' ? Math.max(0, a >= 0 ? reach : 0) : a < 0 ? reach : 0;
       attach(cl, 'Spine2');
-      rot[cl].copy(chest).multiply(qa.setFromAxisAngle(Y, (s === 'L' ? -1 : 1) * (on + (putt ? 0.1 : 0.08)))).multiply(qa.setFromAxisAngle(Z, (s === 'L' ? 1 : -1) * Math.max(0, on) * 0.35));
+      rot[cl].copy(chest).multiply(qa.setFromAxisAngle(Y, (s === 'L' ? -1 : 1) * (on + lerp(0.08, S[s][0], atBall)))).multiply(qa.setFromAxisAngle(Z, (s === 'L' ? 1 : -1) * (Math.max(0, on) * 0.35 - S[s][1] * atBall)));
       attach(s + '_UpperArm', cl);
     }
 
@@ -296,17 +307,19 @@ export function buildGolfer(colors) {
     const handQ = {}, armLen = J.L_UpperArm.distanceTo(J.L_Forearm) + J.L_Forearm.distanceTo(J.L_Hand);
     const aim = () => {
       c.set(0, -1, 0).applyQuaternion(qClub); fn.copy(X).applyQuaternion(qClub);
-      align(gripAxis.L, H.L.p, c, tmp.copy(fn).negate(), handQ.L ??= new THREE.Quaternion());
-      align(gripAxis.R, H.R.p, c, fn, handQ.R ??= new THREE.Quaternion());
+      for (const s of ['L', 'R']) { // palms face each other across the handle, turned a little so the thumbs sit on top
+        const sg = s === 'L' ? -1 : 1, r = GRIP.roll[s];
+        align(gripAxis[s], H[s].p, c, tmp.crossVectors(c, fn).multiplyScalar(Math.sin(r)).addScaledVector(fn, Math.cos(r)).multiplyScalar(sg), handQ[s] ??= new THREE.Quaternion());
+      }
     };
     aim();
-    const wrist = (s) => g.clone().addScaledVector(c, s === 'L' ? 0 : 0.088).sub(wristOff(s, handQ[s]));
+    const wrist = (s) => g.clone().addScaledVector(c, s === 'L' ? 0 : GRIP.gap).sub(wristOff(s, handQ[s]));
     for (let k = 0; k < 6; k++) for (const s of ['L', 'R']) {
       const w = wrist(s), d = w.distanceTo(pos[s + '_UpperArm']) - armLen * 0.985;
       if (d > 0) g.addScaledVector(tmp.copy(pos[s + '_UpperArm']).sub(w).normalize(), d);
       // the lead arm stays long going back, the trail arm long going through
-      const want = putt ? 0.9 : s === 'L' ? 0.965 * clamp(1 + a / 0.7, 0, 1) : a > -1.6 ? 0.95 * clamp(-a / 0.5, 0, 1) : 0.95 * clamp((2.6 + a) / 1, 0, 1);
-      if (d + armLen * 0.985 < armLen * want && k < 4 && (!putt || s === 'L')) { tmp.copy(w).sub(pos[s + '_UpperArm']); tmp.x *= clamp(Math.abs(a) / 0.7, 0, 1); g.addScaledVector(tmp.normalize(), armLen * want - (d + armLen * 0.985)); }
+      const want = putt ? 0 : s === 'L' ? 0.965 * clamp(1 + a / 0.7, 0, 1) : a > -1.6 ? 0.95 * clamp(-a / 0.5, 0, 1) : 0.95 * clamp((2.6 + a) / 1, 0, 1);
+      if (d + armLen * 0.985 < armLen * want && k < 4) { tmp.copy(w).sub(pos[s + '_UpperArm']); tmp.x *= clamp(Math.abs(a) / 0.7, 0, 1); g.addScaledVector(tmp.normalize(), armLen * want - (d + armLen * 0.985)); }
     }
     for (const s of ['L', 'R']) {
       const sg = s === 'L' ? 1 : -1, w = wrist(s);
@@ -338,17 +351,17 @@ export function buildGolfer(colors) {
   function setClub(cid) {
     id = cid; len = clubLength(id); putt = id === 'PT'; addr = null;
     const k = clamp((1.13 - len) / 0.23, 0, 1); // 0 driver .. 1 wedge
-    bend0 = putt ? 0.86 : lerp(0.62, 0.76, k); stance = putt ? 0.15 : lerp(0.25, 0.17, k); ballX = putt ? 0.05 : lerp(0.13, 0.01, k);
-    hands0 = putt ? v3(0.02, 0.76, 0.4) : v3(lerp(0.02, 0.05, k), lerp(0.8, 0.74, k), lerp(0.47, 0.43, k));
+    S = {}; for (const n in STANCE.long) S[n] = putt ? STANCE.putt[n] : blend(STANCE.long[n], STANCE.short[n], k);
+    bend0 = S.bend; stance = S.width; ballX = S.ball; hands0 = v3(...S.hands);
     shaft.scale.y = len; head.geometry.dispose(); head.geometry = headGeometry(id); head.position.set(0, -len, 0);
     head.material = id === 'DR' || isWood(id) || isHybrid(id) ? dark : steel;
     const gl = { ...ground }; ground.L = ground.R = 0;
     root.position.set(0, 0, 0); ballAt.copy(headAt(hands0, addressShaft(hands0))).setY(0.02); pose(0);
     // after reach limits, re-aim the club so its head sits exactly on the turf
     // shorter clubs need more bend and knee flex: crouch until the shaft sits at a natural angle
-    const lie = putt ? 0.93 : lerp(0.78, 0.88, k); crouch = 0;
+    crouch = 0;
     for (let i = 0; i < 24; i++) {
-      const hx = hands0.x; hands0.copy(g); hands0.x = lerp(g.x, hx, i < 16 ? 1 : 0); const high = g.y - 0.018 - lie * (len - 0.07);
+      hands0.copy(g).setX(S.hands[0]); const high = g.y - 0.018 - S.lie * (len - 0.07);
       if (high > 0) { bend0 = Math.min(putt ? 1.04 : 0.9, bend0 + high * 0.5); crouch = Math.min(0.05, crouch + high * 0.25); }
       addr = null; pose(0);
     }

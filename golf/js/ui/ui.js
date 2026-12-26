@@ -54,7 +54,7 @@ export async function promptDialog(title, value = '', placeholder = '') {
 
 export function slider({ label, min, max, step = 1, value, unit = '', fmt, onInput }) {
   const out = h('span', { class: 'sl-val' });
-  const show = (v) => { out.textContent = fmt ? fmt(v) : `${v}${unit}`; };
+  const show = (v) => { out.textContent = fmt ? fmt(v) : `${+(+v).toFixed(2)}${unit}`; };
   const inp = h('input', { type: 'range', min, max, step, value });
   inp.addEventListener('input', () => { show(+inp.value); onInput?.(+inp.value); });
   show(value);
@@ -129,6 +129,7 @@ export const ICONS = {
   fit: P('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
   dice: P('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>'),
   check: P('<path d="M5 12l5 5L20 7"/>'),
+  up: P('<path d="M6 15l6-6 6 6"/>'),
   x: P('<path d="M6 6l12 12M18 6L6 18"/>'),
   rotate: P('<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>'),
   minus: P('<path d="M5 12h14"/>'),

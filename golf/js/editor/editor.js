@@ -34,6 +34,9 @@ export class Editor {
     this.pointers = new Map();
     this.pending = null;
     this.dirty = true;
+    this.small = matchMedia('(max-width: 759px), (max-height: 500px)'); // phones: settings open as a slim bar
+    this.sheetPart = {}; // last setting used, per kind of item
+    this.sheetFull = !this.small.matches;
     this.buildDom();
     this.fit();
     this.recompute();
@@ -47,7 +50,7 @@ export class Editor {
     const root = this.root = h('div', { class: 'editor' });
     this.canvas = h('canvas', { class: 'ed-canvas' });
     this.ctx = this.canvas.getContext('2d');
-    const top = h('div', { class: 'ed-top' },
+    const top = this.topBar = h('div', { class: 'ed-top' },
       h('button', { class: 'hbtn', onclick: () => this.exit() }, icon('back')),
       h('button', { class: 'ed-title', onclick: () => this.openHoleSheet() }, h('b', { class: 'ed-name' }), h('span', { class: 'ed-meta' })),
       h('button', { class: 'hbtn ed-undo', onclick: () => this.undo() }, icon('undo')),
@@ -69,7 +72,7 @@ export class Editor {
     root.append(this.canvas, top, this.hint, this.floatR, this.doneBar, this.brushBar, this.tray, this.sheet, this.dock);
     document.getElementById('app').append(root);
     this.bindPointer();
-    window.addEventListener('resize', this.onResize = () => { this.resize(); this.dirty = true; });
+    window.addEventListener('resize', this.onResize = () => { this.resize(); this.layoutSheet(); this.dirty = true; });
     this.resize();
     this.setTab('shapes');
     this.updateTop();
@@ -89,10 +92,15 @@ export class Editor {
     this.root.querySelector('.ed-undo').disabled = !this.undoStack.length;
     this.root.querySelector('.ed-redo').disabled = !this.redoStack.length;
   }
-  setHint(t) { this.hint.textContent = t || ''; this.hint.classList.toggle('show', !!t); }
+  setHint(t) {
+    this.hint.textContent = t || ''; this.hint.classList.toggle('show', !!t);
+    clearTimeout(this.hintTimer);
+    if (this.small.matches) this.hintTimer = setTimeout(() => this.hint.classList.remove('show'), 5000); // don't keep covering the course
+  }
 
   setTab(k) {
     sfx.tick();
+    this.holeSheetOpen = false; this.select(null); // put away open settings so the new tab's pieces show
     this.tab = k;
     this.dock.querySelectorAll('.dk').forEach((b) => b.classList.toggle('on', b.classList.contains(`dk-${k}`)));
     this.tray.innerHTML = ''; this.brushBar.innerHTML = ''; this.brushBar.classList.remove('show');
@@ -134,16 +142,29 @@ export class Editor {
   }
   buildBrushBar() {
     this.brushBar.innerHTML = '';
-    this.brushBar.classList.add('show');
+    this.brushBar.classList.add('show'); this.brushBar.dataset.mode = this.brush.mode;
+    this.last = h('div', { class: 'bb-last' });
     this.brushBar.append(
       segmented([['single', 'Single'], ['brush', 'Brush'], ['erase', 'Eraser']], this.brush.mode, (v) => {
-        this.brush.mode = v;
+        this.brush.mode = v; this.brushBar.dataset.mode = v;
         if (v === 'erase') { this.tool = { mode: 'erase' }; this.tray.querySelectorAll('.tr-item').forEach((x) => x.classList.remove('on')); this.setHint('Drag over trees and objects to remove them'); }
         else if (this.tool.mode === 'erase') this.tool = { mode: 'select' };
       }),
       slider({ label: 'Size', min: 4, max: 40, value: this.brush.size, unit: 'm', onInput: (v) => { this.brush.size = v; } }),
-      slider({ label: 'Density', min: 0.1, max: 1, step: 0.05, value: this.brush.density, fmt: (v) => `${Math.round(v * 100)}%`, onInput: (v) => { this.brush.density = v; } }));
+      slider({ label: 'Density', min: 0.1, max: 1, step: 0.05, value: this.brush.density, fmt: (v) => `${Math.round(v * 100)}%`, onInput: (v) => { this.brush.density = v; } }),
+      this.last);
+    this.renderLast();
   }
+  // On phones, planting doesn't open the settings: the piece just placed can be edited from the brush bar
+  renderLast() {
+    if (!this.last) return;
+    const o = this.sel?.kind === 'object' ? this.selectedItem() : null;
+    this.last.replaceChildren(...(o ? [
+      btn(`${icon('edit').outerHTML}<span>Edit ${OBJ[o.kind].label}</span>`, () => { this.stopPlacing(); this.refreshSheet(true); this.keepInView(); }, 'ghost sm'),
+      h('button', { class: 'hbtn sm', 'aria-label': 'Delete', onclick: () => this.removeObject(o) }, icon('trash'))] : [h('span', { class: 'note' }, 'Tap the map to place')]));
+  }
+  stopPlacing() { this.tool = { mode: 'select' }; this.tray.querySelectorAll('.tr-item').forEach((x) => x.classList.remove('on')); }
+  removeObject(o) { this.pushUndo(); this.hole.objects = this.hole.objects.filter((x) => x !== o); this.commit(); this.select(null); }
   pickItem(it, el) {
     sfx.tick(); haptic('light');
     this.tray.querySelectorAll('.tr-item').forEach((x) => x.classList.remove('on'));
@@ -171,11 +192,31 @@ export class Editor {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
     x0 -= 30; x1 += 30; y0 -= 30; y1 += 30;
-    const topPad = 70, botPad = 190;
-    const sc = Math.min(this.W / (x1 - x0), (this.H - topPad - botPad) / (y1 - y0));
+    const v = this.viewRect(), topPad = v.top, botPad = this.H - v.bottom;
+    this.glide = null;
+    const sc = Math.min(this.W / (x1 - x0), Math.max(80, this.H - topPad - botPad) / (y1 - y0));
     this.scale = clamp(sc, 0.3, 40);
     this.cx = (x0 + x1) / 2;
     this.cy = (y0 + y1) / 2 - ((botPad - topPad) / 2) / this.scale;
+  }
+  // The part of the map not covered by bars and panels
+  viewRect() {
+    const has = (el) => el.classList.contains('show');
+    const low = !this.small.matches ? this.tray : has(this.sheet) ? this.sheet : has(this.brushBar) ? this.brushBar : has(this.tray) ? this.tray : this.dock;
+    return { top: this.topBar.offsetHeight, bottom: low.offsetTop };
+  }
+  // Slide the map just enough that the selected piece isn't hidden behind the settings
+  keepInView() {
+    const it = this.selectedItem(), s = this.sel; if (!it || s.kind === 'route' || !this.small.matches) return;
+    const pts = (s.kind === 'shape' ? it.pts : s.kind === 'feature' ? [[it.x, it.y], ...this.featureHandles(it).map((q) => [q.x, q.y])] : [[it.x, it.y]]).map((q) => this.w2s(q[0], q[1]));
+    const v = this.viewRect(), pad = 26;
+    const shift = (n, a, b) => {
+      let lo = Math.min(...pts.map((q) => q[n])), hi = Math.max(...pts.map((q) => q[n]));
+      if (hi - lo > b - a) { if (!this.tapAt) return 0; lo = hi = this.tapAt[n]; } // bigger than the screen: keep the spot that was tapped
+      return lo < a ? a - lo : hi > b ? b - hi : 0;
+    };
+    const dx = shift(0, pad, this.W - pad), dy = shift(1, v.top + pad, v.bottom - pad);
+    if (dx || dy) this.glide = { cx: this.cx - dx / this.scale, cy: this.cy + dy / this.scale };
   }
   w2s(x, y) { return [(x - this.cx) * this.scale + this.W / 2, (this.cy - y) * this.scale + this.H / 2]; }
   s2w(sx, sy) { return [(sx - this.W / 2) / this.scale + this.cx, this.cy - (sy - this.H / 2) / this.scale]; }
@@ -228,6 +269,11 @@ export class Editor {
   loop() {
     if (this.dead) return;
     requestAnimationFrame(() => this.loop());
+    const g = this.glide;
+    if (g) {
+      this.cx += (g.cx - this.cx) * 0.22; this.cy += (g.cy - this.cy) * 0.22; this.dirty = true;
+      if (Math.hypot(g.cx - this.cx, g.cy - this.cy) * this.scale < 0.5) { this.cx = g.cx; this.cy = g.cy; this.glide = null; }
+    }
     if (!this.dirty) return;
     this.dirty = false;
     this.render();
@@ -537,6 +583,7 @@ export class Editor {
     }, { passive: false });
   }
   zoomAt(sx, sy, f) {
+    this.glide = null;
     const [wx, wy] = this.s2w(sx, sy);
     this.scale = clamp(this.scale * f, 0.25, 60);
     this.cx = wx - (sx - this.W / 2) / this.scale;
@@ -547,6 +594,7 @@ export class Editor {
   pDown(e) {
     (() => { try { this.canvas.setPointerCapture(e.pointerId); } catch { /* synthetic */ } })();
     const p = this.pos(e);
+    this.glide = null;
     this.pointers.set(e.pointerId, p);
     if (this.pointers.size === 2) {
       // start pinch; abandon single-finger gesture
@@ -646,6 +694,7 @@ export class Editor {
     if (this.pinch) { if (this.pointers.size < 2) this.pinch = null; this.drag = null; return; }
     const dr = this.drag; this.drag = null;
     if (!dr || cancelled) return;
+    this.tapAt = dr.last;
     const [wx, wy] = this.s2w(...dr.last);
     const mode = this.tool.mode;
     if (this.pending?.kind === 'brush' || this.pending?.kind === 'erase') { this.pending = null; this.commit(); this.dirty = true; return; }
@@ -663,7 +712,7 @@ export class Editor {
       }
       const hit = dr.hit;
       if (!hit) { this.select(null); return; }
-      if (hit.kind === 'point') { this.sel.point = hit.i; this.refreshSheet(); this.dirty = true; return; }
+      if (hit.kind === 'point') { this.sel.point = hit.i; this.sheetPart[hit.shape.type] = 'Points'; this.refreshSheet(); this.dirty = true; return; }
       if (hit.kind === 'mid') { this.pushUndo(); const sh = hit.shape, a = sh.pts[hit.i], b = sh.pts[(hit.i + 1) % sh.pts.length]; sh.pts.splice(hit.i + 1, 0, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); this.sel.point = hit.i + 1; this.commit(); return; }
       if (hit.kind === 'shape') return this.select({ kind: 'shape', id: hit.shape.id });
       if (hit.kind === 'object') return this.select({ kind: 'object', id: hit.o.id });
@@ -726,12 +775,11 @@ export class Editor {
       this.hole.objects.push(o);
       this.commit(); haptic('light'); sfx.tick();
       this.sel = { kind: 'object', id: o.id };
-      this.refreshSheet(true);
+      if (this.small.matches) this.renderLast(); else this.refreshSheet(true);
     }
   }
   afterPlaceShape(sh) {
-    this.tray.querySelectorAll('.tr-item').forEach((x) => x.classList.remove('on'));
-    this.tool = { mode: 'select' };
+    this.stopPlacing();
     this.select({ kind: 'shape', id: sh.id });
     this.setHint('Drag the yellow points to reshape · tap + to add a point');
   }
@@ -831,24 +879,67 @@ export class Editor {
     return null;
   }
   select(sel) {
+    if (sel?.id !== this.sel?.id) this.sheetFull = !this.small.matches;
     this.sel = sel;
     if (sel) { sfx.tick(); haptic('light'); }
     this.refreshSheet(true);
+    if (sel && !this.drag) this.keepInView();
     this.dirty = true;
   }
-  closeSheet() { this.sheet.classList.remove('show'); this.sheet.innerHTML = ''; this.root.classList.remove('sheet-open'); }
-  sheetFrame(title, ...content) {
-    this.sheet.innerHTML = '';
-    const head = h('div', { class: 'sh-head' }, h('div', { class: 'sh-grab' }), h('b', {}, title), h('button', { class: 'hbtn sm', onclick: () => { this.select(null); this.closeSheet(); } }, icon('x')));
-    let collapsed = false;
-    head.querySelector('.sh-grab').onclick = () => { collapsed = !collapsed; this.sheet.classList.toggle('collapsed', collapsed); };
-    head.querySelector('b').onclick = () => { collapsed = !collapsed; this.sheet.classList.toggle('collapsed', collapsed); };
-    this.sheet.append(head, h('div', { class: 'sh-body' }, ...content));
+  closeSheet() { this.holeSheetOpen = false; this.sheet.classList.remove('show'); this.sheet.innerHTML = ''; this.root.classList.remove('sheet-open'); }
+  // The settings panel. Rows are tagged with part(). Slim, it shows one part at a time with a strip of
+  // names to switch between them; expanded, it lists everything.
+  sheetFrame(title, { key, first, dup, del }, ...content) {
+    const strip0 = this.sheetKey === key ? this.sheet.querySelector('.sh-tabs')?.scrollLeft || 0 : 0;
+    const tool = (ic, label, fn, cls = '') => h('button', { class: `hbtn sm ${cls}`, title: label, 'aria-label': label, onclick: () => { sfx.click(); haptic('light'); fn(); } }, icon(ic));
+    const close = () => { if (this.tool.mode === 'route') this.stopPlacing(); this.select(null); this.closeSheet(); };
+    const head = h('div', { class: 'sh-head' }, h('div', { class: 'sh-grab' }), h('b', {}, title),
+      dup && tool('copy', 'Duplicate', dup, 'slim-only'), del && tool('trash', 'Delete', del, 'slim-only sh-del'),
+      tool('up', 'All settings', () => this.setSheetFull(!this.sheetFull), 'sh-more'), tool('x', 'Close', close));
+    // tap the title to expand or shrink; swipe up to expand, down to shrink and then close
+    head.addEventListener('pointerdown', (e) => {
+      const y0 = e.clientY, onButton = !!e.target.closest('button');
+      window.addEventListener('pointerup', (u) => {
+        const d = u.clientY - y0;
+        if (Math.abs(d) < 10) { if (!onButton) this.setSheetFull(!this.sheetFull); } else if (d < -26) this.setSheetFull(true); else if (d > 26) { if (this.sheetFull) this.setSheetFull(false); else close(); }
+      }, { once: true });
+    });
+    const body = h('div', { class: 'sh-body' }, ...content.flat());
+    const names = [...new Set([...body.querySelectorAll('[data-part]')].map((el) => el.dataset.part).filter(Boolean))];
+    const strip = h('div', { class: 'sh-tabs' }, names.length > 1 ? names.map((n) => h('button', { 'data-name': n, onclick: () => { sfx.tick(); this.showPart(n); } }, n)) : null);
+    this.sheet.replaceChildren(head, body, strip);
+    this.sheetKey = key;
+    if (this.small.matches) this.setHint('');
     this.sheet.classList.add('show'); this.root.classList.add('sheet-open');
+    this.showPart(names.includes(this.sheetPart[key]) ? this.sheetPart[key] : first || names[0], strip0);
+    this.layoutSheet();
+  }
+  showPart(name, scroll) {
+    this.sheetPart[this.sheetKey] = name;
+    const body = this.sheet.querySelector('.sh-body'), strip = this.sheet.querySelector('.sh-tabs'); if (!body) return;
+    body.querySelectorAll('[data-part]').forEach((el) => el.classList.toggle('off', el.dataset.part !== name));
+    body.querySelectorAll('.sec').forEach((el) => el.classList.toggle('off', !el.querySelector('[data-part]:not(.off)')));
+    body.scrollTop = 0; this.centerChoices();
+    strip.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.name === name));
+    if (scroll != null) strip.scrollLeft = scroll;
+    const b = strip.querySelector('.on'); if (!b) return;
+    const left = b.offsetLeft - 44, right = b.offsetLeft + b.offsetWidth + 44 - strip.clientWidth;
+    if (strip.scrollLeft > left) strip.scrollLeft = left; else if (strip.scrollLeft < right) strip.scrollLeft = right;
+  }
+  // Option rows scroll sideways in the slim view: bring the current choice into sight
+  centerChoices() {
+    this.sheet.querySelectorAll('.seg .on, .climate-grid .on').forEach((b) => { const r = b.getBoundingClientRect(), p = b.parentElement, q = p.getBoundingClientRect(); p.scrollLeft += r.left - q.left - (q.width - r.width) / 2; });
+  }
+  setSheetFull(v) { this.sheetFull = v; this.layoutSheet(); if (!v) this.showPart(this.sheetPart[this.sheetKey]); this.sheet.scrollTop = 0; }
+  layoutSheet() {
+    this.sheet.classList.toggle('slim', !this.sheetFull);
+    const more = this.sheet.querySelector('.sh-more'); if (more) more.title = this.sheetFull ? 'Show less' : 'All settings';
   }
   refreshSheet(reset) {
     const s = this.sel, it = this.selectedItem();
+    this.renderLast();
     if (!s || !it) { if (!this.holeSheetOpen) this.closeSheet(); return; }
+    if (this.tool.mode === 'place' && s.kind === 'object' && this.small.matches) return; // still planting: leave the tray up
     this.holeSheetOpen = false;
     const ch = (fn, recompute = true) => (v) => { this.pushUndoThrottled(); fn(v); this.commitLight(recompute); };
     if (s.kind === 'shape') this.shapeSheet(it, ch);
@@ -878,66 +969,66 @@ export class Editor {
   shapeSheet(sh, ch) {
     const def = SHAPES[sh.type], P = sh.props;
     const line = def.kind === 'line';
-    const kids = [];
+    const kids = [], add = (name, el) => kids.push(part(name, el));
     const swap = { bunker: ['bunker', 'fbunker', 'pot', 'waste'], fbunker: ['bunker', 'fbunker', 'pot', 'waste'], pot: ['bunker', 'fbunker', 'pot', 'waste'], waste: ['waste', 'native', 'bunker'], rough: ['rough', 'deep', 'native'], deep: ['rough', 'deep', 'native'], native: ['native', 'rough', 'deep', 'waste'], path: ['path', 'trail'], trail: ['trail', 'path'] }[sh.type];
-    if (swap) kids.push(h('div', { class: 'row' }, h('span', {}, 'Type'), select(swap.map((t) => [t, SHAPES[t].label]), sh.type, (v) => { this.pushUndo(); sh.type = v; sh.props = { ...SHAPES[v].props, ...sh.props }; this.commit(); this.refreshSheet(); })));
+    if (swap) add('Type', h('div', { class: 'row' }, h('span', {}, 'Type'), select(swap.map((t) => [t, SHAPES[t].label]), sh.type, (v) => { this.pushUndo(); sh.type = v; sh.props = { ...SHAPES[v].props, ...sh.props }; this.commit(); this.refreshSheet(); })));
     switch (sh.type) {
       case 'fairway':
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Mowing'), segmented([['stripes', 'Stripes'], ['checker', 'Checker'], ['diagonal', 'Diagonal'], ['lengthwise', 'Lengthwise'], ['none', 'None']], P.mow, ch((v) => { P.mow = v; }, false))));
-        kids.push(slider({ label: 'Stripe width', min: 3, max: 20, step: 0.5, value: P.stripe, unit: ' m', onInput: ch((v) => { P.stripe = v; }, false) }));
-        kids.push(slider({ label: 'First cut collar', min: 0, max: 5, step: 0.2, value: P.firstCut, unit: ' m', onInput: ch((v) => { P.firstCut = v; }, false) }));
-        kids.push(slider({ label: 'Turf tone', min: -1, max: 1, step: 0.05, value: P.tone, fmt: (v) => (v > 0 ? 'Lighter' : v < 0 ? 'Darker' : 'Natural'), onInput: ch((v) => { P.tone = v; }, false) }));
+        add('Mowing', h('div', { class: 'row' }, h('span', {}, 'Mowing'), segmented([['stripes', 'Stripes'], ['checker', 'Checker'], ['diagonal', 'Diagonal'], ['lengthwise', 'Lengthwise'], ['none', 'None']], P.mow, ch((v) => { P.mow = v; }, false))));
+        add('Stripes', slider({ label: 'Stripe width', min: 3, max: 20, step: 0.5, value: P.stripe, unit: ' m', onInput: ch((v) => { P.stripe = v; }, false) }));
+        add('Collar', slider({ label: 'First cut collar', min: 0, max: 5, step: 0.2, value: P.firstCut, unit: ' m', onInput: ch((v) => { P.firstCut = v; }, false) }));
+        add('Tone', slider({ label: 'Turf tone', min: -1, max: 1, step: 0.05, value: P.tone, fmt: (v) => (v > 0 ? 'Lighter' : v < 0 ? 'Darker' : 'Natural'), onInput: ch((v) => { P.tone = v; }, false) }));
         break;
       case 'green':
-        kids.push(dialRow('Slope direction (downhill)', P.slopeDir, ch((v) => { P.slopeDir = v; })));
-        kids.push(slider({ label: 'Slope', min: 0, max: 5, step: 0.1, value: P.slope, unit: '%', onInput: ch((v) => { P.slope = v; }) }));
-        kids.push(slider({ label: 'Undulation', min: 0, max: 1.5, step: 0.05, value: P.undulation, fmt: (v) => (v < 0.2 ? 'Flat' : v < 0.6 ? 'Gentle' : v < 1 ? 'Rolling' : 'Wild'), onInput: ch((v) => { P.undulation = v; }) }));
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Tiers'), segmented([[0, 'None'], [1, 'Two-tier'], [2, 'Three-tier']], P.tiers, ch((v) => { P.tiers = v; }))));
-        kids.push(slider({ label: 'Tier step height', min: 0.2, max: 1.5, step: 0.05, value: P.tierH, unit: ' m', onInput: ch((v) => { P.tierH = v; }) }));
-        kids.push(slider({ label: 'Elevation', min: -2, max: 3, step: 0.1, value: P.elevation, fmt: (v) => (v > 0.15 ? `Raised ${v.toFixed(1)}m` : v < -0.15 ? `Sunken ${(-v).toFixed(1)}m` : 'At grade'), onInput: ch((v) => { P.elevation = v; }) }));
-        kids.push(slider({ label: 'Green speed (Stimp)', min: 7, max: 14, step: 0.5, value: P.stimp, fmt: (v) => `${v} ${v < 9 ? '· slow' : v < 11 ? '· medium' : v < 12.5 ? '· fast' : '· lightning'}`, onInput: ch((v) => { P.stimp = v; }, false) }));
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Firmness'), segmented([[0, 'Soft'], [1, 'Medium'], [2, 'Firm']], P.firmness, ch((v) => { P.firmness = v; }, false))));
-        kids.push(slider({ label: 'Fringe width', min: 0, max: 3, step: 0.1, value: P.fringe, unit: ' m', onInput: ch((v) => { P.fringe = v; }, false) }));
-        kids.push(btn('Random pin position', () => { this.pushUndo(); const poly = shapePoly(sh); const c = polyCentroid(poly); for (let i = 0; i < 40; i++) { const x = c[0] + (Math.random() - 0.5) * 20, y = c[1] + (Math.random() - 0.5) * 20; if (pointInPoly(x, y, poly) && distToPolyline(x, y, poly, true) > 3) { this.hole.pin = { x, y }; break; } } this.commit(); }, 'ghost sm'));
+        add('Direction', dialRow('Slope direction (downhill)', P.slopeDir, ch((v) => { P.slopeDir = v; })));
+        add('Slope', slider({ label: 'Slope', min: 0, max: 5, step: 0.1, value: P.slope, unit: '%', onInput: ch((v) => { P.slope = v; }) }));
+        add('Undulation', slider({ label: 'Undulation', min: 0, max: 1.5, step: 0.05, value: P.undulation, fmt: (v) => (v < 0.2 ? 'Flat' : v < 0.6 ? 'Gentle' : v < 1 ? 'Rolling' : 'Wild'), onInput: ch((v) => { P.undulation = v; }) }));
+        add('Tiers', h('div', { class: 'row' }, h('span', {}, 'Tiers'), segmented([[0, 'None'], [1, 'Two-tier'], [2, 'Three-tier']], P.tiers, ch((v) => { P.tiers = v; }))));
+        add('Tier height', slider({ label: 'Tier step height', min: 0.2, max: 1.5, step: 0.05, value: P.tierH, unit: ' m', onInput: ch((v) => { P.tierH = v; }) }));
+        add('Elevation', slider({ label: 'Elevation', min: -2, max: 3, step: 0.1, value: P.elevation, fmt: (v) => (v > 0.15 ? `Raised ${v.toFixed(1)}m` : v < -0.15 ? `Sunken ${(-v).toFixed(1)}m` : 'At grade'), onInput: ch((v) => { P.elevation = v; }) }));
+        add('Speed', slider({ label: 'Green speed (Stimp)', min: 7, max: 14, step: 0.5, value: P.stimp, fmt: (v) => `${v} ${v < 9 ? '· slow' : v < 11 ? '· medium' : v < 12.5 ? '· fast' : '· lightning'}`, onInput: ch((v) => { P.stimp = v; }, false) }));
+        add('Firmness', h('div', { class: 'row' }, h('span', {}, 'Firmness'), segmented([[0, 'Soft'], [1, 'Medium'], [2, 'Firm']], P.firmness, ch((v) => { P.firmness = v; }, false))));
+        add('Fringe', slider({ label: 'Fringe width', min: 0, max: 3, step: 0.1, value: P.fringe, unit: ' m', onInput: ch((v) => { P.fringe = v; }, false) }));
+        add('Pin', btn('Random pin position', () => { this.pushUndo(); const poly = shapePoly(sh); const c = polyCentroid(poly); for (let i = 0; i < 40; i++) { const x = c[0] + (Math.random() - 0.5) * 20, y = c[1] + (Math.random() - 0.5) * 20; if (pointInPoly(x, y, poly) && distToPolyline(x, y, poly, true) > 3) { this.hole.pin = { x, y }; break; } } this.commit(); }, 'ghost sm'));
         break;
       case 'tee':
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Tee markers'), segmented(Object.entries(TEE_SETS).map(([k, v]) => [k, v.label]), P.set, ch((v) => { P.set = v; }, false))));
-        kids.push(slider({ label: 'Pad height', min: 0, max: 2.5, step: 0.1, value: P.raise, unit: ' m', onInput: ch((v) => { P.raise = v; }) }));
-        kids.push(h('p', { class: 'note' }, 'Drag the white circle to move where the ball is teed.'));
+        add('Markers', h('div', { class: 'row' }, h('span', {}, 'Tee markers'), segmented(Object.entries(TEE_SETS).map(([k, v]) => [k, v.label]), P.set, ch((v) => { P.set = v; }, false))));
+        add('Height', slider({ label: 'Pad height', min: 0, max: 2.5, step: 0.1, value: P.raise, unit: ' m', onInput: ch((v) => { P.raise = v; }) }));
+        add('Ball', h('p', { class: 'note' }, 'Drag the white circle to move where the ball is teed.'));
         break;
       case 'bunker': case 'fbunker': case 'pot':
-        kids.push(slider({ label: 'Depth', min: 0.2, max: 2.5, step: 0.05, value: P.depth, unit: ' m', onInput: ch((v) => { P.depth = v; }) }));
-        kids.push(slider({ label: 'Face', min: 0.3, max: 4, step: 0.1, value: P.lip, fmt: (v) => (v < 0.8 ? 'Sheer revetted' : v < 1.6 ? 'Steep' : v < 2.6 ? 'Sloped' : 'Shallow'), onInput: ch((v) => { P.lip = v; }) }));
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Sand'), segmented(Object.entries(SAND_COLORS).map(([k, v]) => [k, v.label]), P.sand, ch((v) => { P.sand = v; }, false))));
-        kids.push(toggle('Raked & rake in bunker', P.rake, ch((v) => { P.rake = v; }, false)));
+        add('Depth', slider({ label: 'Depth', min: 0.2, max: 2.5, step: 0.05, value: P.depth, unit: ' m', onInput: ch((v) => { P.depth = v; }) }));
+        add('Face', slider({ label: 'Face', min: 0.3, max: 4, step: 0.1, value: P.lip, fmt: (v) => (v < 0.8 ? 'Sheer revetted' : v < 1.6 ? 'Steep' : v < 2.6 ? 'Sloped' : 'Shallow'), onInput: ch((v) => { P.lip = v; }) }));
+        add('Sand', h('div', { class: 'row' }, h('span', {}, 'Sand'), segmented(Object.entries(SAND_COLORS).map(([k, v]) => [k, v.label]), P.sand, ch((v) => { P.sand = v; }, false))));
+        add('Rake', toggle('Raked & rake in bunker', P.rake, ch((v) => { P.rake = v; }, false)));
         break;
       case 'water':
-        kids.push(slider({ label: 'Depth', min: 0.5, max: 4, step: 0.1, value: P.depth, unit: ' m', onInput: ch((v) => { P.depth = v; }) }));
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Water'), segmented(Object.entries(WATER_COLORS).map(([k, v]) => [k, v.label]), P.color, ch((v) => { P.color = v; }, false))));
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Shoreline'), segmented([['grass', 'Grass'], ['rocks', 'Rocks'], ['sand', 'Beach'], ['wall', 'Stone Wall']], P.shore, ch((v) => { P.shore = v; }, false))));
-        kids.push(toggle('Fountain', P.fountain, ch((v) => { P.fountain = v; }, false)));
-        kids.push(toggle('Lily pads', P.lilies, ch((v) => { P.lilies = v; }, false)));
-        kids.push(toggle('Cattail reeds on shore', P.reeds, ch((v) => { P.reeds = v; }, false)));
+        add('Depth', slider({ label: 'Depth', min: 0.5, max: 4, step: 0.1, value: P.depth, unit: ' m', onInput: ch((v) => { P.depth = v; }) }));
+        add('Color', h('div', { class: 'row' }, h('span', {}, 'Water'), segmented(Object.entries(WATER_COLORS).map(([k, v]) => [k, v.label]), P.color, ch((v) => { P.color = v; }, false))));
+        add('Shoreline', h('div', { class: 'row' }, h('span', {}, 'Shoreline'), segmented([['grass', 'Grass'], ['rocks', 'Rocks'], ['sand', 'Beach'], ['wall', 'Stone Wall']], P.shore, ch((v) => { P.shore = v; }, false))));
+        add('Fountain', toggle('Fountain', P.fountain, ch((v) => { P.fountain = v; }, false)));
+        add('Lilies', toggle('Lily pads', P.lilies, ch((v) => { P.lilies = v; }, false)));
+        add('Reeds', toggle('Cattail reeds on shore', P.reeds, ch((v) => { P.reeds = v; }, false)));
         break;
       case 'rough': case 'deep':
-        kids.push(slider({ label: 'Grass tufts', min: 0, max: 1, step: 0.05, value: P.tufts, fmt: (v) => `${Math.round(v * 100)}%`, onInput: ch((v) => { P.tufts = v; }, false) }));
-        kids.push(slider({ label: 'Tone', min: -1, max: 1, step: 0.05, value: P.tone, fmt: (v) => (v > 0 ? 'Lighter' : v < 0 ? 'Darker' : 'Natural'), onInput: ch((v) => { P.tone = v; }, false) }));
+        add('Tufts', slider({ label: 'Grass tufts', min: 0, max: 1, step: 0.05, value: P.tufts, fmt: (v) => `${Math.round(v * 100)}%`, onInput: ch((v) => { P.tufts = v; }, false) }));
+        add('Tone', slider({ label: 'Tone', min: -1, max: 1, step: 0.05, value: P.tone, fmt: (v) => (v > 0 ? 'Lighter' : v < 0 ? 'Darker' : 'Natural'), onInput: ch((v) => { P.tone = v; }, false) }));
         break;
       case 'native': case 'waste':
-        kids.push(slider({ label: 'Tone', min: -1, max: 1, step: 0.05, value: P.tone, fmt: (v) => (v > 0 ? 'Lighter' : v < 0 ? 'Darker' : 'Natural'), onInput: ch((v) => { P.tone = v; }, false) }));
+        add('Tone', slider({ label: 'Tone', min: -1, max: 1, step: 0.05, value: P.tone, fmt: (v) => (v > 0 ? 'Lighter' : v < 0 ? 'Darker' : 'Natural'), onInput: ch((v) => { P.tone = v; }, false) }));
         break;
       case 'mulch':
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Flowers'), segmented([['mixed', 'Mixed'], ['red', 'Red'], ['white', 'White'], ['purple', 'Purple'], ['yellow', 'Yellow']], P.flowers, ch((v) => { P.flowers = v; }, false))));
+        add('Flowers', h('div', { class: 'row' }, h('span', {}, 'Flowers'), segmented([['mixed', 'Mixed'], ['red', 'Red'], ['white', 'White'], ['purple', 'Purple'], ['yellow', 'Yellow']], P.flowers, ch((v) => { P.flowers = v; }, false))));
         break;
       case 'path': case 'trail':
-        kids.push(slider({ label: 'Width', min: 0.8, max: 5, step: 0.1, value: P.width, unit: ' m', onInput: ch((v) => { P.width = v; }, false) }));
-        kids.push(h('div', { class: 'row' }, h('span', {}, 'Surface'), segmented(Object.entries(PATH_MATERIALS).map(([k, v]) => [k, v.label]), P.material, ch((v) => { P.material = v; }, false))));
+        add('Width', slider({ label: 'Width', min: 0.8, max: 5, step: 0.1, value: P.width, unit: ' m', onInput: ch((v) => { P.width = v; }, false) }));
+        add('Surface', h('div', { class: 'row' }, h('span', {}, 'Surface'), segmented(Object.entries(PATH_MATERIALS).map(([k, v]) => [k, v.label]), P.material, ch((v) => { P.material = v; }, false))));
         break;
       case 'creek':
-        kids.push(slider({ label: 'Width', min: 1.5, max: 12, step: 0.1, value: P.width, unit: ' m', onInput: ch((v) => { P.width = v; }) }));
-        kids.push(slider({ label: 'Depth', min: 0.3, max: 2.5, step: 0.05, value: P.depth, unit: ' m', onInput: ch((v) => { P.depth = v; }) }));
+        add('Width', slider({ label: 'Width', min: 1.5, max: 12, step: 0.1, value: P.width, unit: ' m', onInput: ch((v) => { P.width = v; }) }));
+        add('Depth', slider({ label: 'Depth', min: 0.3, max: 2.5, step: 0.05, value: P.depth, unit: ' m', onInput: ch((v) => { P.depth = v; }) }));
         break;
-      case 'oob': kids.push(h('p', { class: 'note' }, 'Balls coming to rest inside this zone are out of bounds (stroke and distance).')); break;
+      case 'oob': add('About', h('p', { class: 'note' }, 'Balls coming to rest inside this zone are out of bounds (stroke and distance).')); break;
       default: break;
     }
     const pointTools = h('div', { class: 'sh-points' },
@@ -948,45 +1039,48 @@ export class Editor {
     const area = !line ? polyArea(shapePoly(sh)) : 0;
     const u = this.settings.units;
     const info = !line ? `${u === 'm' ? Math.round(area) + ' m²' : Math.round(area * 10.764).toLocaleString() + ' sq ft'}` : '';
-    this.sheetFrame(`${def.label}${info ? ` · ${info}` : ''}`,
-      this.transformRow(sh), ...kids, pointTools,
-      this.actionsRow(() => { this.pushUndo(); const c = deepClone(sh); c.id = uid(); c.pts = c.pts.map((p) => [p[0] + 8, p[1] + 8]); if (c.props.sx != null) { c.props.sx += 8; c.props.sy += 8; } this.hole.shapes.push(c); this.commit(); this.select({ kind: 'shape', id: c.id }); },
-        () => { if (sh.type === 'tee' && this.hole.shapes.filter((s) => s.type === 'tee').length <= 1) { toast('A hole needs at least one tee box'); return; } this.pushUndo(); this.hole.shapes = this.hole.shapes.filter((s) => s !== sh); this.commit(); this.select(null); }));
+    const dup = () => { this.pushUndo(); const c = deepClone(sh); c.id = uid(); c.pts = c.pts.map((p) => [p[0] + 8, p[1] + 8]); if (c.props.sx != null) { c.props.sx += 8; c.props.sy += 8; } this.hole.shapes.push(c); this.commit(); this.select({ kind: 'shape', id: c.id }); };
+    const del = () => { if (sh.type === 'tee' && this.hole.shapes.filter((s) => s.type === 'tee').length <= 1) { toast('A hole needs at least one tee box'); return; } this.pushUndo(); this.hole.shapes = this.hole.shapes.filter((s) => s !== sh); this.commit(); this.select(null); };
+    this.sheetFrame(`${def.label}${info ? ` · ${info}` : ''}`, { key: sh.type, dup, del },
+      part('Resize', this.transformRow(sh)), kids, part('Points', pointTools), part('', this.actionsRow(dup, del)));
   }
   featureSheet(f, ch) {
-    this.sheetFrame(FEATURES[f.kind]?.label || 'Terrain',
-      slider({ label: 'Height', min: -12, max: 20, step: 0.1, value: f.h, fmt: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} m`, onInput: ch((v) => { f.h = v; }) }),
-      slider({ label: 'Width', min: 2, max: 150, step: 0.5, value: f.rx, unit: ' m', onInput: ch((v) => { f.rx = v; }) }),
-      slider({ label: 'Length', min: 2, max: 150, step: 0.5, value: f.ry, unit: ' m', onInput: ch((v) => { f.ry = v; }) }),
-      slider({ label: 'Rotation', min: 0, max: 180, step: 1, value: Math.round(((f.rot || 0) * 180 / Math.PI + 360) % 180), unit: '°', onInput: ch((v) => { f.rot = v * Math.PI / 180; }) }),
-      h('div', { class: 'row' }, h('span', {}, 'Profile'), segmented([['smooth', 'Rounded'], ['sharp', 'Peaked'], ['plateau', 'Flat-top']], f.profile, ch((v) => { f.profile = v; }))),
-      h('p', { class: 'note' }, 'Drag the yellow handles to stretch, the blue handle to rotate.'),
-      this.actionsRow(() => { this.pushUndo(); const c = { ...f, id: uid(), x: f.x + 10, y: f.y + 10 }; this.hole.features.push(c); this.commit(); this.select({ kind: 'feature', id: c.id }); },
-        () => { this.pushUndo(); this.hole.features = this.hole.features.filter((x) => x !== f); this.commit(); this.select(null); }));
+    const dup = () => { this.pushUndo(); const c = { ...f, id: uid(), x: f.x + 10, y: f.y + 10 }; this.hole.features.push(c); this.commit(); this.select({ kind: 'feature', id: c.id }); };
+    const del = () => { this.pushUndo(); this.hole.features = this.hole.features.filter((x) => x !== f); this.commit(); this.select(null); };
+    this.sheetFrame(FEATURES[f.kind]?.label || 'Terrain', { key: 'feature', dup, del },
+      part('Height', slider({ label: 'Height', min: -12, max: 20, step: 0.1, value: f.h, fmt: (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)} m`, onInput: ch((v) => { f.h = v; }) })),
+      part('Width', slider({ label: 'Width', min: 2, max: 150, step: 0.5, value: f.rx, unit: ' m', onInput: ch((v) => { f.rx = v; }) })),
+      part('Length', slider({ label: 'Length', min: 2, max: 150, step: 0.5, value: f.ry, unit: ' m', onInput: ch((v) => { f.ry = v; }) })),
+      part('Rotation', slider({ label: 'Rotation', min: 0, max: 180, step: 1, value: Math.round(((f.rot || 0) * 180 / Math.PI + 360) % 180), unit: '°', onInput: ch((v) => { f.rot = v * Math.PI / 180; }) })),
+      part('Profile', h('div', { class: 'row' }, h('span', {}, 'Profile'), segmented([['smooth', 'Rounded'], ['sharp', 'Peaked'], ['plateau', 'Flat-top']], f.profile, ch((v) => { f.profile = v; })))),
+      part('', h('p', { class: 'note' }, 'Drag the yellow handles to stretch, the blue handle to rotate.')),
+      part('', this.actionsRow(dup, del)));
   }
   objectSheet(o, ch) {
     const def = OBJ[o.kind];
     const same = Object.keys(OBJ).filter((k) => OBJ[k].cat === def.cat);
-    this.sheetFrame(def.label,
-      h('div', { class: 'row' }, h('span', {}, 'Kind'), select(same.map((k) => [k, OBJ[k].label]), o.kind, ch((v) => { o.kind = v; this.refreshSheet(); }, false))),
-      slider({ label: 'Size', min: 0.4, max: 2.2, step: 0.05, value: o.s || 1, fmt: (v) => `${Math.round(v * 100)}%`, onInput: ch((v) => { o.s = v; }, false) }),
-      slider({ label: 'Rotation', min: 0, max: 360, step: 1, value: Math.round(((o.r || 0) * 180 / Math.PI + 360) % 360), unit: '°', onInput: ch((v) => { o.r = v * Math.PI / 180; }, false) }),
-      btn('Shuffle shape', () => { this.pushUndo(); o.seed = Math.floor(Math.random() * 1e6); this.commit(); }, 'ghost sm'),
-      this.actionsRow(() => { this.pushUndo(); const c = { ...o, id: uid(), x: o.x + 3, y: o.y + 3, seed: Math.floor(Math.random() * 1e6) }; this.hole.objects.push(c); this.commit(); this.select({ kind: 'object', id: c.id }); },
-        () => { this.pushUndo(); this.hole.objects = this.hole.objects.filter((x) => x !== o); this.commit(); this.select(null); }));
+    const dup = () => { this.pushUndo(); const c = { ...o, id: uid(), x: o.x + 3, y: o.y + 3, seed: Math.floor(Math.random() * 1e6) }; this.hole.objects.push(c); this.commit(); this.select({ kind: 'object', id: c.id }); };
+    const del = () => this.removeObject(o);
+    this.sheetFrame(def.label, { key: 'object', first: 'Size', dup, del },
+      part('Kind', h('div', { class: 'row' }, h('span', {}, 'Kind'), select(same.map((k) => [k, OBJ[k].label]), o.kind, ch((v) => { o.kind = v; this.refreshSheet(); }, false)))),
+      part('Size', slider({ label: 'Size', min: 0.4, max: 2.2, step: 0.05, value: o.s || 1, fmt: (v) => `${Math.round(v * 100)}%`, onInput: ch((v) => { o.s = v; }, false) })),
+      part('Rotation', slider({ label: 'Rotation', min: 0, max: 360, step: 1, value: Math.round(((o.r || 0) * 180 / Math.PI + 360) % 360), unit: '°', onInput: ch((v) => { o.r = v * Math.PI / 180; }, false) })),
+      part('Shuffle', btn('Shuffle shape', () => { this.pushUndo(); o.seed = Math.floor(Math.random() * 1e6); this.commit(); }, 'ghost sm')),
+      part('', this.actionsRow(dup, del)));
   }
   openRouteSheet(pointIdx) {
     const r = this.hole.route;
-    this.sheetFrame('Line of Play',
-      h('p', { class: 'note' }, 'The line of play sets the hole yardage and where players aim off the tee on doglegs. Tap the map to add aim points.'),
-      h('div', { class: 'sh-points' }, h('span', { class: 'note' }, `${r.length} aim point${r.length === 1 ? '' : 's'}`),
+    this.sheetFrame('Line of Play', { key: 'route' },
+      part('', h('p', { class: 'note' }, 'The line of play sets the hole yardage and where players aim off the tee on doglegs. Tap the map to add aim points.')),
+      part('Aim points', h('div', { class: 'sh-points' }, h('span', { class: 'note' }, `${r.length} aim point${r.length === 1 ? '' : 's'}`),
         pointIdx != null ? btn('Delete point', () => { this.pushUndo(); r.splice(pointIdx, 1); this.commit(); this.openRouteSheet(); }, 'ghost sm') : null,
         btn('Clear all', () => { this.pushUndo(); r.length = 0; this.commit(); this.openRouteSheet(); }, 'ghost sm'),
-        btn('Done', () => { this.tool = { mode: 'select' }; this.sel = null; this.closeSheet(); this.tray.querySelectorAll('.tr-item').forEach((x) => x.classList.remove('on')); this.dirty = true; }, 'primary sm')));
+        btn('Done', () => { this.stopPlacing(); this.sel = null; this.closeSheet(); this.dirty = true; }, 'primary sm'))));
   }
   openHoleSheet(section) {
     this.select(null);
-    this.holeSheetOpen = true;
+    this.holeSheetOpen = true; this.sheetFull = !this.small.matches;
+    if (section === 'terrain') this.sheetPart.hole = 'Elevation';
     const hole = this.hole, T = hole.terrain, D = hole.decor;
     const ch = (fn, rc = true) => (v) => { this.pushUndoThrottled(); fn(v); this.commitLight(rc); };
     const climateCards = h('div', { class: 'climate-grid' }, Object.entries(CLIMATES).map(([k, c]) =>
@@ -995,7 +1089,7 @@ export class Editor {
         for (const s of hole.shapes) { if (s.type === 'water') s.props.color = c.water; if (s.type === 'bunker' || s.type === 'fbunker') s.props.sand = c.sand; }
         this.commit(); e.currentTarget.parentElement.querySelectorAll('.cl-card').forEach((x) => x.classList.remove('on')); e.currentTarget.classList.add('on');
       } }, h('b', {}, c.name), h('span', {}, c.blurb))));
-    const windRow = h('div', {});
+    const windRow = part('Wind', h('div', {}));
     const renderWind = () => {
       windRow.innerHTML = '';
       windRow.append(h('div', { class: 'row' }, h('span', {}, 'Wind'), segmented([...Object.entries(WIND_MODES).map(([k, v]) => [k, v.label]), ['fixed', 'Custom']], hole.wind.mode, ch((v) => { hole.wind.mode = v; renderWind(); }, false))));
@@ -1003,39 +1097,40 @@ export class Editor {
         windRow.append(slider({ label: 'Wind speed', min: 0, max: 15, step: 0.5, value: hole.wind.speed, fmt: (v) => (this.settings.units === 'm' ? `${Math.round(v * 3.6)} km/h` : `${Math.round(v * 2.237)} mph`), onInput: ch((v) => { hole.wind.speed = v; }, false) }));
         windRow.append(dialRow('Blowing toward', hole.wind.dir, ch((v) => { hole.wind.dir = v; }, false)));
       }
+      this.centerChoices();
     };
     renderWind();
     const parRow = h('div', { class: 'row' }, h('span', {}, 'Par'), segmented([['auto', `Auto (${suggestPar(hole)})`], [3, '3'], [4, '4'], [5, '5'], [6, '6']], hole.parAuto !== false ? 'auto' : hole.par, ch((v) => { if (v === 'auto') { hole.parAuto = true; hole.par = suggestPar(hole); } else { hole.parAuto = false; hole.par = v; } }, false)));
     const terrainSec = h('div', { class: 'sec' }, h('h4', {}, 'Land Shape'),
-      slider({ label: 'Elevation change (tee → green)', min: -30, max: 30, step: 0.5, value: T.elev, fmt: (v) => (v > 0 ? `Uphill +${v} m` : v < 0 ? `Downhill ${v} m` : 'Level'), onInput: ch((v) => { T.elev = v; }) }),
-      slider({ label: 'Side slope', min: -6, max: 6, step: 0.1, value: T.cross, fmt: (v) => (v > 0 ? `Rises right ${v}%` : v < 0 ? `Rises left ${-v}%` : 'None'), onInput: ch((v) => { T.cross = v; }) }),
-      slider({ label: 'Rolling ground', min: 0, max: 4, step: 0.05, value: T.roll, fmt: (v) => (v < 0.3 ? 'Flat' : v < 1 ? 'Gentle' : v < 2 ? 'Rolling' : 'Rugged'), onInput: ch((v) => { T.roll = v; }) }),
-      slider({ label: 'Roll size', min: 15, max: 150, step: 1, value: T.scale, unit: ' m', onInput: ch((v) => { T.scale = v; }) }),
-      btn(`${icon('dice').outerHTML}<span>New random ground</span>`, () => { this.pushUndo(); T.seed = Math.floor(Math.random() * 99999); this.commit(); }, 'ghost sm'));
-    this.sheetFrame('Hole Settings',
+      part('Elevation', slider({ label: 'Elevation change (tee → green)', min: -30, max: 30, step: 0.5, value: T.elev, fmt: (v) => (v > 0 ? `Uphill +${v} m` : v < 0 ? `Downhill ${v} m` : 'Level'), onInput: ch((v) => { T.elev = v; }) })),
+      part('Side slope', slider({ label: 'Side slope', min: -6, max: 6, step: 0.1, value: T.cross, fmt: (v) => (v > 0 ? `Rises right ${v}%` : v < 0 ? `Rises left ${-v}%` : 'None'), onInput: ch((v) => { T.cross = v; }) })),
+      part('Rolling', slider({ label: 'Rolling ground', min: 0, max: 4, step: 0.05, value: T.roll, fmt: (v) => (v < 0.3 ? 'Flat' : v < 1 ? 'Gentle' : v < 2 ? 'Rolling' : 'Rugged'), onInput: ch((v) => { T.roll = v; }) })),
+      part('Roll size', slider({ label: 'Roll size', min: 15, max: 150, step: 1, value: T.scale, unit: ' m', onInput: ch((v) => { T.scale = v; }) })),
+      part('New ground', btn(`${icon('dice').outerHTML}<span>New random ground</span>`, () => { this.pushUndo(); T.seed = Math.floor(Math.random() * 99999); this.commit(); }, 'ghost sm')));
+    this.sheetFrame('Hole Settings', { key: 'hole' },
       h('div', { class: 'sec' },
-        h('div', { class: 'row' }, h('span', {}, 'Name'), h('input', { class: 'field', value: hole.name, maxlength: 40, onchange: (e) => { this.pushUndo(); hole.name = e.target.value.trim() || 'Untitled'; this.commit(); } })),
-        parRow,
-        toggle('★ In my collection (available for courses)', hole.status === 'saved', ch((v) => { hole.status = v ? 'saved' : 'draft'; }, false))),
-      h('div', { class: 'sec' }, h('h4', {}, 'Climate'), climateCards),
+        part('Name', h('div', { class: 'row' }, h('span', {}, 'Name'), h('input', { class: 'field', value: hole.name, maxlength: 40, onchange: (e) => { this.pushUndo(); hole.name = e.target.value.trim() || 'Untitled'; this.commit(); } }))),
+        part('Par', parRow),
+        part('Collection', toggle('★ In my collection (available for courses)', hole.status === 'saved', ch((v) => { hole.status = v ? 'saved' : 'draft'; }, false)))),
+      h('div', { class: 'sec' }, h('h4', {}, 'Climate'), part('Climate', climateCards)),
       h('div', { class: 'sec' }, h('h4', {}, 'Conditions'),
-        h('div', { class: 'row' }, h('span', {}, 'Time of day'), segmented(Object.entries(TIMES).map(([k, v]) => [k, v.label]), hole.time, ch((v) => { hole.time = v; }, false))),
+        part('Time', h('div', { class: 'row' }, h('span', {}, 'Time of day'), segmented(Object.entries(TIMES).map(([k, v]) => [k, v.label]), hole.time, ch((v) => { hole.time = v; }, false)))),
         windRow,
-        h('div', { class: 'row' }, h('span', {}, 'Base ground'), segmented([['rough', 'Grass rough'], ['native', 'Native / desert']], hole.ground, ch((v) => { hole.ground = v; }, false)))),
+        part('Ground', h('div', { class: 'row' }, h('span', {}, 'Base ground'), segmented([['rough', 'Grass rough'], ['native', 'Native / desert']], hole.ground, ch((v) => { hole.ground = v; }, false))))),
       terrainSec,
       h('div', { class: 'sec' }, h('h4', {}, 'Property'),
-        slider({ label: 'Property width', min: 100, max: 400, step: 5, value: hole.width, unit: ' m', onInput: ch((v) => { hole.width = v; }) }),
-        slider({ label: 'Property length', min: 120, max: 750, step: 5, value: hole.length, unit: ' m', onInput: ch((v) => { hole.length = v; }) }),
-        toggle('White-stake out of bounds at property line', D.oobEdge, ch((v) => { D.oobEdge = v; }, false)),
-        toggle('Forest & scenery beyond the property', D.surround, ch((v) => { D.surround = v; }, false)),
-        toggle('Tee furniture (bench, ball washer, sign)', D.teeProps, ch((v) => { D.teeProps = v; }, false)),
-        toggle('Fairway yardage markers', D.markers, ch((v) => { D.markers = v; }, false)),
-        toggle('Hazard & boundary stakes', D.stakes, ch((v) => { D.stakes = v; }, false))),
+        part('Width', slider({ label: 'Property width', min: 100, max: 400, step: 5, value: hole.width, unit: ' m', onInput: ch((v) => { hole.width = v; }) })),
+        part('Length', slider({ label: 'Property length', min: 120, max: 750, step: 5, value: hole.length, unit: ' m', onInput: ch((v) => { hole.length = v; }) })),
+        part('Boundary', toggle('White-stake out of bounds at property line', D.oobEdge, ch((v) => { D.oobEdge = v; }, false))),
+        part('Scenery', toggle('Forest & scenery beyond the property', D.surround, ch((v) => { D.surround = v; }, false))),
+        part('Tee items', toggle('Tee furniture (bench, ball washer, sign)', D.teeProps, ch((v) => { D.teeProps = v; }, false))),
+        part('Yardage', toggle('Fairway yardage markers', D.markers, ch((v) => { D.markers = v; }, false))),
+        part('Stakes', toggle('Hazard & boundary stakes', D.stakes, ch((v) => { D.stakes = v; }, false)))),
       h('div', { class: 'sec' }, h('h4', {}, 'Start Over'),
-        h('div', { class: 'sh-actions' },
+        part('Start over', h('div', { class: 'sh-actions' },
           btn(`${icon('dice').outerHTML}<span>Generate new layout</span>`, () => this.regenerate(), 'ghost sm'),
-          btn(`${icon('trash').outerHTML}<span>Clear everything</span>`, async () => { if (await confirmDialog('Clear hole?', 'Removes all shapes, terrain and objects. You can undo this.', 'Clear', true)) { this.pushUndo(); const keepTee = hole.shapes.filter((s) => s.type === 'tee' || s.type === 'green'); hole.shapes = keepTee; hole.features = []; hole.objects = []; hole.route = []; this.commit(); } }, 'danger sm'))));
-    if (section === 'terrain') setTimeout(() => terrainSec.scrollIntoView({ behavior: 'smooth' }), 100);
+          btn(`${icon('trash').outerHTML}<span>Clear everything</span>`, async () => { if (await confirmDialog('Clear hole?', 'Removes all shapes, terrain and objects. You can undo this.', 'Clear', true)) { this.pushUndo(); const keepTee = hole.shapes.filter((s) => s.type === 'tee' || s.type === 'green'); hole.shapes = keepTee; hole.features = []; hole.objects = []; hole.route = []; this.commit(); } }, 'danger sm')))));
+    if (section === 'terrain' && this.sheetFull) setTimeout(() => terrainSec.scrollIntoView({ behavior: 'smooth' }), 100);
   }
   async regenerate() {
     const parSel = await modal({ title: 'Generate a new layout', body: h('p', {}, `Creates a fresh ${CLIMATES[this.hole.climate].name} layout you can then customize. Your current design can be restored with Undo.`), actions: [{ label: 'Par 3', value: 3 }, { label: 'Par 4', value: 4 }, { label: 'Par 5', value: 5 }, { label: 'Cancel', value: null, cls: 'ghost' }] });
@@ -1069,6 +1164,8 @@ export class Editor {
 }
 
 // helpers ---------------------------------------------------------------------------------
+// Names a row of the settings panel for its slim view; rows with no name only show when it is expanded
+function part(name, el) { el.dataset.part = name; return el; }
 function objRadius(o) {
   const def = OBJ[o.kind]; if (!def) return 1;
   const s = o.s || 1;
