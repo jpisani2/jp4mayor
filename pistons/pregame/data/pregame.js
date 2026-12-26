@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-26T12:55:00-05:00",
+  "updated": "2026-12-26T18:00:00-05:00",
   "games": [
     {
       "id": "g20261226",
@@ -15,7 +15,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Thin frontcourt again",
-          "text": "ESPN lists Duren (hamstring), Cunningham (knee) and Prince (knee surgery) out, all with Dec. 27 return dates. John Collins (5.5 REB) and Paul Reed (6.8 REB) hold the middle against Nic Claxton and Jalen Smith (7.5 REB), though Smith is also out with a calf strain."
+          "text": "ESPN lists Duren (hamstring, Dec. 27 return date), Prince (knee surgery) and Cunningham (knee) out; ESPN says Cunningham will miss at least two more weeks. John Collins (5.5 REB) and Paul Reed (6.8 REB) hold the middle against Nic Claxton and Jalen Smith (7.5 REB), though Smith is also out with a calf strain."
         },
         {
           "title": "Bulls short-handed too",
@@ -56,11 +56,11 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (28 games); the Bulls' playmaker"
         }
       ],
-      "injuryNote": "ESPN lists Duren, Cunningham and Prince out for Detroit and Williams, Wilson and Jalen Smith out for Chicago, with only Essengue day-to-day (Williams moved from day-to-day to out in ESPN's midday update). One aggregator also lists Reed and Green out for Detroit, but ESPN does not and I found no confirmation, so check before tip. The Duren return date has moved around across sources; I'm going with ESPN's latest (Dec. 27).",
+      "injuryNote": "New since the last update: ESPN reports the Pistons said Cunningham (right knee tendinopathy) will miss at least two more weeks. ESPN lists Duren, Cunningham and Prince out for Detroit and Williams, Wilson and Jalen Smith out for Chicago, with only Essengue (hip bruise) day-to-day. The DraftKings total moved to 225.5. One aggregator also lists Reed and Green out for Detroit, but ESPN does not and I found no confirmation, so check before tip. The Duren return date has moved around across sources; I'm going with ESPN's latest (Dec. 27).",
       "talkingPoints": [
         "We're 17-13 and still first in the Central, four games clear of Chicago.",
         "Rough one in Atlanta, 102-129, but we won at OKC two days earlier.",
-        "No Cade, Duren or Prince again; Duren and Cade are listed to return Sunday.",
+        "No Cade, Duren or Prince again; Cade is out at least two more weeks, Duren listed for Sunday.",
         "Jenkins has been the guy: 16.6 a night over his last five.",
         "Chicago just hung 143 on Miami, so don't sleep on them.",
         "First of four meetings this season with the Bulls."
@@ -83,7 +83,7 @@ window.PISTONS_PREGAME = {
         "Elijah Harkless": "13 min; role is an estimate",
         "Tolu Smith": "13 min; role is an estimate"
       },
-      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -4.5, total 224.5) implies about 115 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -4.5, total 225.5) implies about 115 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Assists per minute have run well below his average lately",
         "Isaiah Joe": "Assists per minute have run below his average",
@@ -93,11 +93,15 @@ window.PISTONS_PREGAME = {
         "call": "Pistons by 4",
         "text": "Just for fun: Chicago is missing Jalen Smith, Williams and Wilson, and Detroit has the better road record, but the Bulls scored 143 last time out. Pistons 115, Bulls 111."
       },
-      "share": "Pistons (17-13) at the Bulls (13-17) tonight, 8:00 ET. No Cade or Duren; DET -4.5, total 224.5.",
+      "share": "Pistons (17-13) at the Bulls (13-17) tonight, 8:00 ET. No Cade or Duren; DET -4.5, total 225.5.",
       "sources": [
         {
           "title": "ESPN game page",
           "url": "https://www.espn.com/nba/game/_/gameId/401910192"
+        },
+        {
+          "title": "ESPN: Cunningham to miss at least two more weeks",
+          "url": "https://www.espn.com/nba/story/_/id/50886862/pistons-star-cade-cunningham-miss-least-two-more-weeks"
         }
       ]
     },
