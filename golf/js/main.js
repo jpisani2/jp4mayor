@@ -34,12 +34,19 @@ const api = {
 window.__ff = { api, db };
 // Any save or load that fails without its own handling still gets a message
 window.addEventListener('unhandledrejection', (e) => { if (e.reason?.name === 'StorageError') { e.preventDefault(); storageToast(e.reason); } });
+async function importFromLink() {
+  const m = location.hash.match(/import=([^&]+)/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try { await importPayload(decodeURIComponent(m[1]), !!document.querySelector('.screen')); } catch (e) { toast(e.message || 'Could not import shared code'); }
+}
 async function boot() {
   await loadSettings();
   initEngine(document.getElementById('gl'));
   initScreens(api);
   applyVolumes();
   document.addEventListener('pointerdown', () => { audioUnlock(); requestPersist(); }, { once: true });
+  document.addEventListener('pointerup', audioUnlock); // any touch brings the sound back after a call, also one on the swing pad
   // prevent iOS double-tap zoom & pinch zoom of the page
   document.addEventListener('gesturestart', (e) => e.preventDefault());
   document.addEventListener('dblclick', (e) => e.preventDefault());
@@ -47,11 +54,8 @@ async function boot() {
   document.getElementById('splash')?.classList.add('gone');
   setTimeout(() => document.getElementById('splash')?.remove(), 800);
   // shared code via link
-  const m = location.hash.match(/import=([^&]+)/);
-  if (m) {
-    history.replaceState(null, '', location.pathname + location.search);
-    try { await importPayload(decodeURIComponent(m[1])); } catch (e) { toast(e.message || 'Could not import shared code'); }
-  }
+  window.addEventListener('hashchange', importFromLink); // opened in a tab where the game is already running
+  await importFromLink();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }

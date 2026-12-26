@@ -1,6 +1,6 @@
 // Golf ball physics: aerodynamic flight (drag, Magnus lift, spin, wind), surface
 // bounces with spin bite, rolling on slopes with green speed, trees, flagstick & cup.
-import { S, SURF, CLUBS, SHOT_TYPES } from '../core/data.js';
+import { S, SURF, CLUBS, SHOT_TYPES, isWood } from '../core/data.js';
 import { clamp, mulberry32 } from '../core/util.js';
 
 const G = 9.81, R = 0.02135, RHO = 1.225, MASS = 0.04593, AREA = Math.PI * R * R;
@@ -42,6 +42,7 @@ export function simulate(world, start, launch, opts = {}) {
   const inTree = new Set();
   const q = { ...p }; // where this step began
   let held = null; // where it last came up against something on the ground
+  let offPin = false; // it has just bounced off the flagstick and is on its way back out over the cup
   const hit = (c) => { const h = hitObstacle(c, p, q, v, rng, inTree, ev, dt); if (h) Object.assign(q, p); return h; };
   const dt = 1 / 240, maxT = opts.maxT || 40;
   const rec = () => { path.push({ t, x: p.x, y: p.y, h: p.h }); };
@@ -179,17 +180,20 @@ export function simulate(world, start, launch, opts = {}) {
       // cup
       const dxp = p.x - pin.x, dyp = p.y - pin.y, dp = Math.hypot(dxp, dyp);
       const hs = Math.hypot(v.x, v.y);
-      if (dp < CUP_R + R * 0.25) {
-        if (hs < 1.3 || (dp < CUP_R * 0.6 && hs < 1.7)) { state = 'holed'; ev('cup'); p.x = pin.x; p.y = pin.y; p.h = gnd - 0.06; rec(); break; }
-        if (!events.some((e) => e.type === 'lip' && t - e.t < 0.3) && hs < 2.4) {
+      if (dp >= CUP_R + R * 0.25) offPin = false;
+      else if (!offPin) {
+        // with the flag in, a ball on line for the stick meets it before it can run over the far edge
+        const stick = 0.0125 + R, vd = (v.x * dxp + v.y * dyp) / (dp || 1);
+        const onPin = flagIn && vd < 0 && Math.abs(dxp * v.y - dyp * v.x) < stick * hs;
+        if (hs < 1.3 || (dp < CUP_R * 0.6 && hs < 1.7) || (onPin && hs < 2.5)) { state = 'holed'; ev('cup'); p.x = pin.x; p.y = pin.y; p.h = gnd - 0.06; rec(); break; }
+        if (onPin) {
+          if (dp - hs * dt < stick) { v.x -= 1.3 * vd * dxp / (dp || 1); v.y -= 1.3 * vd * dyp / (dp || 1); offPin = true; ev('pin'); }
+        } else if (!events.some((e) => e.type === 'lip' && t - e.t < 0.3) && hs < 2.4) {
           const ang = (rng() < 0.5 ? -1 : 1) * (0.5 + rng() * 0.9);
           const c = Math.cos(ang), sn = Math.sin(ang);
           const nx = v.x * c - v.y * sn, ny = v.x * sn + v.y * c;
           v.x = nx * 0.55; v.y = ny * 0.55; ev('lip');
         }
-      } else if (flagIn && dp < 0.0125 + R + 0.01) {
-        if (hs < 2.5) { state = 'holed'; ev('cup', { pin: true }); p.x = pin.x; p.y = pin.y; p.h = gnd - 0.06; rec(); break; }
-        v.x = -v.x * 0.3; v.y = -v.y * 0.3; ev('pin');
       }
       if (Math.hypot(v.x, v.y, v.h) < 0.02) {
         stillTime += dt;
@@ -331,13 +335,14 @@ export function puttPlays(world, ball, decel) {
 }
 export function lieFactor(club, lie, nearGreen) {
   const L = SURF[lie] || SURF[S.ROUGH];
-  if (lie === S.BUNKER) return club.sand ? (nearGreen ? 0.62 : 0.82) : club.id === 'DR' || club.id.endsWith('W') ? 0.45 : 0.7;
+  if (lie === S.BUNKER) return club.sand ? (nearGreen ? 0.62 : 0.82) : isWood(club.id) ? 0.45 : 0.7;
   if (lie === S.TEE) return 1;
   if ((club.id === 'DR') && lie !== S.TEE) return 0.82;
   return L.power;
 }
 export function makeLaunch(club, cal, o) {
   // o: { power, acc, lie, shot, spin:{x,y}, heading, nearGreen, puttRange, greenDecel }
+  // spin is where the club meets the ball: x right (fade), y down (backspin)
   if (club.putter) {
     const d = Math.max(0.05, o.power) * o.puttRange;
     const speed = Math.sqrt(2 * o.greenDecel * d);
@@ -348,11 +353,11 @@ export function makeLaunch(club, cal, o) {
   const lf = lieFactor(club, o.lie, o.nearGreen);
   const p = Math.max(0.02, o.power);
   const speed = cal[club.id].speed * Math.pow(p, 0.78) * st.power * lf;
-  let angle = club.launch + st.launch - (o.spin?.y || 0) * 1.5;
+  let angle = club.launch + st.launch + (o.spin?.y || 0) * 1.5;
   if (o.lie === S.BUNKER && club.sand) angle += 6;
   if (o.lie === S.ROUGH || o.lie === S.DEEP) angle += 1.5;
   angle = clamp(angle, 2, 62);
-  let rpm = club.spin * st.spin * L.spin * (1 - (o.spin?.y || 0) * 0.5) * (0.75 + 0.25 * p);
+  let rpm = club.spin * st.spin * L.spin * (1 + (o.spin?.y || 0) * 0.5) * (0.75 + 0.25 * p);
   if (o.lie === S.BUNKER && club.sand) rpm *= 1.6;
   const accMul = L.acc;
   const heading = o.heading + o.acc * 0.03 * accMul;

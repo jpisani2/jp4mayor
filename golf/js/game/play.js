@@ -188,6 +188,7 @@ export class PlaySession {
       this.previewDirty = true;
       this.placeGolfer();
       this.aimCamera();
+      this.updateWindArrow();
     });
     aimEl.addEventListener('pointerup', (e) => {
       if (!drag) return;
@@ -380,12 +381,13 @@ export class PlaySession {
       if (CLUBS[i].id === 'DR' && !this.ball.onTee) continue;
       break;
     }
-    this.aim.club = i;
-    if (!SHOT_TYPES[this.aim.shot] || (SHOT_TYPES[this.aim.shot].wedge && !this.isWedge())) this.aim.shot = 'normal';
+    this.aim.club = i; this.checkShot();
     this.sc.golfer.setClub(this.club().id);
     this.placeGolfer(); this.configureSwing(); this.previewDirty = true; this.updateHudInfo(); this.aimCamera();
   }
   isWedge() { return ['PW', 'GW', 'SW', 'LW', '9I'].includes(this.club().id); }
+  // A flop or chip doesn't carry over to a club that can't play it
+  checkShot() { if (!SHOT_TYPES[this.aim.shot] || (SHOT_TYPES[this.aim.shot].wedge && !this.isWedge())) this.aim.shot = 'normal'; }
   placeGolfer() {
     const b = this.ball, g = this.sc.golfer;
     g.group.position.set(b.x, this.world.heightAt(b.x, b.y), -b.y);
@@ -450,6 +452,7 @@ export class PlaySession {
       sc.target.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(n[0], n[2], -n[1]));
       this.preview = { land: { x: lp.x, y: lp.y }, carry: r.carry };
     }
+    if (this.overview && this.previewPower == null) this.aimCamera(); // fit the new landing spot, but hold still during a backswing
     this.drawMinimap();
   }
 
@@ -487,7 +490,7 @@ export class PlaySession {
     const tx = hit.point.x, ty = -hit.point.z, b = this.ball;
     this.aim.heading = Math.atan2(tx - b.x, ty - b.y);
     const onGreen = b.lie === S.GREEN;
-    this.aim.club = this.autoClub(Math.hypot(tx - b.x, ty - b.y), onGreen);
+    this.aim.club = this.autoClub(Math.hypot(tx - b.x, ty - b.y), onGreen); this.checkShot();
     this.sc.golfer.setClub(this.club().id);
     sfx.tick(); haptic('light');
     this.placeGolfer(); this.configureSwing(); this.previewDirty = true; this.updateHudInfo();
@@ -696,8 +699,9 @@ export class PlaySession {
     this.shots.push(shot);
     const lost = r.state === 'water' || r.state === 'oob';
     if (this.strokes === 1 && this.par >= 4) {
-      // a drive lost to water or out of bounds is a missed fairway; one that goes in is neither hit nor missed
-      if (r.state !== 'holed') this.holeStats.fairway = !lost && (r.end.surf === S.FAIRWAY || r.end.surf === S.FIRSTCUT);
+      // a drive lost to water or out of bounds is a missed fairway, one that reaches the green is a hit,
+      // and one that goes in is neither
+      if (r.state !== 'holed') this.holeStats.fairway = !lost && [S.FAIRWAY, S.FIRSTCUT, S.GREEN, S.FRINGE].includes(r.end.surf);
       if (!lost) this.holeStats.drive = r.total;
     }
     const inTwoUnder = !lost && this.strokes <= this.par - 2; // early enough for a green in regulation
@@ -886,9 +890,12 @@ export class PlaySession {
     this.swing.cancel(); // the 3-tap meter would run on behind the menu
     this.paused = true;
     const s = this.settings;
+    // a choice counts at once, even if it can't be stored; a save can also bring in settings that couldn't be read at launch
+    const use = (now) => { if (now === this.settings) return; this.settings = now; this.configureSwing(); this.previewDirty = true; };
+    const set = (patch) => { const saving = saveSettings(patch); use(getSettings()); return saving.then(use); };
     const body = h('div', { class: 'pause' },
-      h('div', { class: 'row' }, h('span', {}, 'Swing control'), segmentedSmall([['swipe', 'Swipe'], ['meter', '3-Tap Meter']], s.swing, async (v) => { this.settings = await saveSettings({ swing: v }); this.configureSwing(); })),
-      h('div', { class: 'row' }, h('span', {}, 'Difficulty'), segmentedSmall([['beginner', 'Beginner'], ['amateur', 'Amateur'], ['pro', 'Pro']], s.difficulty, async (v) => { this.settings = await saveSettings({ difficulty: v }); this.configureSwing(); this.previewDirty = true; })),
+      h('div', { class: 'row' }, h('span', {}, 'Swing control'), segmentedSmall([['swipe', 'Swipe'], ['meter', '3-Tap Meter']], s.swing, (v) => set({ swing: v }))),
+      h('div', { class: 'row' }, h('span', {}, 'Difficulty'), segmentedSmall([['beginner', 'Beginner'], ['amateur', 'Amateur'], ['pro', 'Pro']], s.difficulty, (v) => set({ difficulty: v }))),
       this.round ? this.scorecardTable() : null);
     const v = await modal({ title: 'Paused', body, actions: [{ label: 'Resume', value: 'resume', cls: 'primary' }, { label: 'Restart Hole', value: 'restart', cls: 'ghost' }, { label: 'Quit', value: 'quit', cls: 'danger' }], cls: 'sheet' });
     const next = this.onResume;

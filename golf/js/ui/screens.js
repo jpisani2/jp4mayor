@@ -51,6 +51,7 @@ async function buildHomeBackground() {
   hole.time = hole.time === 'midday' ? 'afternoon' : hole.time;
   await new Promise((r) => setTimeout(r, 60));
   await loadTextures(engine.renderer);
+  if (!document.querySelector('.screen')) return; // a hole was opened meanwhile, and needs the memory: home builds this again later
   const world = compileHole(hole);
   const sc = buildScene(world, { quality: engine.quality === 'high' ? 'medium' : engine.quality, wind: { x: 1, y: 2 } });
   sc.golfer.group.visible = false; sc.ball.visible = false; sc.ballShadow.visible = false; sc.target.visible = false;
@@ -223,21 +224,31 @@ export async function importCode(prefill = '') {
   if (v !== 'ok') return;
   try { await importPayload(ta.value); } catch (e) { toast(e.message || 'Could not import'); }
 }
-export async function importPayload(text) {
-  const data = await decodePayload(text);
-  if (data.t === 'hole') {
-    const hole = normalizeHole({ ...data.hole, id: uid(), status: 'saved', created: Date.now(), updated: Date.now() });
-    await db.put('holes', hole);
-    toast(`Imported “${hole.name}” ★`);
-    showLibrary(false, 'saved');
-  } else if (data.t === 'course') {
-    const idMap = {};
-    for (const hh of data.holes) { const nid = uid(); idMap[hh.id] = nid; await db.put('holes', normalizeHole({ ...hh, id: nid, status: 'saved', created: Date.now(), updated: Date.now() })); }
-    const course = { id: uid(), name: data.course.name, holes: data.course.holes.map((i) => idMap[i]).filter(Boolean), created: Date.now(), updated: Date.now() };
-    await db.put('courses', course);
-    toast(`Imported course “${course.name}”`);
-    showCourses();
-  }
+// Everything in a code is checked before any of it is stored: a hole that can't be drawn would keep the lists from opening
+function readImport(data) {
+  try {
+    const fresh = (x) => {
+      const hole = normalizeHole({ ...x, id: uid(), status: 'saved', created: Date.now(), updated: Date.now() });
+      if (!hole.shapes.length) throw new Error('empty hole');
+      yd(hole); holePar(hole); thumb(hole);
+      return hole;
+    };
+    if (data.t === 'hole') return { holes: [fresh(data.hole)] };
+    const byId = new Map();
+    for (const x of data.holes) if (!byId.has(x.id)) byId.set(x.id, fresh(x)); // older codes repeat a hole that is played twice
+    const ids = data.course.holes.map((id) => byId.get(id)?.id).filter(Boolean);
+    if (!ids.length) throw new Error('empty course');
+    return { holes: [...byId.values()], course: { id: uid(), name: data.course.name, holes: ids, created: Date.now(), updated: Date.now() } };
+  } catch (e) { console.warn('import', e); throw new Error('That code is damaged. Nothing was imported.'); }
+}
+// open: go to the list it landed in. Not during a round or while designing, where it would close what's on screen.
+export async function importPayload(text, open = true) {
+  const { holes, course } = readImport(await decodePayload(text));
+  for (const hole of holes) await db.put('holes', hole);
+  if (course) await db.put('courses', course);
+  toast(course ? `Imported course “${course.name}”` : `Imported “${holes[0].name}” ★`);
+  if (!open) return;
+  if (course) showCourses(); else showLibrary(false, 'saved');
 }
 
 // Courses -------------------------------------------------------------------------------
@@ -291,8 +302,8 @@ async function courseCards(c, hs) {
   void hs;
 }
 async function courseBuilder(course) {
-  const holes = (await db.all('holes')).map(normalizeHole).filter((x) => x.status === 'saved');
-  const byId = new Map(holes.map((x) => [x.id, x]));
+  const all = (await db.all('holes')).map(normalizeHole), holes = all.filter((x) => x.status === 'saved');
+  const byId = new Map(all.map((x) => [x.id, x])); // drafts too: a hole moved back to drafts stays in its courses until it's taken out here
   const c = course ? { ...course, holes: course.holes.filter((id) => byId.has(id)) } : { id: uid(), name: 'My Course', holes: [], created: Date.now() };
   const nameIn = h('input', { class: 'field', value: c.name, maxlength: 40 });
   const sel = h('div', { class: 'cb-sel' }), avail = h('div', { class: 'cb-avail' }), totals = h('div', { class: 'cb-tot' });
@@ -300,7 +311,7 @@ async function courseBuilder(course) {
     sel.innerHTML = ''; avail.innerHTML = '';
     c.holes.forEach((id, i) => {
       const x = byId.get(id);
-      sel.append(h('div', { class: 'cb-row' }, h('span', { class: 'cb-n' }, i + 1), thumb(x, 40, 56), h('div', { class: 'cb-name' }, h('b', {}, x.name), h('span', {}, `Par ${holePar(x)} · ${yd(x)}`)),
+      sel.append(h('div', { class: 'cb-row' }, h('span', { class: 'cb-n' }, i + 1), thumb(x, 40, 56), h('div', { class: 'cb-name' }, h('b', {}, x.name), h('span', {}, `Par ${holePar(x)} · ${yd(x)}${x.status === 'saved' ? '' : ' · Draft'}`)),
         h('button', { class: 'hbtn sm', onclick: () => { if (i > 0) { [c.holes[i - 1], c.holes[i]] = [c.holes[i], c.holes[i - 1]]; render(); } } }, '↑'),
         h('button', { class: 'hbtn sm', onclick: () => { if (i < c.holes.length - 1) { [c.holes[i + 1], c.holes[i]] = [c.holes[i], c.holes[i + 1]]; render(); } } }, '↓'),
         h('button', { class: 'hbtn sm', onclick: () => { c.holes.splice(i, 1); render(); } }, icon('x'))));
@@ -411,7 +422,7 @@ export async function showSettings() {
           btn(`${icon('download').outerHTML}<span>Import code</span>`, () => importCode(), 'ghost'),
           !info.persisted ? btn('Protect storage', async () => { const ok = await requestPersist(); toast(ok ? 'Storage protected' : 'Install to Home Screen to protect storage'); showSettings(); }, 'ghost') : null),
         fileIn,
-        btn('Reset settings', async () => { await saveSettings({ ...DEFAULT_SETTINGS }); applyVolumes(); toast('Settings reset'); showSettings(); }, 'ghost sm'),
+        btn('Reset settings', async () => { await saveSettings({ ...DEFAULT_SETTINGS }); applyVolumes(); applyQuality(); toast('Settings reset'); showSettings(); }, 'ghost sm'),
         btn('Erase all data', async () => { if (await confirmDialog('Erase everything?', 'This permanently deletes every hole, course and score on this device. Export a backup first if you want to keep them.', 'Erase', true)) { for (const st of ['holes', 'courses', 'plays', 'rounds']) await db.clear(st); disposeHomeBg(); toast('All data erased'); showHome(); } }, 'danger sm')),
       h('p', { class: 'ver' }, 'Linksmith · v1.0')));
 }
@@ -429,6 +440,7 @@ async function restoreBackup(text) {
     if (!choice) return;
   }
   await importAll(data, choice === 'backup');
+  applyVolumes(); applyQuality(); // the backup's settings are in force now
   toast(newer.length && choice === 'keep' ? 'Backup restored. Your newer versions were kept.' : 'Backup restored', 3500);
   showSettings();
 }

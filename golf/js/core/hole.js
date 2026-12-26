@@ -163,7 +163,10 @@ export function normalizeHole(h) {
   out.terrain = { ...b.terrain, ...(h.terrain || {}) };
   out.decor = { ...b.decor, ...(h.decor || {}) };
   out.wind = { ...b.wind, ...(h.wind || {}) };
-  out.shapes = (h.shapes || []).filter((s) => SHAPES[s.type]).map((s) => ({ ...s, props: { ...SHAPES[s.type].props, ...(s.props || {}) } }));
+  // a shape without usable points can't be drawn, and would take every list showing this hole down with it
+  const drawn = (s) => SHAPES[s?.type] && Array.isArray(s.pts) && s.pts.length && s.pts.every((p) => Number.isFinite(p?.[0]) && Number.isFinite(p?.[1]));
+  if (!Number.isFinite(out.pin?.x) || !Number.isFinite(out.pin?.y)) out.pin = b.pin;
+  out.shapes = (h.shapes || []).filter(drawn).map((s) => ({ ...s, props: { ...SHAPES[s.type].props, ...(s.props || {}) } }));
   out.objects = (h.objects || []).filter((o) => OBJ[o.kind]);
   out.features = h.features || [];
   out.route = h.route || [];

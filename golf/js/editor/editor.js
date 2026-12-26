@@ -385,7 +385,7 @@ export class Editor {
     } else {
       const b = def.col.box || [0.5, 1, 0.5];
       const bx = Math.max(minR, (o.kind === 'bridge' ? 1.2 : b[0]) * sc), by = Math.max(minR * 0.6, (o.kind === 'bridge' ? 4 : b[2]) * sc);
-      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(-(o.r || 0));
+      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.r || 0);
       ctx.fillStyle = { bench: '#8a5a35', cart: '#f2f2f2', shelter: '#3a5a3a', bridge: '#7a5636', fence: '#8a6a48', wall: '#9a958c', sign: '#1f4d2f', washer: '#2f5f3a', bin: '#2f4a33', post: '#2a62d8' }[o.kind] || '#ccc';
       ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 1 / s * this.dpr;
       ctx.fillRect(-bx, -by, bx * 2, by * 2); ctx.strokeRect(-bx, -by, bx * 2, by * 2);
@@ -600,7 +600,9 @@ export class Editor {
     this.pointers.set(e.pointerId, p);
     if (this.pointers.size === 2) {
       // start pinch; abandon single-finger gesture
-      if (this.drag?.committed) this.commit();
+      const stroke = this.pending?.before;
+      if (stroke && performance.now() - this.drag.t < 300) { this.hole.objects = stroke; this.undoStack.pop(); this.dirty = true; } // the first finger slid a little before the second landed
+      else if (this.drag?.committed) this.commit();
       this.drag = null;
       if (this.pending?.kind === 'lasso' || this.pending?.kind === 'brush' || this.pending?.kind === 'erase') this.pending = null;
       const [a, b] = [...this.pointers.values()];
@@ -617,13 +619,16 @@ export class Editor {
       if (mode === 'pin' && !hit) this.drag.hit = { kind: 'pinplace' };
     } else if (mode === 'place' && this.tool.what === 'object' && this.brush.mode === 'brush') {
       this.pending = { kind: 'brush', at: [wx, wy], lastPaint: null };
-      this.pushUndo(); this.drag.committed = true;
-      this.paintAt(wx, wy);
     } else if (mode === 'erase') {
       this.pending = { kind: 'erase', at: [wx, wy] };
-      this.pushUndo(); this.drag.committed = true;
-      this.eraseAt(wx, wy);
     }
+    this.dirty = true;
+  }
+  // Brush and eraser: nothing changes until the finger moves or lifts, since it may be the first of a pinch
+  strokeAt(x, y) {
+    const pend = this.pending, dr = this.drag, use = (px, py) => (pend.kind === 'brush' ? this.paintAt(px, py) : this.eraseAt(px, py));
+    if (!dr.committed) { this.pushUndo(); dr.committed = true; pend.before = [...this.hole.objects]; use(...dr.w0); }
+    pend.at = [x, y]; use(x, y);
     this.dirty = true;
   }
   pMove(e) {
@@ -648,8 +653,7 @@ export class Editor {
     const dx = wx - lx, dy = wy - ly;
     dr.last = p;
     const mode = this.tool.mode;
-    if (this.pending?.kind === 'brush') { this.pending.at = [wx, wy]; this.paintAt(wx, wy); this.dirty = true; return; }
-    if (this.pending?.kind === 'erase') { this.pending.at = [wx, wy]; this.eraseAt(wx, wy); this.dirty = true; return; }
+    if (this.pending?.kind === 'brush' || this.pending?.kind === 'erase') { this.strokeAt(wx, wy); return; }
     if (mode === 'place' && (this.tool.what === 'shape')) {
       if (!this.pending || this.pending.kind !== 'lasso') this.pending = { kind: 'lasso', pts: [dr.w0], area: SHAPES[this.tool.key].kind === 'area' };
       this.pending.pts.push([wx, wy]);
@@ -695,9 +699,15 @@ export class Editor {
   pUp(e, cancelled) {
     this.pointers.delete(e.pointerId);
     if (this.pinch) { if (this.pointers.size < 2) this.pinch = null; this.drag = null; return; }
-    const dr = this.drag; this.drag = null;
+    const dr = this.drag;
+    if (dr && (this.pending?.kind === 'brush' || this.pending?.kind === 'erase')) {
+      if (!dr.committed && !cancelled) this.strokeAt(...dr.w0); // a tap
+      this.drag = this.pending = null;
+      if (dr.committed) this.commit();
+      this.dirty = true; return;
+    }
+    this.drag = null;
     if (!dr) return;
-    if (this.pending?.kind === 'brush' || this.pending?.kind === 'erase') { this.pending = null; this.commit(); this.dirty = true; return; }
     if (cancelled) { // interrupted, by a call or a swipe home: keep what was already moved, drop a half-drawn outline
       if (this.pending?.kind === 'lasso') this.pending = null;
       if (dr.committed) { this.commit(); this.refreshSheet(); }

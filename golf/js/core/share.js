@@ -39,7 +39,10 @@ export async function decodePayload(code) {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 export async function encodeHole(hole) { return encodePayload({ t: 'hole', hole: slim(hole) }); }
-export async function encodeCourse(course, holes) { return encodePayload({ t: 'course', course: { name: course.name, holes: course.holes }, holes: holes.map(slim) }); }
+export async function encodeCourse(course, holes) {
+  const once = [...new Map(holes.map((x) => [x.id, x])).values()]; // a hole played twice is sent once
+  return encodePayload({ t: 'course', course: { name: course.name, holes: course.holes }, holes: once.map(slim) });
+}
 export function shareLink(code) {
   const base = location.href.split('#')[0];
   return `${base}#import=${code}`;

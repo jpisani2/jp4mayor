@@ -221,6 +221,7 @@ export const CLUBS = [
   { id: 'LW', name: 'Lob Wedge', carry: 70, launch: 41, spin: 10200, sand: true },
   { id: 'PT', name: 'Putter', carry: 0, launch: 0, spin: 0, putter: true },
 ];
+export const isWood = (id) => id === 'DR' || /^\dW$/.test(id); // not PW, GW, SW or LW
 
 export const SHOT_TYPES = {
   normal: { label: 'Normal', launch: 0, spin: 1, power: 1, curve: 0 },

@@ -64,7 +64,8 @@ export class SwingInput {
     (() => { try { this.pad.setPointerCapture(e.pointerId); } catch { /* synthetic */ } })();
     const r = this.pad.getBoundingClientRect();
     this.s = { id: e.pointerId, x0: e.clientX - r.left, y0: e.clientY - r.top, low: 0, lowX: 0, power: 0, phase: 'back', t: performance.now(), pts: [], lastTick: 0, r };
-    this.s.maxPx = clamp(r.height * 0.62, 120, 260);
+    // starting low on the pad shortens the pull, so full power (and a little over) still fits above the screen edge
+    this.s.maxPx = Math.max(60, Math.min(clamp(r.height * 0.62, 120, 260), (innerHeight - 24 - e.clientY) / 1.12));
     this.hint.style.opacity = '0';
     haptic('light');
   }
@@ -87,7 +88,7 @@ export class SwingInput {
       if (y < s.y0 - 26) {
         // finished swing: measure deviation from straight vertical through low point
         const dxPath = x - s.lowX;
-        const travel = Math.max(40, s.low + 26);
+        const travel = Math.max(40, s.y0 + s.low - y); // a fast finger is already well past the line when this arrives
         const ang = Math.atan2(dxPath, travel);
         const tol = 0.42 * this.diff.tol;
         let acc = clamp(ang / tol, -1.2, 1.2);

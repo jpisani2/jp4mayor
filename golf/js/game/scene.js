@@ -508,8 +508,7 @@ export function buildScene(world, opts = {}) {
 
   const windVec = opts.wind ? new THREE.Vector2(opts.wind.x, -opts.wind.y) : new THREE.Vector2(0.5, 0);
   shared.wind.value.copy(windVec).multiplyScalar(0.25);
-  const windAngle = Math.atan2(-windVec.y, windVec.x);
-  flagPivot.rotation.y = -windAngle + 0;
+  flagPivot.rotation.y = Math.atan2(-windVec.y, windVec.x); // the flag streams the way the wind blows
   const ws = windVec.length();
 
   let clearOn = 0, clearLens = 0;

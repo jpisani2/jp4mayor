@@ -1,5 +1,6 @@
 // Procedural audio: every sound is synthesized live with WebAudio (no files).
 import { getSettings } from './store.js';
+import { isWood } from './data.js';
 
 let ctx = null, master = null, sfxBus = null, ambBus = null, noiseBuf = null, brownBuf = null;
 let amb = null;
@@ -18,7 +19,7 @@ export function audioUnlock() {
     brownBuf = makeNoise(4, 'brown');
     applyVolumes();
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  if (ctx.state !== 'running') ctx.resume().catch(() => {}); // on iPhone a call leaves it 'interrupted', not 'suspended'
 }
 export function applyVolumes() {
   if (!ctx) return;
@@ -73,7 +74,7 @@ export const sfx = {
   impact(club, quality = 1) {
     if (!ctx) return; const t = now();
     if (club === 'PT') { tone(0.5, 0.06, 'sine', 1100, t); burst(0.25, 0.03, 'bandpass', 3000, 2, t); return; }
-    const wood = club === 'DR' || club.endsWith('W');
+    const wood = isWood(club);
     burst(0.9, 0.02, 'highpass', 2500, 0.7, t);
     burst(0.6 * quality, 0.06, 'bandpass', wood ? 1400 : 3200, 1.5, t);
     if (wood) { tone(0.22 * quality, 0.22, 'triangle', 1750, t, 1650); tone(0.12, 0.18, 'sine', 3400, t); }
