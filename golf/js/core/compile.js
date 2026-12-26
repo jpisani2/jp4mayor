@@ -35,13 +35,13 @@ export function compileHole(hole, opts = {}) {
     return T.elev * t + (T.cross / 100) * x;
   };
 
-  // 1. base terrain: plane + rolling noise
-  const seed = T.seed | 0, sc = Math.max(10, T.scale), roll = T.roll;
+  // 1. base terrain: plane + rolling noise, + the measured ground on holes copied from real courses
+  const seed = T.seed | 0, sc = Math.max(10, T.scale), roll = T.roll, ground = measuredGround(T.grid);
   for (let j = 0; j < hh; j++) {
     const y = y0 + j * hr;
     for (let i = 0; i < hw; i++) {
       const x = x0 + i * hr;
-      heights[j * hw + i] = plane(x, y) + roll * 1.6 * fbm(x / sc, y / sc, seed, 3);
+      heights[j * hw + i] = plane(x, y) + roll * 1.6 * fbm(x / sc, y / sc, seed, 3) + (ground ? ground(x, y) : 0);
     }
   }
   // 2. sculpted features
@@ -290,6 +290,30 @@ export function compileHole(hole, opts = {}) {
   return world;
 }
 
+// Real ground as height differences from the plane: a grid of 16-bit centimeters, smoothed between points
+function measuredGround(G) {
+  if (!G?.cm) return null;
+  let cm;
+  try {
+    const s = atob(G.cm), u8 = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+    cm = new Int16Array(u8.buffer);
+  } catch { return null; }
+  const { x0, y0, step, w, h } = G;
+  if (!(step > 0) || !(w > 3) || !(h > 3) || cm.length !== w * h) return null;
+  const B = (t) => [(1 - t) ** 3 / 6, (3 * t ** 3 - 6 * t * t + 4) / 6, (-3 * t ** 3 + 3 * t * t + 3 * t + 1) / 6, t ** 3 / 6];
+  return (x, y) => {
+    const gx = clamp((x - x0) / step, 0, w - 1.0001), gy = clamp((y - y0) / step, 0, h - 1.0001);
+    const i = Math.floor(gx), j = Math.floor(gy), bx = B(gx - i), by = B(gy - j);
+    let z = 0;
+    for (let b = 0; b < 4; b++) {
+      const row = clamp(j + b - 1, 0, h - 1) * w;
+      for (let a = 0; a < 4; a++) z += cm[row + clamp(i + a - 1, 0, w - 1)] * bx[a] * by[b];
+    }
+    return z / 100;
+  };
+}
+
 function gridWindow(bb, pad, x0, y0, res, nx, ny) {
   const i0 = Math.max(0, Math.floor((bb.x0 - pad - x0) / res)), i1 = Math.min(nx - 1, Math.ceil((bb.x1 + pad - x0) / res));
   const j0 = Math.max(0, Math.floor((bb.y0 - pad - y0) / res)), j1 = Math.min(ny - 1, Math.ceil((bb.y1 + pad - y0) / res));
@@ -412,6 +436,10 @@ function buildDecor(world) {
         const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
         for (const k of [-1, 1]) out.push({ kind: 'stake', x: a[0] + (-dy / l) * (cr.halfW + 2) * k, y: a[1] + (dx / l) * (cr.halfW + 2) * k, color: '#d8302a', auto: true });
       }
+    }
+    for (const sh of hole.shapes) {
+      if (sh.type !== 'oob' || !sh.props.stakes) continue;
+      for (const p of resampleLine(shapePoly(sh), 22)) if (world.inDomain(p[0], p[1])) out.push({ kind: 'stake', x: p[0], y: p[1], color: '#fafafa', auto: true });
     }
     if (D.oobEdge !== false) {
       const R = world.rect;

@@ -5,7 +5,7 @@ Design golf holes, play them in 3D, collect your favorites, and build them into 
 ## Put it on GitHub Pages
 
 1. Create a new repository on GitHub (for example `linksmith`).
-2. Upload everything in this folder to the repository root: `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `textures/` and `icons/`. You can drag the files onto the repo page with **Add file → Upload files**, or use GitHub Desktop.
+2. Upload everything in this folder to the repository root: `index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `courses/`, `textures/` and `icons/`. You can drag the files onto the repo page with **Add file → Upload files**, or use GitHub Desktop.
 3. In the repo, open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
 4. After a minute your game is live at `https://<your-username>.github.io/<repo-name>/`.
 
@@ -31,8 +31,18 @@ Upload the changed files to the same repository. The app checks the network firs
 | `js/ui/` | Menus, library, courses, stats, settings, UI toolkit |
 | `js/vendor/` | Three.js r170 (local copy so the app works offline) |
 | `textures/` | Photo textures for grass, sand, leaves and bark, plus the golfer model |
+| `courses/` | Replicas of real courses, added from the Courses screen (listed in `js/core/realcourses.js`) |
 
 To test locally, serve the folder with any static web server (the import map and service worker need `http://`, not `file://`).
+
+## Course data credits
+
+`courses/tpc-michigan.json` is an unofficial replica of TPC Michigan, made from:
+
+- Tee, aim-point and pin positions and the scorecard: [ProVisualizer](https://www.provisualizer.com/courses/tpcmichigan.php)
+- Fairways, greens, bunkers, tees, water, paths and boundaries: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL)
+- Ground heights: USGS 3D Elevation Program (public domain)
+- Tree positions and heights: High Resolution Canopy Height Map by Meta and World Resources Institute (CC BY 4.0)
 
 ## Texture credits
 

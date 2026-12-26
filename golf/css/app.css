@@ -157,6 +157,9 @@ h4 { margin: 18px 0 8px; font-size: 12px; letter-spacing: .14em; text-transform:
 .hcd-star { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; color: var(--gold); filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
 .course-list { display: grid; gap: 12px; }
 .course-card { text-align: left; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.course-card.real { display: flex; align-items: center; padding-left: 16px; border-style: dashed; }
+.course-card.real .ic { width: 26px; height: 26px; color: var(--accent); flex: none; }
+.course-card:disabled { opacity: .6; }
 .cc-strip { display: flex; gap: 2px; height: 100px; overflow: hidden; background: #111; }
 .cc-strip .thumb { width: 70px; height: 100px; aspect-ratio: auto; flex: none; }
 .cc-info { padding: 12px 14px; }

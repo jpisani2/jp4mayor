@@ -7,7 +7,7 @@ import { clamp, lerp, M2YD, fmtShort, angleDiff, mulberry32, uid, smoothstep } f
 import { getSettings, saveSettings, db } from '../core/store.js';
 import { sfx, startAmbience, stopAmbience, audioUnlock } from '../core/audio.js';
 import { haptic } from '../core/haptics.js';
-import { renderThumb } from '../core/painter.js';
+import { renderThumb, thumbPoints } from '../core/painter.js';
 import { buildScene, to3 } from './scene.js';
 import { setView, engine } from './engine.js';
 import { loadTextures } from './assets.js';
@@ -264,9 +264,7 @@ export class PlaySession {
     const g = cv.getContext('2d');
     g.drawImage(base, 0, 0);
     // map world -> thumb: reconstruct transform used by renderThumb
-    const hole = this.hole;
-    const pts = hole.shapes.filter((s) => s.type !== 'path' && s.type !== 'oob' && s.type !== 'rough' && s.type !== 'deep').flatMap((s) => s.pts);
-    pts.push([hole.pin.x, hole.pin.y]);
+    const pts = thumbPoints(this.hole);
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const p of pts) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
     x0 -= 22; x1 += 22; y0 -= 22; y1 += 22;

@@ -6,6 +6,7 @@ import { compileHole } from '../core/compile.js';
 import { renderThumb } from '../core/painter.js';
 import { db, getSettings, saveSettings, retrySettings, settingsKnown, storageInfo, exportAll, importAll, readBackup, newerThanBackup, requestPersist, DEFAULT_SETTINGS } from '../core/store.js';
 import { encodeHole, encodeCourse, decodePayload, shareLink } from '../core/share.js';
+import { REAL_COURSES, loadRealCourse } from '../core/realcourses.js';
 import { applyVolumes, sfx, audioUnlock } from '../core/audio.js';
 import { uid, M2YD, mulberry32 } from '../core/util.js';
 import { h, icon, btn, modal, toast, storageToast, confirmDialog, promptDialog, segmented, slider, toggle } from './ui.js';
@@ -112,7 +113,7 @@ async function playMenu() {
     body: h('div', { class: 'menu-list' },
       menuItem('dice', 'Quick Play', 'A fresh generated hole in any climate', 'quick'),
       menuItem('flag', 'Play a Hole', `${holes.length} hole${holes.length === 1 ? '' : 's'} designed · ${saved.length} in collection`, 'hole', !holes.length),
-      menuItem('map', 'Play a Course', `${courses.length} course${courses.length === 1 ? '' : 's'}`, 'course', !courses.length),
+      menuItem('map', 'Play a Course', courses.length ? `${courses.length} course${courses.length === 1 ? '' : 's'}` : `Add ${REAL_COURSES[0].name} or build your own`, 'course'),
       menuItem('star', 'Random Round', 'Play 3, 6 or 9 holes from your collection', 'random', saved.length < 3)),
   });
   if (v === 'quick') quickPlay();
@@ -273,9 +274,34 @@ export async function showCourses(playMode = false) {
       h('div', { class: 'cc-strip' }, hs.slice(0, 6).map((x) => thumb(x, 70, 100))),
       h('div', { class: 'cc-info' }, h('b', {}, c.name), h('span', {}, `${hs.length} holes · Par ${par} · ${len.toLocaleString()}${units() === 'm' ? 'm' : 'y'}`), h('span', { class: 'hcd-stat' }, best ? `Best round ${best.strokes} (${parText(best.toPar)}) · ${done.length} played` : 'Not played yet'))));
   }
+  const toAdd = REAL_COURSES.filter((r) => !courses.some((c) => c.id === r.id));
+  if (toAdd.length) list.append(h('h4', {}, 'Real courses'));
+  for (const r of toAdd) {
+    const card = h('button', { class: 'course-card real', onclick: () => addRealCourse(r, card, playMode) },
+      icon('download'), h('div', { class: 'cc-info' }, h('b', {}, r.name), h('span', {}, `${r.place} · ${r.holes} holes · Par ${r.par} · ${r.yards.toLocaleString()}y`), h('span', { class: 'hcd-stat' }, 'Tap to add')));
+    list.append(card);
+  }
   screen('lib courses',
     header(playMode ? 'Choose a Course' : 'Courses', () => showHome(), h('button', { class: 'hbtn', onclick: () => { if (saved.length < 3) { toast('Add at least 3 holes to your collection first'); return; } courseBuilder(null); } }, icon('plus'))),
     h('div', { class: 'scr-body' }, list));
+}
+async function addRealCourse(r, card, playMode) {
+  if (card.disabled) return;
+  sfx.click();
+  card.disabled = true;
+  const status = card.querySelector('.hcd-stat');
+  status.textContent = 'Adding…';
+  try {
+    const { holes, course } = await loadRealCourse(r);
+    const have = new Set((await db.all('holes')).map((x) => x.id)); // the player's own changes to a hole added before are kept
+    for (const hole of holes) if (!have.has(hole.id)) await db.put('holes', hole);
+    await db.put('courses', course);
+    toast(`${r.name} added`);
+    if (card.isConnected) showCourses(playMode);
+  } catch (e) {
+    card.disabled = false; status.textContent = 'Tap to add';
+    toast(e.message || 'Could not add the course', 3500);
+  }
 }
 const NO_HOLES = 'Its holes were deleted. Add some with Edit Course.';
 async function courseActions(c, hs, playMode) {

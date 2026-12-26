@@ -309,6 +309,12 @@ function paintShape(ctx, sh, C, hole, axis, detail, mode, mpp) {
 }
 
 // Top-down thumbnail with trees & pin -----------------------------------------------
+// The points a thumbnail is framed around. Shapes marked far belong to neighboring holes.
+export function thumbPoints(hole) {
+  const pts = hole.shapes.filter((s) => s.type !== 'path' && s.type !== 'oob' && s.type !== 'rough' && s.type !== 'deep' && !s.props?.far).flatMap((s) => s.pts);
+  pts.push([hole.pin.x, hole.pin.y]);
+  return pts;
+}
 export function renderThumb(hole, w = 240, h = 360, opt = {}) {
   const c = opt.canvas || document.createElement('canvas');
   const dpr = opt.dpr || 1;
@@ -316,8 +322,7 @@ export function renderThumb(hole, w = 240, h = 360, opt = {}) {
   const ctx = c.getContext('2d');
   const bx0 = -hole.width / 2, bx1 = hole.width / 2, by0 = -30, by1 = hole.length;
   // fit the playing corridor
-  const pts = hole.shapes.filter((s) => s.type !== 'path' && s.type !== 'oob' && s.type !== 'rough' && s.type !== 'deep').flatMap((s) => s.pts);
-  pts.push([hole.pin.x, hole.pin.y]);
+  const pts = thumbPoints(hole);
   let fb = polyBBox(pts.length ? pts : [[bx0, by0], [bx1, by1]]);
   const pad = 22;
   fb = { x0: fb.x0 - pad, x1: fb.x1 + pad, y0: fb.y0 - pad, y1: fb.y1 + pad };

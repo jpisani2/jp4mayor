@@ -1197,7 +1197,7 @@ export class Editor {
       h('div', { class: 'sec' }, h('h4', {}, 'Start Over'),
         part('Start over', h('div', { class: 'sh-actions' },
           btn(`${icon('dice').outerHTML}<span>Generate new layout</span>`, () => this.regenerate(), 'ghost sm'),
-          btn(`${icon('trash').outerHTML}<span>Clear everything</span>`, async () => { if (await confirmDialog('Clear hole?', 'Removes all shapes, terrain and objects. You can undo this.', 'Clear', true)) { this.pushUndo(); const keepTee = hole.shapes.filter((s) => s.type === 'tee' || s.type === 'green'); hole.shapes = keepTee; hole.features = []; hole.objects = []; hole.route = []; this.commit(); } }, 'danger sm')))));
+          btn(`${icon('trash').outerHTML}<span>Clear everything</span>`, async () => { if (await confirmDialog('Clear hole?', 'Removes all shapes, terrain and objects. You can undo this.', 'Clear', true)) { this.pushUndo(); const keepTee = hole.shapes.filter((s) => s.type === 'tee' || s.type === 'green'); hole.shapes = keepTee; delete hole.terrain.grid; hole.features = []; hole.objects = []; hole.route = []; this.commit(); } }, 'danger sm')))));
     if (section === 'terrain' && this.sheetFull) setTimeout(() => terrainSec.scrollIntoView({ behavior: 'smooth' }), 100);
   }
   async regenerate() {
