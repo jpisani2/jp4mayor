@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-26T18:00:00-05:00",
+  "updated": "2026-12-26T18:55:00-05:00",
   "games": [
     {
       "id": "g20261226",
@@ -19,7 +19,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Bulls short-handed too",
-          "text": "ESPN now has Patrick Williams (hamstring soreness, updated this afternoon), Caleb Wilson (hand) and Jalen Smith (calf, Dec. 29) out, with only Noa Essengue (hip bruise) day-to-day. Norman Powell (21.2 PPG) leads a Chicago offense averaging 115.9 points to Detroit's 111.3."
+          "text": "ESPN's list as of this evening has Patrick Williams (hamstring soreness) and Jalen Smith (calf strain, both Dec. 29 return dates) out, with Noa Essengue (hip bruise) day-to-day; Caleb Wilson no longer appears on it. Norman Powell (21.2 PPG) leads a Chicago offense averaging 115.9 points to Detroit's 111.3."
         }
       ],
       "watch": [
@@ -56,7 +56,7 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (28 games); the Bulls' playmaker"
         }
       ],
-      "injuryNote": "New since the last update: ESPN reports the Pistons said Cunningham (right knee tendinopathy) will miss at least two more weeks. ESPN lists Duren, Cunningham and Prince out for Detroit and Williams, Wilson and Jalen Smith out for Chicago, with only Essengue (hip bruise) day-to-day. The DraftKings total moved to 225.5. One aggregator also lists Reed and Green out for Detroit, but ESPN does not and I found no confirmation, so check before tip. The Duren return date has moved around across sources; I'm going with ESPN's latest (Dec. 27).",
+      "injuryNote": "New since the last update: ESPN reports the Pistons said Cunningham (right knee tendinopathy) will miss at least two more weeks. ESPN lists Duren, Cunningham (return date now Jan. 10) and Prince out for Detroit and Williams and Jalen Smith out for Chicago, with Essengue (hip bruise) day-to-day and Wilson no longer listed. The DraftKings total moved to 225.5. One aggregator also lists Reed and Green out for Detroit, but ESPN does not and I found no confirmation, so check before tip. The Duren return date has moved around across sources; I'm going with ESPN's latest (Dec. 27).",
       "talkingPoints": [
         "We're 17-13 and still first in the Central, four games clear of Chicago.",
         "Rough one in Atlanta, 102-129, but we won at OKC two days earlier.",
@@ -91,7 +91,7 @@ window.PISTONS_PREGAME = {
       },
       "pick": {
         "call": "Pistons by 4",
-        "text": "Just for fun: Chicago is missing Jalen Smith, Williams and Wilson, and Detroit has the better road record, but the Bulls scored 143 last time out. Pistons 115, Bulls 111."
+        "text": "Just for fun: Chicago is missing Jalen Smith and Williams, and Detroit has the better road record, but the Bulls scored 143 last time out. Pistons 115, Bulls 111."
       },
       "share": "Pistons (17-13) at the Bulls (13-17) tonight, 8:00 ET. No Cade or Duren; DET -4.5, total 225.5.",
       "sources": [
