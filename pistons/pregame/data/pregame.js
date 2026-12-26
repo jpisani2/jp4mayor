@@ -1,7 +1,106 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-23T16:58:00-05:00",
+  "updated": "2026-12-26T06:05:00-05:00",
   "games": [
+    {
+      "id": "g20261226",
+      "date": "2026-12-26",
+      "phase": "Regular season",
+      "headline": "Pistons at Bulls with the Central lead on the line",
+      "dek": "First-place Detroit (17-13) visits Chicago (13-17) at 8:00 p.m. ET as a 3.5-point favorite, still without Cade Cunningham and Jalen Duren.",
+      "keys": [
+        {
+          "title": "Bounce back after Atlanta",
+          "text": "Detroit lost 102-129 at Atlanta on Wednesday, its second straight road game after a 127-117 win at OKC, and is 10-6 away from home. Chicago has won two of its last three, including a 143-110 win at Miami on Dec. 23."
+        },
+        {
+          "title": "Thin frontcourt again",
+          "text": "ESPN lists Duren (hamstring), Cunningham (knee) and Prince (knee surgery) out, all with Dec. 27 return dates. John Collins (5.5 REB) and Paul Reed (6.8 REB) hold the middle against Nic Claxton and Jalen Smith (7.5 REB), though Smith is also out with a calf strain."
+        },
+        {
+          "title": "Bulls short-handed too",
+          "text": "ESPN has Caleb Wilson (hand) and Jalen Smith (calf, Dec. 29) out, with Patrick Williams (hamstring soreness) and Noa Essengue (hip bruise) day-to-day. Norman Powell (21.2 PPG) leads a Chicago offense averaging 115.9 points to Detroit's 111.3."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.3 PTS · 4.4 AST · 41.4% 3PT",
+          "sub": "2026-27 season (30 games); 16.6 PPG over his last five",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.3 PTS · 8.4 REB · 5.7 AST",
+          "sub": "2026-27 season (29 games); 9.0 REB over his last five"
+        },
+        {
+          "team": "DET",
+          "name": "Duncan Robinson",
+          "line": "15.3 PTS · 3.3 3PM · 40.0% 3PT",
+          "sub": "2026-27 season (23 games)"
+        },
+        {
+          "team": "CHI",
+          "name": "Norman Powell",
+          "line": "21.2 PTS · 2.5 REB · 2.2 AST",
+          "sub": "2026-27 season (20 games); Chicago's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "CHI",
+          "name": "Josh Giddey",
+          "line": "10.4 PTS · 6.6 REB · 8.9 AST",
+          "sub": "2026-27 season (28 games); the Bulls' playmaker"
+        }
+      ],
+      "injuryNote": "ESPN lists Duren, Cunningham and Prince out for Detroit and Wilson and Jalen Smith out for Chicago, with Patrick Williams and Essengue day-to-day. One aggregator also lists Reed and Green out for Detroit, but ESPN does not and I found no confirmation, so check before tip. The Duren return date has moved around across sources; I'm going with ESPN's latest (Dec. 27).",
+      "talkingPoints": [
+        "We're 17-13 and still first in the Central, four games clear of Chicago.",
+        "Rough one in Atlanta, 102-129, but we won at OKC two days earlier.",
+        "No Cade, Duren or Prince again; Duren and Cade are listed to return Sunday.",
+        "Jenkins has been the guy: 16.6 a night over his last five.",
+        "Chicago just hung 143 on Miami, so don't sleep on them.",
+        "First of four meetings this season with the Bulls."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Saturday, Dec. 26, 8:00 p.m. ET at United Center, Chicago (NBA League Pass)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Feb. 2 (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "30 min as lead guard; Chicago is about average vs. guards",
+        "Isaiah Joe": "27 min; assists per minute have run below his average",
+        "Paul Reed": "20 min vs. his 24 average; Duren out, but minutes shared",
+        "Ausar Thompson": "28 min; assist rate has run below his average",
+        "Elijah Harkless": "13 min; role is an estimate",
+        "Tolu Smith": "13 min; role is an estimate"
+      },
+      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -3.5, total 226.5) implies about 115 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Assists per minute have run below his average",
+        "Paul Reed": "Projected for about 20 minutes, below his 24 average"
+      },
+      "pick": {
+        "call": "Pistons by 4",
+        "text": "Just for fun: Chicago is missing Jalen Smith and Wilson, and Detroit has the better road record, but the Bulls scored 143 last time out. Pistons 115, Bulls 111."
+      },
+      "share": "Pistons (17-13) at the Bulls (13-17) tonight, 8:00 ET. No Cade or Duren; DET -3.5, total 226.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910192"
+        }
+      ]
+    },
     {
       "id": "g20261223",
       "date": "2026-12-23",
