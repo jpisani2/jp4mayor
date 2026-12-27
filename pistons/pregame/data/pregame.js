@@ -1,25 +1,25 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-27T12:55:00-05:00",
+  "updated": "2026-12-27T16:58:00-05:00",
   "games": [
     {
       "id": "g20261227",
       "date": "2026-12-27",
       "phase": "Regular season",
-      "headline": "Pistons host Blazers; Collins, Duren in doubt",
-      "dek": "First-place Detroit (18-13) hosts Portland (17-14) at 7:00 p.m. ET as a 2.5-point favorite (DraftKings), still without Cade Cunningham.",
+      "headline": "Pistons host Blazers without Collins, Duren",
+      "dek": "Detroit (18-13) hosts Portland (17-14) at 7:00 p.m. ET as a 1.5-point favorite (DraftKings), with Collins and Duren both listed out and Cunningham still sidelined.",
       "keys": [
         {
           "title": "Win streak vs. a slide",
           "text": "Detroit beat Chicago 115-106 on Saturday and is 7-7 at home. Portland has lost three straight, including 113-123 at Washington on Saturday, and both teams are on the second night of a back-to-back."
         },
         {
-          "title": "Frontcourt questions",
-          "text": "ESPN lists John Collins (left ankle, hurt 33 seconds into Saturday's game) day-to-day and Jalen Duren (hamstring) as Out, though both show Dec. 27 return dates. Portland's Donovan Clingan (10.8 REB) is the best rebounder on the floor, so Paul Reed and Tolu Smith (9 REB at Chicago) carry the glass if both sit."
+          "title": "Thin frontcourt",
+          "text": "ESPN now lists John Collins (left ankle, hurt 33 seconds into Saturday's game) and Jalen Duren (hamstring) as Out, both with Dec. 30 return dates, and Tolu Smith (left knee sprain) as day-to-day. Paul Reed carries the center minutes against Donovan Clingan (10.8 REB)."
         },
         {
           "title": "Portland without Lillard",
-          "text": "ESPN lists Damian Lillard (calf, Jan. 2 return date), Vit Krejci and Shaedon Sharpe out. Deni Avdija (22.9 PPG) leads a Blazers team averaging 112.9 points to Detroit's 111.4, but Portland turns it over 15.7 times a game to Detroit's 13.2."
+          "text": "ESPN lists Damian Lillard (calf, Jan. 2 return date), Vit Krejci and Shaedon Sharpe out, and Robert Williams III is out for rest. Deni Avdija (22.9 PPG) leads a Blazers team averaging 112.9 points to Detroit's 111.4, but Portland turns it over 15.7 times a game to Detroit's 13.2."
         }
       ],
       "watch": [
@@ -56,12 +56,12 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (31 games); the Blazers' rim anchor"
         }
       ],
-      "injuryNote": "ESPN lists Cunningham (knee, Jan. 10 return date), Duren (hamstring) and Prince (knee surgery) out for Detroit, with Collins (left ankle) day-to-day; earlier reports called Collins questionable and Duren a game-time decision. Portland has Lillard, Krejci and Sharpe out. A midday search found no newer reports, so check the official injury report before tip.",
+      "injuryNote": "ESPN, updated Dec. 27 afternoon: Detroit has Cunningham (knee, Jan. 10 return date), Duren (hamstring, Dec. 30), Collins (ankle, Dec. 30) and Prince (knee surgery, Jan. 5) out, with Tolu Smith (left knee) day-to-day. Portland has Lillard, Krejci, Sharpe and Williams III out. A search found no other reports, so check the official injury report before tip.",
       "talkingPoints": [
         "We're 18-13 and still first in the Central, four games up on Cleveland and Indiana.",
         "Fresh off a 115-106 win in Chicago, with Joe hitting seven threes.",
         "Still no Cade; ESPN has him back around Jan. 10.",
-        "Collins turned his ankle 33 seconds into Chicago, and Duren has missed five straight, so watch the injury report.",
+        "Collins and Duren are both out, so Reed and Tolu Smith (if his knee allows) hold down the middle.",
         "Portland has lost three straight and is without Lillard.",
         "First of two meetings with the Blazers this season; the second is Feb. 13."
       ],
@@ -76,24 +76,24 @@ window.PISTONS_PREGAME = {
         }
       ],
       "projNotes": {
-        "Daniss Jenkins": "30 min as lead guard; POR gives guards fewer assists",
-        "Isaiah Joe": "27 min; assists per minute have run below his average",
-        "Ausar Thompson": "28 min; assist rate has run below his average",
-        "John Collins": "22 min; ankle sprain, day-to-day, minutes could change",
-        "Paul Reed": "20 min vs. his 24 average; more if Collins sits",
-        "Tolu Smith": "13 min; role is an estimate"
+        "Daniss Jenkins": "32 min as lead guard; POR gives guards fewer assists",
+        "Isaiah Joe": "29 min with Collins out; assist rate below his average",
+        "Ausar Thompson": "29 min; assist rate has run below his average",
+        "Paul Reed": "21 min vs. his 24 average; the lone healthy big",
+        "Tolu Smith": "15 min; day-to-day knee, role is an estimate",
+        "Ronald Holland II": "17 min; 7-of-8 shooting at Chicago"
       },
-      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -2.5, total 218.5) implies about 110.5 Detroit points.",
+      "projNote": "Not projected: Cunningham, Collins, Duren and Prince (listed out), Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 219.5) implies about 110.5 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Assists per minute have run well below his average lately",
         "Isaiah Joe": "Assists per minute have run below his average",
-        "John Collins": "Ankle sprain could cut his minutes and his threes"
+        "Paul Reed": "Projected for more minutes with Collins and Duren out, but assists stay low"
       },
       "pick": {
-        "call": "Pistons by 3",
-        "text": "Just for fun: Portland is missing Lillard and has lost three straight, while Detroit is at home and won Saturday. Pistons 111, Blazers 108."
+        "call": "Pistons by 2",
+        "text": "Just for fun: Detroit is short in the frontcourt, but Portland is missing Lillard and has lost three straight. Pistons 111, Blazers 109."
       },
-      "share": "Pistons (18-13) host the Blazers (17-14) tonight, 7:00 ET. No Cade; Collins and Duren in doubt; DET -2.5, total 218.5.",
+      "share": "Pistons (18-13) host the Blazers (17-14) tonight, 7:00 ET. No Cade, Collins or Duren; DET -1.5, total 219.5.",
       "sources": [
         {
           "title": "ESPN game page",
