@@ -1,13 +1,13 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-27T16:58:00-05:00",
+  "updated": "2026-12-27T17:55:00-05:00",
   "games": [
     {
       "id": "g20261227",
       "date": "2026-12-27",
       "phase": "Regular season",
-      "headline": "Pistons host Blazers without Collins, Duren",
-      "dek": "Detroit (18-13) hosts Portland (17-14) at 7:00 p.m. ET as a 1.5-point favorite (DraftKings), with Collins and Duren both listed out and Cunningham still sidelined.",
+      "headline": "Pistons host Blazers with no Collins, Duren, Smith",
+      "dek": "Detroit (18-13) hosts Portland (17-14) at 7:00 p.m. ET as a 1.5-point favorite (DraftKings), with Collins, Duren and Tolu Smith all listed out and Cunningham still sidelined.",
       "keys": [
         {
           "title": "Win streak vs. a slide",
@@ -15,7 +15,7 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Thin frontcourt",
-          "text": "ESPN now lists John Collins (left ankle, hurt 33 seconds into Saturday's game) and Jalen Duren (hamstring) as Out, both with Dec. 30 return dates, and Tolu Smith (left knee sprain) as day-to-day. Paul Reed carries the center minutes against Donovan Clingan (10.8 REB)."
+          "text": "ESPN now lists John Collins (left ankle, hurt 33 seconds into Saturday's game) and Jalen Duren (hamstring) as Out, both with Dec. 30 return dates, and, as of this afternoon, Tolu Smith (left knee sprain, Dec. 30 return date) as Out too. Paul Reed is the lone healthy big against Donovan Clingan (10.8 REB)."
         },
         {
           "title": "Portland without Lillard",
@@ -56,12 +56,12 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (31 games); the Blazers' rim anchor"
         }
       ],
-      "injuryNote": "ESPN, updated Dec. 27 afternoon: Detroit has Cunningham (knee, Jan. 10 return date), Duren (hamstring, Dec. 30), Collins (ankle, Dec. 30) and Prince (knee surgery, Jan. 5) out, with Tolu Smith (left knee) day-to-day. Portland has Lillard, Krejci, Sharpe and Williams III out. A search found no other reports, so check the official injury report before tip.",
+      "injuryNote": "ESPN, updated Dec. 27 afternoon: Detroit has Cunningham (knee, Jan. 10 return date), Duren (hamstring, Dec. 30), Collins (ankle, Dec. 30) and Prince (knee surgery, Jan. 5) out, and Tolu Smith (left knee sprain, Dec. 30) now also out, a change from the morning. Portland has Lillard, Krejci, Sharpe and Williams III out. A search found no other reports, so check the official injury report before tip.",
       "talkingPoints": [
         "We're 18-13 and still first in the Central, four games up on Cleveland and Indiana.",
         "Fresh off a 115-106 win in Chicago, with Joe hitting seven threes.",
         "Still no Cade; ESPN has him back around Jan. 10.",
-        "Collins and Duren are both out, so Reed and Tolu Smith (if his knee allows) hold down the middle.",
+        "Collins, Duren and Smith are all out, so Reed is the only healthy big.",
         "Portland has lost three straight and is without Lillard.",
         "First of two meetings with the Blazers this season; the second is Feb. 13."
       ],
@@ -79,15 +79,14 @@ window.PISTONS_PREGAME = {
         "Daniss Jenkins": "32 min as lead guard; POR gives guards fewer assists",
         "Isaiah Joe": "29 min with Collins out; assist rate below his average",
         "Ausar Thompson": "29 min; assist rate has run below his average",
-        "Paul Reed": "21 min vs. his 24 average; the lone healthy big",
-        "Tolu Smith": "15 min; day-to-day knee, role is an estimate",
+        "Paul Reed": "22 min vs. his 24 average; the lone healthy big",
         "Ronald Holland II": "17 min; 7-of-8 shooting at Chicago"
       },
-      "projNote": "Not projected: Cunningham, Collins, Duren and Prince (listed out), Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 219.5) implies about 110.5 Detroit points.",
+      "projNote": "Not projected: Cunningham, Collins, Duren, Tolu Smith and Prince (listed out), Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 219.5) implies about 110.5 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Assists per minute have run well below his average lately",
         "Isaiah Joe": "Assists per minute have run below his average",
-        "Paul Reed": "Projected for more minutes with Collins and Duren out, but assists stay low"
+        "Paul Reed": "Projected for more minutes with the other bigs out, but assists stay low"
       },
       "pick": {
         "call": "Pistons by 2",
