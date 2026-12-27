@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-23T21:35:00-05:00",
+  "updated": "2026-12-26T22:58:00-05:00",
   "games": [
+{
+  "id": "g20261226",
+  "date": "2026-12-26",
+  "phase": "Regular season",
+  "home": false,
+  "venue": "United Center, Chicago",
+  "attendance": 21137,
+  "opp": {
+    "abbr": "CHI",
+    "name": "Chicago Bulls",
+    "short": "Bulls",
+    "score": 106,
+    "quarters": [
+      30,
+      28,
+      25,
+      23
+    ]
+  },
+  "det": {
+    "score": 115,
+    "quarters": [
+      36,
+      27,
+      28,
+      24
+    ]
+  },
+  "result": "W",
+  "record": "18-13",
+  "headline": "Joe's 28 and Jenkins' 13 assists beat Bulls 115-106",
+  "dek": "Detroit shorthanded again, hit 7 threes from Isaiah Joe, led by 12 in the third and held off a late Chicago rally.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Isaiah Joe",
+      "line": "28 PTS · 10-17 FG · 7-13 3PT",
+      "sub": "Game-high 28 with seven threes in 32 minutes",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "13 AST · 9 PTS · 4 REB",
+      "sub": "13 assists against 1 turnover in 37 minutes and a team-best plus-20"
+    },
+    {
+      "team": "DET",
+      "name": "Duncan Robinson",
+      "line": "16 PTS · 4-8 3PT · 4-4 FT",
+      "sub": "Four threes and a perfect night at the line"
+    },
+    {
+      "team": "DET",
+      "name": "Ronald Holland II",
+      "line": "16 PTS · 8 REB · 7-8 FG",
+      "sub": "Shot 7-for-8 off the bench with two blocks and a late go-ahead layup"
+    },
+    {
+      "team": "CHI",
+      "name": "Norman Powell",
+      "line": "21 PTS · 9-17 FG",
+      "sub": "Team-high 21 for Chicago in 31 minutes"
+    },
+    {
+      "team": "CHI",
+      "name": "Nic Claxton",
+      "line": "18 PTS · 15 REB · 7-7 FG",
+      "sub": "Perfect from the field with 5 offensive rebounds"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Claxton's 15 rebounds led all of Saturday's games, and Jenkins' 13 assists ranked second behind Cooper Flagg's 15. Joe's 28 did not make the day's top eight in points, which started at 41 (Flagg)."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Jenkins' 13 assists is in the week's top assist list, which runs from Keyonte George's 17 down to 13. Nobody in this game reached the week's top-ten scoring list (38 and up)."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Detroit up 1-0 in the regular-season series."
+    }
+  ],
+  "talkingPoints": [
+    "Isaiah Joe went 7-for-13 from three and Detroit hit 13 of 35 as a team; Chicago shot 5-for-27 (19%).",
+    "Jenkins had 13 assists and just 1 turnover; Detroit had 7 turnovers to Chicago's 14.",
+    "Detroit led by as many as 12 in the third, Chicago's biggest lead was 5.",
+    "Chicago went on an 8-0 run late in the fourth, but Holland's layup at 2:50 gave Detroit the lead for good, 105-103.",
+    "The Bulls won the boards 49-32 and the paint 64-50, but 16 turnover points and 3 steals couldn't match the threes.",
+    "Detroit moves to 18-13 without Cade Cunningham, Jalen Duren, Taurean Prince and John Collins (who played 1 minute)."
+  ],
+  "notable": [
+    {
+      "stat": "13-35",
+      "label": "Detroit 3PT",
+      "note": "37%, against Chicago's 5-for-27 (19%)"
+    },
+    {
+      "stat": "13 AST",
+      "label": "Daniss Jenkins",
+      "note": "With just 1 turnover in 37 minutes"
+    },
+    {
+      "stat": "7-13",
+      "label": "Isaiah Joe 3PT",
+      "note": "Scored 28 on 10-for-17 shooting"
+    },
+    {
+      "stat": "49-32",
+      "label": "Rebounds, Chicago to Detroit",
+      "note": "The Bulls had 13 offensive boards but lost anyway"
+    },
+    {
+      "stat": "14-7",
+      "label": "Turnovers, Chicago to Detroit",
+      "note": "Chicago turned it over 14 times, leading to 16 Detroit points"
+    },
+    {
+      "stat": "36-27-28-24",
+      "label": "Detroit points by quarter",
+      "note": "Chicago scored 30, 28, 25 and 23"
+    }
+  ],
+  "story": [
+    "Detroit opened with 36 in the first quarter and led 63-58 at halftime. The Pistons stretched it to 12 in the third quarter and led 91-83 going into the fourth, with Joe knocking down threes and Holland and Tolu Smith finishing at the rim.",
+    "Chicago came back with an 8-0 run from 6:16 to 4:33 of the fourth and tied it at 103. Holland's driving layup off a Jenkins pass at 2:50 put Detroit back in front for good, and Powell's two-point shot at 39.3 seconds left Chicago within 111-106.",
+    "Joe led Detroit with 28, Robinson and Holland each added 16, and Jenkins ran the offense with 13 assists. Powell scored 21 and Claxton had 18 points and 15 rebounds for Chicago, which shot 5-for-27 from three."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "42-87 (48%)",
+      "opp": "41-80 (51%)"
+    },
+    {
+      "label": "3PT",
+      "det": "13-35 (37%)",
+      "opp": "5-27 (19%)"
+    },
+    {
+      "label": "FT",
+      "det": "18-25 (72%)",
+      "opp": "19-34 (56%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "32",
+      "opp": "49"
+    },
+    {
+      "label": "Assists",
+      "det": "30",
+      "opp": "27"
+    },
+    {
+      "label": "Steals",
+      "det": "9",
+      "opp": "3"
+    },
+    {
+      "label": "Blocks",
+      "det": "5",
+      "opp": "4"
+    },
+    {
+      "label": "Turnovers",
+      "det": "7",
+      "opp": "14"
+    },
+    {
+      "label": "Paint pts",
+      "det": "50",
+      "opp": "64"
+    }
+  ],
+  "share": "Pistons beat the Bulls 115-106 in Chicago: Isaiah Joe hit 7 threes for 28 and Daniss Jenkins had 13 assists. Detroit is 18-13.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910192"
+    }
+  ]
+},
 {
   "id": "g20261223",
   "date": "2026-12-23",
