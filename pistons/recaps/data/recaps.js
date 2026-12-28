@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-26T22:58:00-05:00",
+  "updated": "2026-12-27T22:20:00-05:00",
   "games": [
+{
+  "id": "g20261227",
+  "date": "2026-12-27",
+  "phase": "Regular season",
+  "home": true,
+  "venue": "Little Caesars Arena, Detroit",
+  "attendance": 20178,
+  "opp": {
+    "abbr": "POR",
+    "name": "Portland Trail Blazers",
+    "short": "Trail Blazers",
+    "score": 97,
+    "quarters": [
+      14,
+      26,
+      25,
+      32
+    ]
+  },
+  "det": {
+    "score": 104,
+    "quarters": [
+      34,
+      31,
+      22,
+      17
+    ]
+  },
+  "result": "W",
+  "record": "19-13",
+  "headline": "Pistons build 32-point lead, hold off Blazers 104-97",
+  "dek": "Detroit led by 32 in the third quarter, then needed to survive a 32-point Portland fourth to win its second straight.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Ausar Thompson",
+      "line": "15 REB \u00b7 9 AST \u00b7 8 OREB \u00b7 2 BLK",
+      "sub": "Only 10 points on 3-13 shooting, but 15 boards and 9 assists in 37 minutes, second and third on the day's league lists",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Kevin Huerter",
+      "line": "19 PTS \u00b7 4-6 3PT \u00b7 6 REB",
+      "sub": "Team-high 19 off the bench in 32 minutes, with 2 blocks"
+    },
+    {
+      "team": "DET",
+      "name": "Paul Reed",
+      "line": "15 PTS \u00b7 11 REB \u00b7 3 BLK \u00b7 2 STL",
+      "sub": "Double-double on 7-for-11 shooting in 26 minutes"
+    },
+    {
+      "team": "DET",
+      "name": "Ronald Holland II",
+      "line": "15 PTS \u00b7 5-8 FG \u00b7 5-8 FT",
+      "sub": "Scored 15 in 17 minutes off the bench"
+    },
+    {
+      "team": "POR",
+      "name": "Toumani Camara",
+      "line": "24 PTS \u00b7 6-14 3PT \u00b7 11 REB",
+      "sub": "Game-high 24 with a double-double, Portland's best player"
+    },
+    {
+      "team": "POR",
+      "name": "Scoot Henderson",
+      "line": "14 PTS \u00b7 6-8 FT \u00b7 2-3 3PT",
+      "sub": "14 points in 18 minutes off the bench"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Thompson's 15 rebounds were second among the day's games, behind Alperen Sengun's 18, and his 9 assists were third behind Keyonte George's 14 and Trae Young's 13. Nobody in this game made the day's top-eight scorers (37 down to 27)."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Camara's 24 and Huerter's 19 are well short of the week's scoring leaders (39 and up). Thompson's 15 rebounds also miss the week's top list, which runs from Walker Kessler's 20 down to 16."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Detroit up 1-0 in the regular-season series."
+    }
+  ],
+  "talkingPoints": [
+    "Detroit led by 32 in the third quarter (83-51 at 4:19 of the third), the largest lead of the night.",
+    "Portland outscored Detroit 32-17 in the fourth, including a 10-0 run from 8:56 to 6:57, but the comeback stopped at 7.",
+    "The Pistons forced 22 turnovers and had 15 steals to Portland's 7; Isaiah Joe had 4 steals and Ebuka Okorie 3.",
+    "Ausar Thompson had 15 boards and 9 assists, including 8 offensive rebounds, on 3-for-13 shooting.",
+    "Detroit won the second-chance fight 15-10 on offensive rebounds and took the paint 44-38.",
+    "Detroit is 19-13 again without Cade Cunningham, Jalen Duren, Taurean Prince, John Collins and Tolu Smith."
+  ],
+  "notable": [
+    {
+      "stat": "32",
+      "label": "Detroit's largest lead",
+      "note": "At 4:19 of the third, Portland never led by more than 3"
+    },
+    {
+      "stat": "15-7",
+      "label": "Steals, Detroit to Portland",
+      "note": "Portland turned it over 22 times to Detroit's 13"
+    },
+    {
+      "stat": "32-17",
+      "label": "Fourth-quarter points, Portland to Detroit",
+      "note": "Detroit scored 34, 31, 22 and 17 by quarter"
+    },
+    {
+      "stat": "15 REB",
+      "label": "Ausar Thompson",
+      "note": "8 offensive, plus 9 assists in 37 minutes"
+    },
+    {
+      "stat": "15-10",
+      "label": "Offensive rebounds, Detroit to Portland",
+      "note": "Detroit won total rebounds 48-47"
+    },
+    {
+      "stat": "1",
+      "label": "Lead changes all night",
+      "note": "Detroit led from Isaiah Joe's three at 7:43 of the first"
+    }
+  ],
+  "story": [
+    "Detroit scored 34 in the first quarter against 14 for Portland and led 65-40 at the half. The Pistons stretched it to 32 in the third after a 10-0 run from 5:59 to 4:19, and Portland's lead never got past 3 (early in the first).",
+    "Portland chipped away with a 32-point fourth, including a 10-0 run from 8:56 to 6:57 that cut Detroit's lead from 23 to 14 (92-78) with 7:02 left. Detroit scored just 17 in the quarter and held on by 7.",
+    "Huerter led Detroit with 19, Reed and Holland had 15 each, and Thompson filled the stat sheet with 15 rebounds and 9 assists. Camara had 24 and 11 for Portland, which shot 41% overall and 13-for-43 from three."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "36-89 (40%)",
+      "opp": "32-78 (41%)"
+    },
+    {
+      "label": "3PT",
+      "det": "12-35 (34%)",
+      "opp": "13-43 (30%)"
+    },
+    {
+      "label": "FT",
+      "det": "20-26 (77%)",
+      "opp": "20-29 (69%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "48",
+      "opp": "47"
+    },
+    {
+      "label": "Assists",
+      "det": "29",
+      "opp": "23"
+    },
+    {
+      "label": "Steals",
+      "det": "15",
+      "opp": "7"
+    },
+    {
+      "label": "Blocks",
+      "det": "7",
+      "opp": "9"
+    },
+    {
+      "label": "Turnovers",
+      "det": "13",
+      "opp": "22"
+    },
+    {
+      "label": "Paint pts",
+      "det": "44",
+      "opp": "38"
+    }
+  ],
+  "share": "Pistons beat the Trail Blazers 104-97 after leading by 32: Ausar Thompson had 15 boards and 9 assists, Huerter 19. Detroit is 19-13.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910201"
+    }
+  ]
+},
 {
   "id": "g20261226",
   "date": "2026-12-26",
