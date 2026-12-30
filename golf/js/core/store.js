@@ -83,7 +83,7 @@ export const db = {
 export const DEFAULT_SETTINGS = {
   units: 'y', swing: 'swipe', difficulty: 'amateur', quality: 'auto', volume: 0.8, ambience: 0.7, sfx: 0.9,
   haptics: true, power: 1, tee: 'blue', golfer: { shirt: '#1f6fd1', pants: '#2b2f38', cap: '#ffffff', skin: '#e0ac85' },
-  showTracer: true, intro: true, camShake: true, leftHanded: false,
+  showTracer: true, intro: true, camShake: true, leftHanded: false, mulligans: 0,
 };
 let settings = null;
 // If the stored settings can't be read at launch the game runs on the defaults, but they are never
@@ -123,6 +123,10 @@ export async function saveSettings(patch) {
 }
 export async function kvGet(k) { try { return (await db.get('kv', k))?.v; } catch { return undefined; } }
 export async function kvSet(k, v) { return db.put('kv', { k, v }); }
+export async function kvDel(k) { return db.del('kv', k); }
+// Notes about this device: a single hole in progress, when the last backup was made, recorded errors.
+// They stay out of backups, which would otherwise bring old ones back.
+const LOCAL = ['inplay', 'backup', 'errors'];
 
 export async function requestPersist() {
   try {
@@ -147,6 +151,7 @@ export async function storageInfo() {
 export async function exportAll() {
   const data = { app: 'fairway-forge', v: 1, date: Date.now() };
   for (const s of STORES) data[s] = await db.all(s);
+  data.kv = data.kv.filter((o) => !LOCAL.includes(o.k));
   return data;
 }
 const changedAt = (o) => o.updated || o.date || 0;
@@ -173,6 +178,7 @@ export async function importAll(data, replaceNewer = false) {
     for (const s of STORES) {
       const replace = replaceNewer && (s === 'holes' || s === 'courses');
       for (const o of listIn(data, s)) {
+        if (s === 'kv' && LOCAL.includes(o.k)) continue;
         const mine = replace ? null : await reqP(at(s).get(s === 'kv' ? o.k : o.id));
         if (!mine || changedAt(mine) <= changedAt(o)) at(s).put(o);
       }

@@ -21,6 +21,19 @@
   <div id="vignette"></div>
   <div id="app"></div>
   <div id="splash"><div class="sp-logo"><div class="logo-mark"><span class="lm-flag"></span><span class="lm-ball"></span></div><h1>LINK<b>SMITH</b></h1></div><div class="sp-bar"><i></i></div></div>
+  <script>
+    // If a file is missing or doesn't fit the rest (an upload that is only half done), the game never gets
+    // to start: say so instead of loading forever.
+    addEventListener('error', function (e) {
+      var bar = document.querySelector('.sp-bar');
+      if (window.__ff || !bar || (e.target !== window && e.target.tagName !== 'SCRIPT')) return;
+      var p = document.createElement('p');
+      p.className = 'sp-fail';
+      p.textContent = 'Linksmith couldn’t load all of its files. Check your connection and tap to try again. If you have just updated the game, make sure every file was uploaded.';
+      bar.replaceWith(p);
+      document.getElementById('splash').onclick = function () { location.reload(); };
+    }, true);
+  </script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

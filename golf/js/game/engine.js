@@ -1,6 +1,7 @@
 // Single shared WebGL renderer + render loop.
 import * as THREE from 'three';
 import { getSettings } from '../core/store.js';
+import { noteError } from '../core/errors.js';
 
 let renderer = null, view = null, raf = 0, last = 0, canvasEl = null;
 export const engine = { renderer: null, quality: 'high', time: 0, context: 0 }; // context: goes up when graphics memory was lost and is back, empty
@@ -76,6 +77,7 @@ export function resize() {
 }
 export function setView(v) {
   view = v;
+  if (v) v.broken = false;
   before = 0; samples = []; skip = 90; // let a new scene finish compiling first
   v?.setDetail?.(LEVELS[level][1]);
   if (renderer) renderer.shadowMap.needsUpdate = true;
@@ -88,14 +90,18 @@ function startLoop() {
   cancelAnimationFrame(raf);
   last = performance.now();
   const loop = (now) => {
-    if (!view || document.hidden) return;
+    if (!view || view.broken || document.hidden) return;
     raf = requestAnimationFrame(loop);
     watchFrameRate(now - last);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     engine.time += dt;
-    try { view.update?.(dt, engine.time); } catch (e) { console.error(e); }
-    if (view?.scene && view?.camera) renderer.render(view.scene, view.camera);
+    // a view that fails stops on its last picture, and says so if it can (onError), instead of failing every frame
+    const v = view;
+    try {
+      v.update?.(dt, engine.time);
+      if (view?.scene && view?.camera) renderer.render(view.scene, view.camera);
+    } catch (e) { v.broken = true; if (v.onError) v.onError(e); else noteError(e, 'Drawing the background'); }
   };
   raf = requestAnimationFrame(loop);
 }

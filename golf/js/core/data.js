@@ -239,6 +239,9 @@ export const DIFFICULTY = {
   pro: { label: 'Pro', perfect: 0.06, tol: 0.7, meterSpeed: 1.3, preview: 0.5, puttLine: 0, windPreview: false },
 };
 
+// How many shots can be taken back on a hole
+export const MULLIGANS = [[0, 'None'], [1, '1 a hole'], [2, '2 a hole'], [99, 'No limit']];
+
 export const SCORE_NAMES = {
   '-4': 'Condor', '-3': 'Albatross', '-2': 'Eagle', '-1': 'Birdie', '0': 'Par', '1': 'Bogey', '2': 'Double Bogey', '3': 'Triple Bogey',
 };

@@ -21,6 +21,10 @@ The home-screen app has its **own storage**, separate from Safari. Everything yo
 
 Upload the changed files to the same repository. The app checks the network first, so the next launch picks up the new version, and your saved data is not touched. If the signal is too weak to load in a few seconds, it opens the copy saved on your phone instead and picks up the new version another time. If you change `sw.js`, also change `VERSION` at the top of the file.
 
+The bottom of **Settings** shows the version and date your phone is running, from `js/core/version.js`. If it still shows the old one after an update, close the game and open it again.
+
+If something breaks, use **Settings → Copy error report** and paste the result into a message. The game never sends it anywhere by itself.
+
 ## How the code is organized
 
 | Folder | What's in it |

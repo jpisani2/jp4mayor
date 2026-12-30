@@ -260,7 +260,8 @@ function paintShape(ctx, sh, C, hole, axis, detail, mode, mpp) {
     }
     case 'bunker': case 'fbunker': case 'pot': {
       const sand = (SAND_COLORS[P.sand] || SAND_COLORS.white).c;
-      ctx.strokeStyle = tone(C.rough, -0.25); ctx.lineWidth = sh.type === 'pot' ? 0.8 : 0.6; ctx.stroke();
+      // the 3D ground draws its own lip and shadow (ground.js), on the exact edge
+      if (mode !== 'texture') { ctx.strokeStyle = tone(C.rough, -0.25); ctx.lineWidth = sh.type === 'pot' ? 0.8 : 0.6; ctx.stroke(); }
       ctx.fillStyle = sand; ctx.fill();
       if (detail) {
         ctx.save(); tracePath(ctx, poly, true); ctx.clip();
@@ -273,7 +274,7 @@ function paintShape(ctx, sh, C, hole, axis, detail, mode, mpp) {
           for (let y = bb.y0; y < bb.y1; y += 0.35) { ctx.beginPath(); ctx.moveTo(bb.x0, y); for (let x = bb.x0; x <= bb.x1; x += 1) ctx.lineTo(x, y + Math.sin(x * 0.4 + y) * 0.15); ctx.stroke(); }
         }
         // inner shadow toward lip
-        ctx.globalAlpha = 0.25; ctx.strokeStyle = tone(sand, -0.4); ctx.lineWidth = 1.2; tracePath(ctx, poly, true); ctx.stroke();
+        if (mode !== 'texture') { ctx.globalAlpha = 0.25; ctx.strokeStyle = tone(sand, -0.4); ctx.lineWidth = 1.2; tracePath(ctx, poly, true); ctx.stroke(); }
         ctx.restore();
       }
       break;

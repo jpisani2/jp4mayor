@@ -63,6 +63,12 @@ export function defaultTee(hole, prefer) {
   }
   return tees[0];
 }
+// The tees these holes can be played from, longest first, with the length of each hole from there.
+// A hole that doesn't have a set is played from its nearest one.
+export function teeChoices(holes) {
+  return TEE_ORDER.filter((set) => holes.some((x) => x.shapes.some((s) => s.type === 'tee' && s.props.set === set)))
+    .map((set) => ({ set, lens: holes.map((x) => defaultTee(x, set)?.len ?? x.pin.y) }));
+}
 export function routeLength(hole, from) {
   const pts = [from, ...(hole.route || []).filter((p) => p[1] > from[1] - 5), [hole.pin.x, hole.pin.y]];
   return polylineLength(pts);
@@ -156,6 +162,8 @@ export function randomName(climate, rnd) {
 }
 
 // Normalize / migrate loaded holes
+// Changes whenever the layout of a hole does. Its name, and when it was last stored, don't count.
+export function holeSig(hole) { return hashStr(JSON.stringify({ ...hole, name: 0, status: 0, created: 0, updated: 0 })); }
 export function normalizeHole(h) {
   const climate = CLIMATES[h.climate] ? h.climate : 'parkland';
   const b = baseHole(h.par || 4, climate);

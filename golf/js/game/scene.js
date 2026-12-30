@@ -3,10 +3,12 @@ import * as THREE from 'three';
 import { S, TIMES, OBJ, WATER_COLORS } from '../core/data.js';
 import { paintHole, mix, noiseCanvas } from '../core/painter.js';
 import { clamp, mulberry32, fbm, DEG, hashStr, pointInPoly, smoothstep } from '../core/util.js';
-import { speciesGeometry, SPECIES_INFO, hasSpecies, foliageTexture } from './models.js';
+import { speciesGeometry, SPECIES_INFO, hasSpecies } from './models.js';
+import { buildForest, undergrowth, isPlant } from './trees.js';
 import { buildGolfer } from './golfer.js';
 import { bakeClouds, skyMaterial, toneMapped } from './sky.js';
-import { terrainMaterial, farGroundMaterial, surfaceMask, treeShadeTexture, buildGrass } from './ground.js';
+import { terrainMaterial, farGroundMaterial, surfaceMask, edgeField, treeShadeTexture, buildGrass } from './ground.js';
+import { buildSpray } from './spray.js';
 import { engine } from './engine.js';
 import { getSettings } from '../core/store.js';
 
@@ -14,75 +16,6 @@ export const to3 = (x, y, h) => new THREE.Vector3(x, h, -y);
 
 const shared = { time: { value: 0 }, wind: { value: new THREE.Vector2(0.3, 0) }, sunView: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color(1, 1, 1) }, shadowCenter: { value: new THREE.Vector3() },
   ballView: { value: new THREE.Vector4(0, 0, -1, 0) }, lensClear: { value: 0 } }; // ball in view space (w: on/off) and radius kept free of leaves around the camera
-
-// Foliage: leaf-atlas texture with alpha-to-coverage edges, wind sway and light glowing through leaves
-function swayMaterial(opts) {
-  const m = new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: opts.rough ?? 0.78, metalness: 0, side: opts.side || THREE.DoubleSide,
-    map: foliageTexture(), alphaTest: 0.42, alphaToCoverage: true,
-  });
-  const sway = { value: opts.amp }, base = { value: opts.base };
-  const trans = { value: opts.trans ?? 0.45 };
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.uTime = shared.time; sh.uniforms.uWind = shared.wind; sh.uniforms.uSway = sway; sh.uniforms.uSwayBase = base;
-    sh.uniforms.uSunView = shared.sunView; sh.uniforms.uSunCol = shared.sunCol; sh.uniforms.uTrans = trans;
-    sh.uniforms.uBall = shared.ballView; sh.uniforms.uLens = shared.lensClear;
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uSunView; uniform vec3 uSunCol; uniform float uTrans; uniform vec4 uBall; uniform float uLens;')
-      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-        // see-through window: foliage between the camera and the ball dissolves, as does foliage at the lens
-        float ballD = length(uBall.xyz), along = dot(-vViewPosition, uBall.xyz) / max(ballD, 0.001);
-        float hole = clamp(along * 0.17, 0.5, 6.0), offLine = length(-vViewPosition - uBall.xyz * (along / max(ballD, 0.001)));
-        float seeThru = uBall.w * (1.0 - smoothstep(hole * 0.55, hole, offLine)) * step(0.0, along) * (1.0 - smoothstep(ballD - 0.5, ballD - 0.1, along));
-        #ifdef USE_MAP
-          if (vMapUv.y < 0.26) seeThru *= 0.72; // bark turns translucent rather than leaving a gap in the trunk
-        #endif
-        seeThru = max(seeThru, 1.0 - smoothstep(uLens * 0.6, uLens + 0.001, length(vViewPosition)));
-        if (seeThru > 0.004 && seeThru >= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;`)
-      .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
-        // foliage cards are lit by their canopy-shaped normals on both sides (no back-face flip)
-        normal = normalize(vNormal);`)
-      .replace('#include <alphatest_fragment>', `
-        #ifdef USE_MAP
-          // keep distant foliage dense: boost alpha as the texture minifies
-          vec2 tsz = vMapUv * 2048.0;
-          vec2 tdx = dFdx(tsz), tdy = dFdy(tsz);
-          float tlod = max(0.0, 0.5 * log2(max(dot(tdx, tdx), dot(tdy, tdy))));
-          diffuseColor.a *= 1.0 + tlod * 0.3;
-          // sprays seen edge-on would show up as thin spikes: fade them (bark lives below v = 0.25)
-          if (vMapUv.y > 0.26) {
-            vec3 fN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
-            diffuseColor.a *= smoothstep(0.06, 0.34, abs(dot(fN, normalize(vViewPosition))));
-          }
-        #endif
-        #include <alphatest_fragment>`)
-      .replace('#include <opaque_fragment>', `
-        // translucency: sunlight scattering through leaves when looking toward the sun
-        float bl = pow(max(dot(normalize(vViewPosition), -uSunView), 0.0), 4.0);
-        outgoingLight += diffuseColor.rgb * uSunCol * bl * uTrans;
-        #include <opaque_fragment>`);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTime; uniform vec2 uWind; uniform float uSway; uniform float uSwayBase;')
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-      #ifdef USE_INSTANCING
-        vec3 ip = vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
-      #else
-        vec3 ip = vec3(0.0);
-      #endif
-      float swh = max(position.y - uSwayBase, 0.0);
-      float ph = uTime * 1.7 + ip.x * 0.37 + ip.z * 0.23;
-      float gu = sin(ph) * 0.6 + sin(ph * 2.3 + 1.7) * 0.3;
-      float wl = length(uWind);
-      transformed.x += (uWind.x * (0.5 + gu * 0.5) + gu * 0.25 * (0.3 + wl)) * swh * uSway;
-      transformed.z += (uWind.y * (0.5 + gu * 0.5) + gu * 0.18 * (0.3 + wl)) * swh * uSway;`);
-  };
-  m.customProgramCacheKey = () => 'foliage';
-  return m;
-}
-let foliageDepth = null;
-function foliageDepthMaterial() {
-  if (!foliageDepth) foliageDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: foliageTexture(), alphaTest: 0.5 });
-  return foliageDepth;
-}
 
 function waterNormalTexture() {
   const N = 256, h = new Float32Array(N * N);
@@ -330,14 +263,16 @@ export function buildScene(world, opts = {}) {
   disposables.push(mask.tex);
   const treeShade = treeShadeTexture(world, mask, sunDir);
   disposables.push(treeShade);
-  const tmat = terrainMaterial(tex, mask, treeShade, shared);
+  const edge = edgeField(world);
+  disposables.push(edge.tex);
+  const tmat = terrainMaterial(tex, mask, treeShade, shared, { edge, soil: C.c.soil, sunDir, world });
   disposables.push(tmat);
   const terrain = new THREE.Mesh(tg, tmat);
   terrain.receiveShadow = true;
   scene.add(terrain);
 
   // Far terrain ring + backdrop --------------------------------------------------------------
-  buildFar(scene, world, env, disposables, quality);
+  const plants = buildFar(scene, world, env, disposables, quality); // trees beyond the hole; the ones on it join them below
 
   // Water ------------------------------------------------------------------------------------
   for (const w of world.waters) {
@@ -387,47 +322,44 @@ export function buildScene(world, opts = {}) {
   }
 
   // Vegetation & objects ------------------------------------------------------------------------
-  const treeMat = swayMaterial({ amp: 0.012, base: 2, side: THREE.DoubleSide });
-  const shrubMat = swayMaterial({ amp: 0.06, base: 0.25, side: THREE.DoubleSide });
   const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, flatShading: true });
   const propMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 });
-  disposables.push(treeMat, shrubMat, rockMat, propMat);
+  disposables.push(rockMat, propMat);
   const groups = new Map();
   const addInst = (o) => {
     if (!hasSpecies(o.kind)) return;
     const info = SPECIES_INFO[o.kind];
     const seed = o.seed ?? hashStr(o.kind + o.x.toFixed(1) + o.y.toFixed(1));
+    if (isPlant(o.kind)) { plants.push({ ...o, seed, h: world.heightAt(o.x, o.y) }); return; }
     const variant = info ? seed % info.v : 0;
-    const lod = !!o.auto && (OBJ[o.kind]?.cat === 'tree' || OBJ[o.kind]?.cat === 'shrub') && o.kind !== 'reeds';
-    const key = o.kind + ':' + variant + (lod ? ':lod' : '');
-    if (!groups.has(key)) groups.set(key, { kind: o.kind, variant, lod, list: [] });
+    const key = o.kind + ':' + variant;
+    if (!groups.has(key)) groups.set(key, { kind: o.kind, variant, list: [] });
     groups.get(key).list.push({ ...o, seed });
   };
   for (const o of hole.objects) addInst(o);
   for (const o of world.decor) addInst(o);
-  for (const o of world.farTrees || []) addInst(o);
+  if (quality !== 'low') plants.push(...undergrowth(world, plants));
+  const forest = buildForest(scene, shared, plants, { fall: !!C.fall, quality });
+  disposables.push(forest);
   const m4 = new THREE.Matrix4(), qt = new THREE.Quaternion(), vS = new THREE.Vector3(), vP = new THREE.Vector3(), yAx = new THREE.Vector3(0, 1, 0), cTmp = new THREE.Color();
   for (const g of groups.values()) {
-    const geo = speciesGeometry(g.kind, g.variant, { fall: !!C.fall, lod: g.lod });
+    const geo = speciesGeometry(g.kind, g.variant, { fall: !!C.fall });
     const def = OBJ[g.kind];
     const cat = def?.cat;
-    const mat = cat === 'tree' ? treeMat : cat === 'shrub' ? shrubMat : cat === 'rock' ? rockMat : propMat;
+    const mat = cat === 'rock' ? rockMat : propMat;
     const mesh = new THREE.InstancedMesh(geo, mat, g.list.length);
-    const tiny = ['stake', 'plate', 'lily', 'teemarker', 'rake', 'flowers'].includes(g.kind);
+    const tiny = ['stake', 'plate', 'lily', 'teemarker', 'rake'].includes(g.kind);
     mesh.castShadow = !tiny && quality !== 'low'; mesh.receiveShadow = true;
-    if (mat === treeMat || mat === shrubMat) mesh.customDepthMaterial = foliageDepthMaterial();
     g.list.forEach((o, i) => {
       const s = o.s || 1;
       let h = world.heightAt(o.x, o.y);
       if (g.kind === 'lily') h = (world.waterAt(o.x, o.y) || h) + 0.02;
       else if (g.kind === 'plate') h += 0.005;
-      else if (cat === 'tree' || cat === 'rock') h -= 0.15 * s;
+      else if (cat === 'rock') h -= 0.15 * s;
       qt.setFromAxisAngle(yAx, o.r || 0);
       m4.compose(vP.set(o.x, h, -o.y), qt, vS.set(s, s, s));
       mesh.setMatrixAt(i, m4);
-      const rnd = mulberry32(o.seed || i);
       if (o.color || o.set) cTmp.set(o.color || ({ black: '#202020', blue: '#2a62d8', white: '#f5f5f5', gold: '#e8b830', red: '#d23a2e' })[o.set] || '#fff');
-      else if (cat === 'tree' || cat === 'shrub') { const v = 0.82 + rnd() * 0.3; cTmp.setRGB(v * (0.95 + rnd() * 0.1), v, v * (0.9 + rnd() * 0.15)); }
       else cTmp.setRGB(1, 1, 1);
       mesh.setColorAt(i, cTmp);
     });
@@ -437,7 +369,7 @@ export function buildScene(world, opts = {}) {
     scene.add(mesh);
   }
   // Grass blades follow the camera and read their color from the painted ground
-  const grass = buildGrass(scene, world, tex, shared, quality, disposables);
+  const grass = buildGrass(scene, world, tex, edge, shared, quality, disposables);
   // Fountains
   const fountains = world.decor.filter((d) => d.kind === 'fountain');
   for (const f of fountains) scene.add(makeFountain(f, disposables));
@@ -454,16 +386,22 @@ export function buildScene(world, opts = {}) {
   cupHolder.position.y = 0.004; cupHolder.add(cup, ring); pinGroup.add(cupHolder);
   const cupGlow = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.2, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }));
   cupGlow.visible = false; cupHolder.add(cupGlow);
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.3, 8).translate(0, 1.15, 0), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.4 }));
+  // transparent from the start, so it can fade without building new shaders in the middle of a putt
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.3, 8).translate(0, 1.15, 0), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.4, transparent: true }));
   pole.castShadow = true;
-  const poleBand = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.3, 8).translate(0, 0.15, 0), new THREE.MeshStandardMaterial({ color: 0x222222 }));
+  const poleBand = new THREE.Mesh(new THREE.CylinderGeometry(0.0125, 0.0125, 0.3, 8).translate(0, 0.15, 0), new THREE.MeshStandardMaterial({ color: 0x222222, transparent: true }));
   const flagGeo = new THREE.PlaneGeometry(0.55, 0.36, 12, 4).translate(0.275, 0, 0);
   const flagBase = flagGeo.attributes.position.array.slice();
-  const flagMat = new THREE.MeshStandardMaterial({ color: opts.flagColor || 0xf2c41a, side: THREE.DoubleSide, roughness: 0.8 });
-  const flag = new THREE.Mesh(flagGeo, flagMat); flag.position.y = 2.1; flag.castShadow = true;
+  const flagMat = new THREE.MeshStandardMaterial({ color: opts.flagColor || 0xf2c41a, side: THREE.DoubleSide, roughness: 0.8, transparent: true });
+  const flag =new THREE.Mesh(flagGeo, flagMat); flag.position.y = 2.1; flag.castShadow = true;
   const flagPivot = new THREE.Group(); flagPivot.add(flag);
   const flagStick = new THREE.Group(); flagStick.add(pole, poleBand, flagPivot);
   pinGroup.add(flagStick);
+  // 0: standing in the hole, 1: taken out
+  function setFlagOut(k) {
+    flagStick.visible = k < 1; flagStick.position.y = k * 0.5;
+    for (const m of [pole.material, poleBand.material, flagMat]) m.opacity = 1 - k;
+  }
   scene.add(pinGroup);
   disposables.push(cupGeo, flagGeo, pole.geometry);
 
@@ -511,6 +449,14 @@ export function buildScene(world, opts = {}) {
   flagPivot.rotation.y = Math.atan2(-windVec.y, windVec.x); // the flag streams the way the wind blows
   const ws = windVec.length();
 
+  // Sand and turf in the air, lit about as brightly as the ground they came from
+  const spray = buildSpray(world, {
+    dir: sunDir, wind: new THREE.Vector3(windVec.x, 0, windVec.y).multiplyScalar(0.4), // slower near the ground
+    sun: sun.color.clone().multiplyScalar(sun.intensity / Math.PI),
+    sky: hemi.color.clone().multiplyScalar(hemi.intensity / Math.PI).add(env.horizon.clone().lerp(env.top, 0.5).multiplyScalar(scene.environmentIntensity)),
+  }, shared, quality);
+  scene.add(spray.mesh); disposables.push(spray);
+
   let clearOn = 0, clearLens = 0;
   function setClearing(on, lens) { clearOn = on; clearLens = lens; }
 
@@ -532,7 +478,8 @@ export function buildScene(world, opts = {}) {
     }
     flagGeo.attributes.position.needsUpdate = true;
     flagGeo.computeVertexNormals();
-    grass.update(camera);
+    grass.update(camera); spray.update(dt, camera, engine.renderer);
+    forest.update(camera);
     if (focus) {
       // center the shadow area ahead of the view; re-render it only when something changed
       camera.getWorldDirection(fwd); fwd.y = 0; if (fwd.lengthSq() > 1e-6) fwd.normalize();
@@ -558,7 +505,7 @@ export function buildScene(world, opts = {}) {
     if (grid) { grid.geometry.dispose(); grid.material.dispose(); }
     tracer.geo.dispose(); aimArc.geo.dispose(); puttLine.geo.dispose();
   }
-  return { scene, env, sun, sunDir, update, dispose, setClearing, ball, ballGhost, ballShadow, tracer, aimArc, puttLine, target, golfer, setGreenGrid, pinGroup, flagStick, terrain, cupGlow, setNearGrass: grass.setBall, setDetail: grass.setDensity };
+  return { scene, env, sun, sunDir, update, dispose, setClearing, ball, ballGhost, ballShadow, tracer, aimArc, puttLine, target, golfer, spray, setGreenGrid, setFlagOut, pinGroup, flagStick, terrain, cupGlow, setNearGrass(x, y) { grass.setBall(x, y); forest.setBall(x, y); }, setDetail(k) { grass.setDensity(k); forest.setDetail(k); } };
 }
 
 function makeFountain(f, disposables) {
@@ -625,6 +572,7 @@ function buildGreenGrid(world, green) {
 }
 
 // Far surroundings ------------------------------------------------------------------------------------
+// Returns the trees that stand out there, for the forest to draw with the rest
 function buildFar(scene, world, env, disposables, quality) {
   const C = world.climate, hole = world.hole;
   const { x0, y0, x1, y1 } = world;
@@ -707,7 +655,7 @@ function buildFar(scene, world, env, disposables, quality) {
   // far trees
   const kinds = C.surround;
   const trees = [];
-  const count = quality === 'low' ? 100 : quality === 'medium' ? 200 : 300;
+  const count = quality === 'low' ? 100 : quality === 'medium' ? 270 : 450;
   const dens = C.surroundDensity;
   for (let i = 0; i < count * dens; i++) {
     const u = rnd(), d = 4 + Math.pow(rnd(), 1.6) * 320;
@@ -715,23 +663,6 @@ function buildFar(scene, world, env, disposables, quality) {
     if (oceanSide && (x - cx) * oceanSide > 0 && d > 70) continue;
     if (fbm(x / 70, y / 70, 17, 2) < -0.2) continue;
     trees.push({ kind: kinds[Math.floor(rnd() * kinds.length)], x, y, s: 0.9 + rnd() * 0.6, r: rnd() * 6.28, seed: Math.floor(rnd() * 1e6), h: heightFar(x, y, d) });
-  }
-  const groups = new Map();
-  for (const t of trees) { const info = SPECIES_INFO[t.kind]; const v = info ? t.seed % info.v : 0; const k = t.kind + v; if (!groups.has(k)) groups.set(k, { kind: t.kind, v, list: [] }); groups.get(k).list.push(t); }
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), yAx = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3(), vs = new THREE.Vector3();
-  const tmat = swayMaterial({ amp: 0.008, base: 2 });
-  disposables.push(tmat);
-  for (const gr of groups.values()) {
-    const geo = speciesGeometry(gr.kind, gr.v, { fall: !!C.fall, lod: true });
-    if (!geo) continue;
-    const im = new THREE.InstancedMesh(geo, OBJ[gr.kind]?.cat === 'rock' ? new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true }) : tmat, gr.list.length);
-    const tc = new THREE.Color();
-    gr.list.forEach((t, i) => {
-      q.setFromAxisAngle(yAx, t.r); m4.compose(vp.set(t.x, t.h - 0.2, -t.y), q, vs.set(t.s, t.s, t.s)); im.setMatrixAt(i, m4);
-      const v = 0.8 + (t.seed % 100) / 330; tc.setRGB(v, v * (0.97 + (t.seed % 7) / 100), v * 0.95); im.setColorAt(i, tc);
-    });
-    im.computeBoundingSphere();
-    scene.add(im);
   }
   // distant landscape: a ring-shaped heightfield (ridges, rock, snow, forest) with baked sun shading;
   // fog supplies aerial perspective so ranges fade into the haze
@@ -807,4 +738,5 @@ function buildFar(scene, world, env, disposables, quality) {
   const bmat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, fog: true });
   const bmesh = new THREE.Mesh(bg, bmat);
   scene.add(bmesh); disposables.push(bg, bmat);
+  return trees;
 }

@@ -1,6 +1,7 @@
 // Small DOM toolkit: element builder, modals, toasts, icons.
 import { sfx } from '../core/audio.js';
 import { haptic } from '../core/haptics.js';
+import { noteError, errorReport } from '../core/errors.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -31,13 +32,31 @@ export function toast(msg, ms = 2200) {
 // Say so when something couldn't be stored or read. One problem often trips several calls at
 // once, so the same message isn't repeated while it is still showing.
 const told = new Map();
-export function storageToast(e) {
-  console.warn(e, e?.cause);
-  const msg = e?.message || 'Something went wrong with storage', now = Date.now();
+function tell(msg) {
+  const now = Date.now();
   if (now - (told.get(msg) || 0) < 5000) return;
   told.set(msg, now);
   toast(msg, 5000);
 }
+export function storageToast(e) {
+  noteError(e, 'Storage');
+  tell(e?.message || 'Something went wrong with storage');
+}
+// For a failure nothing else dealt with
+export function problemToast(e) {
+  noteError(e, 'Menus and controls');
+  tell('Something went wrong. You can copy the details in Settings.');
+}
+export async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* the older way */ }
+  const ta = h('textarea', { readonly: true, style: { position: 'fixed', top: '0', opacity: '0' } });
+  ta.value = text;
+  document.body.append(ta); ta.select();
+  const ok = document.execCommand('copy');
+  ta.remove();
+  return ok;
+}
+export const reportBtn = () => btn('Copy error report', async () => { toast(await copyText(errorReport()) ? 'Copied. Paste it into a message.' : 'Couldn’t copy the report'); }, 'ghost sm');
 
 export function modal({ title, body, actions = [], cls = '', dismiss = true }) {
   return new Promise((resolve) => {

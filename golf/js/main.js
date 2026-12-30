@@ -5,7 +5,8 @@ import { initEngine, setView } from './game/engine.js';
 import { PlaySession } from './game/play.js';
 import { Editor } from './editor/editor.js';
 import { initScreens, showHome, showLibrary, importPayload, disposeHomeBg } from './ui/screens.js';
-import { toast, storageToast } from './ui/ui.js';
+import { toast, storageToast, problemToast } from './ui/ui.js';
+import { noteError, loadErrors } from './core/errors.js';
 import { normalizeHole } from './core/hole.js';
 
 const api = {
@@ -14,11 +15,11 @@ const api = {
     disposeHomeBg();
     document.querySelectorAll('.screen').forEach((s) => s.remove());
     const s = new PlaySession({
-      holes: holes.map(normalizeHole), index: opts.index || 0, round: opts.round || null,
+      holes: holes.map(normalizeHole), index: opts.index || 0, round: opts.round || null, saved: opts.saved || null, practice: !!opts.practice,
       onExit: (res) => { if (res.edit) api.edit(res.edit); else showHome(); },
     });
     window.__ff.session = s;
-    s.start().catch((e) => { console.error(e); toast('Something went wrong loading the hole'); s.exit({}); });
+    s.start().catch((e) => { noteError(e, 'Starting to play'); toast('Something went wrong loading the hole'); s.exit({}); });
   },
   edit(hole) {
     setView(null);
@@ -33,7 +34,12 @@ const api = {
 
 window.__ff = { api, db };
 // Any save or load that fails without its own handling still gets a message
-window.addEventListener('unhandledrejection', (e) => { if (e.reason?.name === 'StorageError') { e.preventDefault(); storageToast(e.reason); } });
+window.addEventListener('unhandledrejection', (e) => {
+  if (['AbortError', 'NotAllowedError'].includes(e.reason?.name)) return; // the player or the phone said no: nothing is broken
+  e.preventDefault();
+  if (e.reason?.name === 'StorageError') storageToast(e.reason); else problemToast(e.reason);
+});
+window.addEventListener('error', (e) => { if (!/ResizeObserver/.test(e.message)) problemToast(e.error || e.message); });
 async function importFromLink() {
   const m = location.hash.match(/import=([^&]+)/);
   if (!m) return;
@@ -45,6 +51,7 @@ async function boot() {
   initEngine(document.getElementById('gl'));
   initScreens(api);
   applyVolumes();
+  loadErrors();
   document.addEventListener('pointerdown', () => { audioUnlock(); requestPersist(); }, { once: true });
   document.addEventListener('pointerup', audioUnlock); // any touch brings the sound back after a call, also one on the swing pad
   // prevent iOS double-tap zoom & pinch zoom of the page
@@ -62,6 +69,6 @@ async function boot() {
   void db;
 }
 boot().catch((e) => {
-  console.error(e);
+  noteError(e, 'Starting the game');
   document.body.insertAdjacentHTML('beforeend', `<div style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:16px system-ui;padding:24px;text-align:center;background:#0d1a12">Linksmith couldn't start: ${String(e.message || e)}</div>`);
 });
