@@ -1,7 +1,377 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-23T21:35:00-05:00",
+  "updated": "2026-12-27T22:20:00-05:00",
   "games": [
+{
+  "id": "g20261227",
+  "date": "2026-12-27",
+  "phase": "Regular season",
+  "home": true,
+  "venue": "Little Caesars Arena, Detroit",
+  "attendance": 20178,
+  "opp": {
+    "abbr": "POR",
+    "name": "Portland Trail Blazers",
+    "short": "Trail Blazers",
+    "score": 97,
+    "quarters": [
+      14,
+      26,
+      25,
+      32
+    ]
+  },
+  "det": {
+    "score": 104,
+    "quarters": [
+      34,
+      31,
+      22,
+      17
+    ]
+  },
+  "result": "W",
+  "record": "19-13",
+  "headline": "Pistons build 32-point lead, hold off Blazers 104-97",
+  "dek": "Detroit led by 32 in the third quarter, then needed to survive a 32-point Portland fourth to win its second straight.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Ausar Thompson",
+      "line": "15 REB \u00b7 9 AST \u00b7 8 OREB \u00b7 2 BLK",
+      "sub": "Only 10 points on 3-13 shooting, but 15 boards and 9 assists in 37 minutes, second and third on the day's league lists",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Kevin Huerter",
+      "line": "19 PTS \u00b7 4-6 3PT \u00b7 6 REB",
+      "sub": "Team-high 19 off the bench in 32 minutes, with 2 blocks"
+    },
+    {
+      "team": "DET",
+      "name": "Paul Reed",
+      "line": "15 PTS \u00b7 11 REB \u00b7 3 BLK \u00b7 2 STL",
+      "sub": "Double-double on 7-for-11 shooting in 26 minutes"
+    },
+    {
+      "team": "DET",
+      "name": "Ronald Holland II",
+      "line": "15 PTS \u00b7 5-8 FG \u00b7 5-8 FT",
+      "sub": "Scored 15 in 17 minutes off the bench"
+    },
+    {
+      "team": "POR",
+      "name": "Toumani Camara",
+      "line": "24 PTS \u00b7 6-14 3PT \u00b7 11 REB",
+      "sub": "Game-high 24 with a double-double, Portland's best player"
+    },
+    {
+      "team": "POR",
+      "name": "Scoot Henderson",
+      "line": "14 PTS \u00b7 6-8 FT \u00b7 2-3 3PT",
+      "sub": "14 points in 18 minutes off the bench"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Thompson's 15 rebounds were second among the day's games, behind Alperen Sengun's 18, and his 9 assists were third behind Keyonte George's 14 and Trae Young's 13. Nobody in this game made the day's top-eight scorers (37 down to 27)."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Camara's 24 and Huerter's 19 are well short of the week's scoring leaders (39 and up). Thompson's 15 rebounds also miss the week's top list, which runs from Walker Kessler's 20 down to 16."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Detroit up 1-0 in the regular-season series."
+    }
+  ],
+  "talkingPoints": [
+    "Detroit led by 32 in the third quarter (83-51 at 4:19 of the third), the largest lead of the night.",
+    "Portland outscored Detroit 32-17 in the fourth, including a 10-0 run from 8:56 to 6:57, but the comeback stopped at 7.",
+    "The Pistons forced 22 turnovers and had 15 steals to Portland's 7; Isaiah Joe had 4 steals and Ebuka Okorie 3.",
+    "Ausar Thompson had 15 boards and 9 assists, including 8 offensive rebounds, on 3-for-13 shooting.",
+    "Detroit won the second-chance fight 15-10 on offensive rebounds and took the paint 44-38.",
+    "Detroit is 19-13 again without Cade Cunningham, Jalen Duren, Taurean Prince, John Collins and Tolu Smith."
+  ],
+  "notable": [
+    {
+      "stat": "32",
+      "label": "Detroit's largest lead",
+      "note": "At 4:19 of the third, Portland never led by more than 3"
+    },
+    {
+      "stat": "15-7",
+      "label": "Steals, Detroit to Portland",
+      "note": "Portland turned it over 22 times to Detroit's 13"
+    },
+    {
+      "stat": "32-17",
+      "label": "Fourth-quarter points, Portland to Detroit",
+      "note": "Detroit scored 34, 31, 22 and 17 by quarter"
+    },
+    {
+      "stat": "15 REB",
+      "label": "Ausar Thompson",
+      "note": "8 offensive, plus 9 assists in 37 minutes"
+    },
+    {
+      "stat": "15-10",
+      "label": "Offensive rebounds, Detroit to Portland",
+      "note": "Detroit won total rebounds 48-47"
+    },
+    {
+      "stat": "1",
+      "label": "Lead changes all night",
+      "note": "Detroit led from Isaiah Joe's three at 7:43 of the first"
+    }
+  ],
+  "story": [
+    "Detroit scored 34 in the first quarter against 14 for Portland and led 65-40 at the half. The Pistons stretched it to 32 in the third after a 10-0 run from 5:59 to 4:19, and Portland's lead never got past 3 (early in the first).",
+    "Portland chipped away with a 32-point fourth, including a 10-0 run from 8:56 to 6:57 that cut Detroit's lead from 23 to 14 (92-78) with 7:02 left. Detroit scored just 17 in the quarter and held on by 7.",
+    "Huerter led Detroit with 19, Reed and Holland had 15 each, and Thompson filled the stat sheet with 15 rebounds and 9 assists. Camara had 24 and 11 for Portland, which shot 41% overall and 13-for-43 from three."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "36-89 (40%)",
+      "opp": "32-78 (41%)"
+    },
+    {
+      "label": "3PT",
+      "det": "12-35 (34%)",
+      "opp": "13-43 (30%)"
+    },
+    {
+      "label": "FT",
+      "det": "20-26 (77%)",
+      "opp": "20-29 (69%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "48",
+      "opp": "47"
+    },
+    {
+      "label": "Assists",
+      "det": "29",
+      "opp": "23"
+    },
+    {
+      "label": "Steals",
+      "det": "15",
+      "opp": "7"
+    },
+    {
+      "label": "Blocks",
+      "det": "7",
+      "opp": "9"
+    },
+    {
+      "label": "Turnovers",
+      "det": "13",
+      "opp": "22"
+    },
+    {
+      "label": "Paint pts",
+      "det": "44",
+      "opp": "38"
+    }
+  ],
+  "share": "Pistons beat the Trail Blazers 104-97 after leading by 32: Ausar Thompson had 15 boards and 9 assists, Huerter 19. Detroit is 19-13.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910201"
+    }
+  ]
+},
+{
+  "id": "g20261226",
+  "date": "2026-12-26",
+  "phase": "Regular season",
+  "home": false,
+  "venue": "United Center, Chicago",
+  "attendance": 21137,
+  "opp": {
+    "abbr": "CHI",
+    "name": "Chicago Bulls",
+    "short": "Bulls",
+    "score": 106,
+    "quarters": [
+      30,
+      28,
+      25,
+      23
+    ]
+  },
+  "det": {
+    "score": 115,
+    "quarters": [
+      36,
+      27,
+      28,
+      24
+    ]
+  },
+  "result": "W",
+  "record": "18-13",
+  "headline": "Joe's 28 and Jenkins' 13 assists beat Bulls 115-106",
+  "dek": "Detroit shorthanded again, hit 7 threes from Isaiah Joe, led by 12 in the third and held off a late Chicago rally.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Isaiah Joe",
+      "line": "28 PTS · 10-17 FG · 7-13 3PT",
+      "sub": "Game-high 28 with seven threes in 32 minutes",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "13 AST · 9 PTS · 4 REB",
+      "sub": "13 assists against 1 turnover in 37 minutes and a team-best plus-20"
+    },
+    {
+      "team": "DET",
+      "name": "Duncan Robinson",
+      "line": "16 PTS · 4-8 3PT · 4-4 FT",
+      "sub": "Four threes and a perfect night at the line"
+    },
+    {
+      "team": "DET",
+      "name": "Ronald Holland II",
+      "line": "16 PTS · 8 REB · 7-8 FG",
+      "sub": "Shot 7-for-8 off the bench with two blocks and a late go-ahead layup"
+    },
+    {
+      "team": "CHI",
+      "name": "Norman Powell",
+      "line": "21 PTS · 9-17 FG",
+      "sub": "Team-high 21 for Chicago in 31 minutes"
+    },
+    {
+      "team": "CHI",
+      "name": "Nic Claxton",
+      "line": "18 PTS · 15 REB · 7-7 FG",
+      "sub": "Perfect from the field with 5 offensive rebounds"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Claxton's 15 rebounds led all of Saturday's games, and Jenkins' 13 assists ranked second behind Cooper Flagg's 15. Joe's 28 did not make the day's top eight in points, which started at 41 (Flagg)."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Jenkins' 13 assists is in the week's top assist list, which runs from Keyonte George's 17 down to 13. Nobody in this game reached the week's top-ten scoring list (38 and up)."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Detroit up 1-0 in the regular-season series."
+    }
+  ],
+  "talkingPoints": [
+    "Isaiah Joe went 7-for-13 from three and Detroit hit 13 of 35 as a team; Chicago shot 5-for-27 (19%).",
+    "Jenkins had 13 assists and just 1 turnover; Detroit had 7 turnovers to Chicago's 14.",
+    "Detroit led by as many as 12 in the third, Chicago's biggest lead was 5.",
+    "Chicago went on an 8-0 run late in the fourth, but Holland's layup at 2:50 gave Detroit the lead for good, 105-103.",
+    "The Bulls won the boards 49-32 and the paint 64-50, but 16 turnover points and 3 steals couldn't match the threes.",
+    "Detroit moves to 18-13 without Cade Cunningham, Jalen Duren, Taurean Prince and John Collins (who played 1 minute)."
+  ],
+  "notable": [
+    {
+      "stat": "13-35",
+      "label": "Detroit 3PT",
+      "note": "37%, against Chicago's 5-for-27 (19%)"
+    },
+    {
+      "stat": "13 AST",
+      "label": "Daniss Jenkins",
+      "note": "With just 1 turnover in 37 minutes"
+    },
+    {
+      "stat": "7-13",
+      "label": "Isaiah Joe 3PT",
+      "note": "Scored 28 on 10-for-17 shooting"
+    },
+    {
+      "stat": "49-32",
+      "label": "Rebounds, Chicago to Detroit",
+      "note": "The Bulls had 13 offensive boards but lost anyway"
+    },
+    {
+      "stat": "14-7",
+      "label": "Turnovers, Chicago to Detroit",
+      "note": "Chicago turned it over 14 times, leading to 16 Detroit points"
+    },
+    {
+      "stat": "36-27-28-24",
+      "label": "Detroit points by quarter",
+      "note": "Chicago scored 30, 28, 25 and 23"
+    }
+  ],
+  "story": [
+    "Detroit opened with 36 in the first quarter and led 63-58 at halftime. The Pistons stretched it to 12 in the third quarter and led 91-83 going into the fourth, with Joe knocking down threes and Holland and Tolu Smith finishing at the rim.",
+    "Chicago came back with an 8-0 run from 6:16 to 4:33 of the fourth and tied it at 103. Holland's driving layup off a Jenkins pass at 2:50 put Detroit back in front for good, and Powell's two-point shot at 39.3 seconds left Chicago within 111-106.",
+    "Joe led Detroit with 28, Robinson and Holland each added 16, and Jenkins ran the offense with 13 assists. Powell scored 21 and Claxton had 18 points and 15 rebounds for Chicago, which shot 5-for-27 from three."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "42-87 (48%)",
+      "opp": "41-80 (51%)"
+    },
+    {
+      "label": "3PT",
+      "det": "13-35 (37%)",
+      "opp": "5-27 (19%)"
+    },
+    {
+      "label": "FT",
+      "det": "18-25 (72%)",
+      "opp": "19-34 (56%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "32",
+      "opp": "49"
+    },
+    {
+      "label": "Assists",
+      "det": "30",
+      "opp": "27"
+    },
+    {
+      "label": "Steals",
+      "det": "9",
+      "opp": "3"
+    },
+    {
+      "label": "Blocks",
+      "det": "5",
+      "opp": "4"
+    },
+    {
+      "label": "Turnovers",
+      "det": "7",
+      "opp": "14"
+    },
+    {
+      "label": "Paint pts",
+      "det": "50",
+      "opp": "64"
+    }
+  ],
+  "share": "Pistons beat the Bulls 115-106 in Chicago: Isaiah Joe hit 7 threes for 28 and Daniss Jenkins had 13 assists. Detroit is 18-13.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910192"
+    }
+  ]
+},
 {
   "id": "g20261223",
   "date": "2026-12-23",

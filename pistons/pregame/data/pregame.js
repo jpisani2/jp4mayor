@@ -1,13 +1,209 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-26T06:05:00-05:00",
+  "updated": "2026-12-30T05:55:00-05:00",
   "games": [
+    {
+      "id": "g20261230",
+      "date": "2026-12-30",
+      "phase": "Regular season",
+      "headline": "Pistons host skidding Pelicans, still short-handed",
+      "dek": "Detroit (19-13) hosts New Orleans (8-26) at 7:00 p.m. ET as an 8.5-point favorite (DraftKings), with Cunningham, Collins and Duren all listed out.",
+      "keys": [
+        {
+          "title": "Win streak vs. an eight-game skid",
+          "text": "Detroit has won two straight, beating Chicago 115-106 and Portland 104-97 (after leading by 32). New Orleans has lost eight in a row, most recently 95-108 at Toronto on Monday, and is 4-11 on the road."
+        },
+        {
+          "title": "Frontcourt still thin",
+          "text": "ESPN lists Jalen Duren (hamstring), John Collins (left ankle, Jan. 5 return date), Taurean Prince (knee surgery) and Cade Cunningham (knee, Jan. 10) out. Tolu Smith (left knee sprain) is day-to-day. Paul Reed (6.9 REB) is the lone healthy big."
+        },
+        {
+          "title": "Zion and the Pelicans' scoring",
+          "text": "Zion Williamson (22.3 PPG) and Michael Porter Jr. (19.0) lead a New Orleans team scoring 111.8 to Detroit's 111.2. The Pelicans trail in threes (10.1 vs. 13.5 made) and assists (22.6 vs. 28.0). Saddiq Bey is day-to-day with an illness."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "14.9 PTS · 4.7 AST · 40.6% 3PT",
+          "sub": "2026-27 season (32 games)",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.3 PTS · 8.5 REB · 5.8 AST",
+          "sub": "2026-27 season (31 games); 1.5 STL a night"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "14.5 PTS · 2.9 3PM · 37.5% 3PT",
+          "sub": "2026-27 season (21 games)"
+        },
+        {
+          "team": "NO",
+          "name": "Zion Williamson",
+          "line": "22.3 PTS · 5.4 REB · 3.0 AST",
+          "sub": "2026-27 season (30 games); the Pelicans' top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "NO",
+          "name": "Michael Porter Jr.",
+          "line": "19.0 PTS · 6.9 REB · 37.2% 3PT",
+          "sub": "2026-27 season (31 games)"
+        }
+      ],
+      "injuryNote": "ESPN, updated Dec. 29: Detroit has Cunningham, Duren, Collins and Prince out and Tolu Smith day-to-day (left knee sprain); Duren's and Smith's listed return date is today, so check the official report before tip. New Orleans lists Saddiq Bey day-to-day (illness). A news search found nothing newer.",
+      "talkingPoints": [
+        "We're 19-13 and still first in the Central.",
+        "Two straight wins, and we held on after blowing a 32-point lead against Portland.",
+        "Still no Cade; ESPN has him back around Jan. 10.",
+        "Duren and Smith are the ones to watch at tip; Reed is the only sure big.",
+        "New Orleans is 8-26 and has lost eight straight.",
+        "We won the first meeting 122-109 on Nov. 18."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Wednesday, Dec. 30, 7:00 p.m. ET at Little Caesars Arena (no national TV; NBA League Pass, GCSEN and Pelicans.com for the away side)"
+        },
+        {
+          "label": "Rest",
+          "text": "Detroit last played Dec. 27 (two days of rest); New Orleans played Monday at Toronto"
+        }
+      ],
+      "projNotes": {
+        "Isaiah Joe": "29 min with the bigs out; assist rate below his average",
+        "Ausar Thompson": "30 min; rebound rate has run below his average",
+        "Paul Reed": "22 min vs. his 24 average; the lone healthy big",
+        "Tolu Smith": "Day-to-day; projected 15 min if he plays",
+        "Duncan Robinson": "NO gives forwards fewer threes than usual"
+      },
+      "projNote": "Not projected: Cunningham, Collins, Duren, Prince (listed out), Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -8.5, total 220.5) implies about 114.5 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Rebounds per minute have run below his season rate lately",
+        "Isaiah Joe": "Assists per minute have run well below his average",
+        "Duncan Robinson": "Threes per minute slightly below his average; NO limits forwards' threes"
+      },
+      "pick": {
+        "call": "Pistons by 8",
+        "text": "Just for fun: Detroit is short in the frontcourt, but New Orleans has lost eight straight and is 4-11 on the road. Pistons 114, Pelicans 106."
+      },
+      "share": "Pistons (19-13) host the Pelicans (8-26) tonight, 7:00 ET. No Cade, Collins or Duren listed; DET -8.5, total 220.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910220"
+        }
+      ]
+    },
+    {
+      "id": "g20261227",
+      "date": "2026-12-27",
+      "phase": "Regular season",
+      "headline": "Pistons host Blazers with no Collins, Duren, Smith",
+      "dek": "Detroit (18-13) hosts Portland (17-14) at 7:00 p.m. ET as a 1.5-point favorite (DraftKings), with Collins, Duren and Tolu Smith all listed out and Cunningham still sidelined.",
+      "keys": [
+        {
+          "title": "Win streak vs. a slide",
+          "text": "Detroit beat Chicago 115-106 on Saturday and is 7-7 at home. Portland has lost three straight, including 113-123 at Washington on Saturday, and both teams are on the second night of a back-to-back."
+        },
+        {
+          "title": "Thin frontcourt",
+          "text": "ESPN now lists John Collins (left ankle, hurt 33 seconds into Saturday's game) and Jalen Duren (hamstring) as Out, both with Dec. 30 return dates, and, as of this afternoon, Tolu Smith (left knee sprain, Dec. 30 return date) as Out too. Paul Reed is the lone healthy big against Donovan Clingan (10.8 REB)."
+        },
+        {
+          "title": "Portland without Lillard",
+          "text": "ESPN lists Damian Lillard (calf, Jan. 2 return date), Vit Krejci and Shaedon Sharpe out, and Robert Williams III is out for rest. Deni Avdija (22.9 PPG) leads a Blazers team averaging 112.9 points to Detroit's 111.4, but Portland turns it over 15.7 times a game to Detroit's 13.2."
+        }
+      ],
+      "watch": [
+        {
+          "team": "DET",
+          "name": "Daniss Jenkins",
+          "line": "15.1 PTS · 4.7 AST · 40.8% 3PT",
+          "sub": "2026-27 season (31 games); 13 assists at Chicago",
+          "badge": "Star"
+        },
+        {
+          "team": "DET",
+          "name": "Ausar Thompson",
+          "line": "11.3 PTS · 8.3 REB · 5.7 AST",
+          "sub": "2026-27 season (30 games); 1.6 STL a night"
+        },
+        {
+          "team": "DET",
+          "name": "Isaiah Joe",
+          "line": "14.6 PTS · 3.0 3PM · 38.6% 3PT",
+          "sub": "2026-27 season (20 games); season-high 28 with seven threes in Chicago"
+        },
+        {
+          "team": "POR",
+          "name": "Deni Avdija",
+          "line": "22.9 PTS · 7.5 REB · 6.3 AST",
+          "sub": "2026-27 season (29 games); Portland's top scorer",
+          "badge": "Star"
+        },
+        {
+          "team": "POR",
+          "name": "Donovan Clingan",
+          "line": "11.4 PTS · 10.8 REB · 2.1 BLK",
+          "sub": "2026-27 season (31 games); the Blazers' rim anchor"
+        }
+      ],
+      "injuryNote": "ESPN, updated Dec. 27 afternoon: Detroit has Cunningham (knee, Jan. 10 return date), Duren (hamstring, Dec. 30), Collins (ankle, Dec. 30) and Prince (knee surgery, Jan. 5) out, and Tolu Smith (left knee sprain, Dec. 30) now also out, a change from the morning. Portland has Lillard, Krejci, Sharpe and Williams III out. A search found no other reports, so check the official injury report before tip.",
+      "talkingPoints": [
+        "We're 18-13 and still first in the Central, four games up on Cleveland and Indiana.",
+        "Fresh off a 115-106 win in Chicago, with Joe hitting seven threes.",
+        "Still no Cade; ESPN has him back around Jan. 10.",
+        "Collins, Duren and Smith are all out, so Reed is the only healthy big.",
+        "Portland has lost three straight and is without Lillard.",
+        "First of two meetings with the Blazers this season; the second is Feb. 13."
+      ],
+      "facts": [
+        {
+          "label": "Tip",
+          "text": "Sunday, Dec. 27, 7:00 p.m. ET at Little Caesars Arena (no national TV; NBA League Pass and BlazerVision for the away side)"
+        },
+        {
+          "label": "Up next",
+          "text": "The teams meet again Feb. 13 in Portland (per ESPN's series list)"
+        }
+      ],
+      "projNotes": {
+        "Daniss Jenkins": "32 min as lead guard; POR gives guards fewer assists",
+        "Isaiah Joe": "29 min with Collins out; assist rate below his average",
+        "Ausar Thompson": "29 min; assist rate has run below his average",
+        "Paul Reed": "22 min vs. his 24 average; the lone healthy big",
+        "Ronald Holland II": "17 min; 7-of-8 shooting at Chicago"
+      },
+      "projNote": "Not projected: Cunningham, Collins, Duren, Tolu Smith and Prince (listed out), Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -1.5, total 219.5) implies about 110.5 Detroit points.",
+      "ouNotes": {
+        "Ausar Thompson": "Assists per minute have run well below his average lately",
+        "Isaiah Joe": "Assists per minute have run below his average",
+        "Paul Reed": "Projected for more minutes with the other bigs out, but assists stay low"
+      },
+      "pick": {
+        "call": "Pistons by 2",
+        "text": "Just for fun: Detroit is short in the frontcourt, but Portland is missing Lillard and has lost three straight. Pistons 111, Blazers 109."
+      },
+      "share": "Pistons (18-13) host the Blazers (17-14) tonight, 7:00 ET. No Cade, Collins or Duren; DET -1.5, total 219.5.",
+      "sources": [
+        {
+          "title": "ESPN game page",
+          "url": "https://www.espn.com/nba/game/_/gameId/401910201"
+        }
+      ]
+    },
     {
       "id": "g20261226",
       "date": "2026-12-26",
       "phase": "Regular season",
       "headline": "Pistons at Bulls with the Central lead on the line",
-      "dek": "First-place Detroit (17-13) visits Chicago (13-17) at 8:00 p.m. ET as a 3.5-point favorite, still without Cade Cunningham and Jalen Duren.",
+      "dek": "First-place Detroit (17-13) visits Chicago (13-17) at 8:00 p.m. ET as a 4.5-point favorite (DraftKings), still without Cade Cunningham and Jalen Duren.",
       "keys": [
         {
           "title": "Bounce back after Atlanta",
@@ -15,11 +211,11 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Thin frontcourt again",
-          "text": "ESPN lists Duren (hamstring), Cunningham (knee) and Prince (knee surgery) out, all with Dec. 27 return dates. John Collins (5.5 REB) and Paul Reed (6.8 REB) hold the middle against Nic Claxton and Jalen Smith (7.5 REB), though Smith is also out with a calf strain."
+          "text": "ESPN lists Duren (hamstring, Dec. 27 return date), Prince (knee surgery) and Cunningham (knee) out; ESPN says Cunningham will miss at least two more weeks. John Collins (5.5 REB) and Paul Reed (6.8 REB) hold the middle against Nic Claxton and Jalen Smith (7.5 REB), though Smith is also out with a calf strain."
         },
         {
           "title": "Bulls short-handed too",
-          "text": "ESPN has Caleb Wilson (hand) and Jalen Smith (calf, Dec. 29) out, with Patrick Williams (hamstring soreness) and Noa Essengue (hip bruise) day-to-day. Norman Powell (21.2 PPG) leads a Chicago offense averaging 115.9 points to Detroit's 111.3."
+          "text": "ESPN's list as of this evening has Patrick Williams (hamstring soreness) and Jalen Smith (calf strain, both Dec. 29 return dates) out, with Noa Essengue (hip bruise) day-to-day; Caleb Wilson no longer appears on it. Norman Powell (21.2 PPG) leads a Chicago offense averaging 115.9 points to Detroit's 111.3."
         }
       ],
       "watch": [
@@ -56,11 +252,11 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (28 games); the Bulls' playmaker"
         }
       ],
-      "injuryNote": "ESPN lists Duren, Cunningham and Prince out for Detroit and Wilson and Jalen Smith out for Chicago, with Patrick Williams and Essengue day-to-day. One aggregator also lists Reed and Green out for Detroit, but ESPN does not and I found no confirmation, so check before tip. The Duren return date has moved around across sources; I'm going with ESPN's latest (Dec. 27).",
+      "injuryNote": "New since the last update: ESPN reports the Pistons said Cunningham (right knee tendinopathy) will miss at least two more weeks. ESPN lists Duren, Cunningham (return date now Jan. 10) and Prince out for Detroit and Williams and Jalen Smith out for Chicago, with Essengue (hip bruise) day-to-day and Wilson no longer listed. The DraftKings total moved to 225.5. One aggregator also lists Reed and Green out for Detroit, but ESPN does not and I found no confirmation, so check before tip. The Duren return date has moved around across sources; I'm going with ESPN's latest (Dec. 27).",
       "talkingPoints": [
         "We're 17-13 and still first in the Central, four games clear of Chicago.",
         "Rough one in Atlanta, 102-129, but we won at OKC two days earlier.",
-        "No Cade, Duren or Prince again; Duren and Cade are listed to return Sunday.",
+        "No Cade, Duren or Prince again; Cade is out at least two more weeks, Duren listed for Sunday.",
         "Jenkins has been the guy: 16.6 a night over his last five.",
         "Chicago just hung 143 on Miami, so don't sleep on them.",
         "First of four meetings this season with the Bulls."
@@ -83,7 +279,7 @@ window.PISTONS_PREGAME = {
         "Elijah Harkless": "13 min; role is an estimate",
         "Tolu Smith": "13 min; role is an estimate"
       },
-      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -3.5, total 226.5) implies about 115 Detroit points.",
+      "projNote": "Not projected: Cunningham, Duren and Prince (listed out), Isaac Jones, Chaz Lanier, Ebuka Okorie (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -4.5, total 225.5) implies about 115 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Assists per minute have run well below his average lately",
         "Isaiah Joe": "Assists per minute have run below his average",
@@ -91,13 +287,17 @@ window.PISTONS_PREGAME = {
       },
       "pick": {
         "call": "Pistons by 4",
-        "text": "Just for fun: Chicago is missing Jalen Smith and Wilson, and Detroit has the better road record, but the Bulls scored 143 last time out. Pistons 115, Bulls 111."
+        "text": "Just for fun: Chicago is missing Jalen Smith and Williams, and Detroit has the better road record, but the Bulls scored 143 last time out. Pistons 115, Bulls 111."
       },
-      "share": "Pistons (17-13) at the Bulls (13-17) tonight, 8:00 ET. No Cade or Duren; DET -3.5, total 226.5.",
+      "share": "Pistons (17-13) at the Bulls (13-17) tonight, 8:00 ET. No Cade or Duren; DET -4.5, total 225.5.",
       "sources": [
         {
           "title": "ESPN game page",
           "url": "https://www.espn.com/nba/game/_/gameId/401910192"
+        },
+        {
+          "title": "ESPN: Cunningham to miss at least two more weeks",
+          "url": "https://www.espn.com/nba/story/_/id/50886862/pistons-star-cade-cunningham-miss-least-two-more-weeks"
         }
       ]
     },
