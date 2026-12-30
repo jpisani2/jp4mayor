@@ -1,13 +1,13 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-30T05:55:00-05:00",
+  "updated": "2026-12-30T12:55:00-05:00",
   "games": [
     {
       "id": "g20261230",
       "date": "2026-12-30",
       "phase": "Regular season",
       "headline": "Pistons host skidding Pelicans, still short-handed",
-      "dek": "Detroit (19-13) hosts New Orleans (8-26) at 7:00 p.m. ET as an 8.5-point favorite (DraftKings), with Cunningham, Collins and Duren all listed out.",
+      "dek": "Detroit (19-13) hosts New Orleans (8-26) at 7:00 p.m. ET as a 9.5-point favorite (DraftKings), with Cunningham, Collins and Duren all listed out.",
       "keys": [
         {
           "title": "Win streak vs. an eight-game skid",
@@ -15,11 +15,11 @@ window.PISTONS_PREGAME = {
         },
         {
           "title": "Frontcourt still thin",
-          "text": "ESPN lists Jalen Duren (hamstring), John Collins (left ankle, Jan. 5 return date), Taurean Prince (knee surgery) and Cade Cunningham (knee, Jan. 10) out. Tolu Smith (left knee sprain) is day-to-day. Paul Reed (6.9 REB) is the lone healthy big."
+          "text": "ESPN lists Jalen Duren (hamstring), John Collins (left ankle, Jan. 5 return date), Taurean Prince (knee surgery) and Cade Cunningham (knee, Jan. 10) out; MLive had Duren questionable after he practiced Tuesday. Tolu Smith (left knee sprain) is day-to-day. Paul Reed (6.9 REB) is the lone healthy big."
         },
         {
           "title": "Zion and the Pelicans' scoring",
-          "text": "Zion Williamson (22.3 PPG) and Michael Porter Jr. (19.0) lead a New Orleans team scoring 111.8 to Detroit's 111.2. The Pelicans trail in threes (10.1 vs. 13.5 made) and assists (22.6 vs. 28.0). Saddiq Bey is day-to-day with an illness."
+          "text": "Zion Williamson (22.3 PPG) and Michael Porter Jr. (19.0) lead a New Orleans team scoring 111.8 to Detroit's 111.2. The Pelicans trail in threes (10.1 vs. 13.5 made) and assists (22.6 vs. 28.0). Saddiq Bey is now out with an illness and Porter is day-to-day with one."
         }
       ],
       "watch": [
@@ -56,13 +56,13 @@ window.PISTONS_PREGAME = {
           "sub": "2026-27 season (31 games)"
         }
       ],
-      "injuryNote": "ESPN, updated Dec. 29: Detroit has Cunningham, Duren, Collins and Prince out and Tolu Smith day-to-day (left knee sprain); Duren's and Smith's listed return date is today, so check the official report before tip. New Orleans lists Saddiq Bey day-to-day (illness). A news search found nothing newer.",
+      "injuryNote": "ESPN, updated Dec. 30: Detroit has Cunningham, Duren, Collins and Prince out and Tolu Smith and Ugonna Onyenso day-to-day. MLive (Dec. 29) had Duren questionable after most of Tuesday's practice, so check the official report before tip. New Orleans: Saddiq Bey out (illness), Michael Porter Jr. day-to-day (illness). A news search found nothing newer.",
       "talkingPoints": [
         "We're 19-13 and still first in the Central.",
         "Two straight wins, and we held on after blowing a 32-point lead against Portland.",
         "Still no Cade; ESPN has him back around Jan. 10.",
-        "Duren and Smith are the ones to watch at tip; Reed is the only sure big.",
-        "New Orleans is 8-26 and has lost eight straight.",
+        "Duren (ESPN says out, MLive says questionable) and Smith are the ones to watch at tip; Reed is the only sure big.",
+        "New Orleans is 8-26, has lost eight straight, and may be without Bey and Porter (illness).",
         "We won the first meeting 122-109 on Nov. 18."
       ],
       "facts": [
@@ -76,23 +76,23 @@ window.PISTONS_PREGAME = {
         }
       ],
       "projNotes": {
-        "Isaiah Joe": "29 min with the bigs out; assist rate below his average",
-        "Ausar Thompson": "30 min; rebound rate has run below his average",
-        "Paul Reed": "22 min vs. his 24 average; the lone healthy big",
-        "Tolu Smith": "Day-to-day; projected 15 min if he plays",
+        "Isaiah Joe": "27 min with the bigs out; assist rate below his average",
+        "Ausar Thompson": "28 min; rebound rate has run below his average",
+        "Paul Reed": "20 min vs. his 24 average; the lone healthy big",
+        "Tolu Smith": "Day-to-day; projected 14 min if he plays",
         "Duncan Robinson": "NO gives forwards fewer threes than usual"
       },
-      "projNote": "Not projected: Cunningham, Collins, Duren, Prince (listed out), Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -8.5, total 220.5) implies about 114.5 Detroit points.",
+      "projNote": "Not projected: Cunningham, Collins, Duren, Prince (listed out), Javonte Green, Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -9.5, total 217.5) implies about 113.5 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Rebounds per minute have run below his season rate lately",
         "Isaiah Joe": "Assists per minute have run well below his average",
         "Duncan Robinson": "Threes per minute slightly below his average; NO limits forwards' threes"
       },
       "pick": {
-        "call": "Pistons by 8",
-        "text": "Just for fun: Detroit is short in the frontcourt, but New Orleans has lost eight straight and is 4-11 on the road. Pistons 114, Pelicans 106."
+        "call": "Pistons by 10",
+        "text": "Just for fun: Detroit is short in the frontcourt, but New Orleans has lost eight straight and is 4-11 on the road. Pistons 114, Pelicans 104."
       },
-      "share": "Pistons (19-13) host the Pelicans (8-26) tonight, 7:00 ET. No Cade, Collins or Duren listed; DET -8.5, total 220.5.",
+      "share": "Pistons (19-13) host the Pelicans (8-26) tonight, 7:00 ET. No Cade, Collins or Duren listed; DET -9.5, total 217.5.",
       "sources": [
         {
           "title": "ESPN game page",
