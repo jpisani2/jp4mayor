@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2026-12-30T12:55:00-05:00",
+  "updated": "2026-12-30T16:55:00-05:00",
   "games": [
     {
       "id": "g20261230",
@@ -76,17 +76,17 @@ window.PISTONS_PREGAME = {
         }
       ],
       "projNotes": {
-        "Isaiah Joe": "27 min with the bigs out; assist rate below his average",
-        "Ausar Thompson": "28 min; rebound rate has run below his average",
-        "Paul Reed": "20 min vs. his 24 average; the lone healthy big",
-        "Tolu Smith": "Day-to-day; projected 14 min if he plays",
-        "Duncan Robinson": "NO gives forwards fewer threes than usual"
+        "Isaiah Joe": "29 min with Cade and the bigs out; assist rate below his average",
+        "Ausar Thompson": "30 min; rebound rate has run below his average",
+        "Paul Reed": "22 min vs. his 24 average; the lone healthy big",
+        "Tolu Smith": "Day-to-day; projected 15 min if he plays",
+        "Duncan Robinson": "30 min; NO gives forwards fewer threes than usual"
       },
-      "projNote": "Not projected: Cunningham, Collins, Duren, Prince (listed out), Javonte Green, Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -9.5, total 217.5) implies about 113.5 Detroit points.",
+      "projNote": "Not projected: Cunningham (set to out; the ESPN list lacked him), Collins, Duren, Prince (listed out), Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -9.5, total 217.5) implies about 113.5 Detroit points.",
       "ouNotes": {
         "Ausar Thompson": "Rebounds per minute have run below his season rate lately",
         "Isaiah Joe": "Assists per minute have run well below his average",
-        "Duncan Robinson": "Threes per minute slightly below his average; NO limits forwards' threes"
+        "Duncan Robinson": "Threes per minute slightly below his average; NO limits forwards' threes (under 3.4 made)"
       },
       "pick": {
         "call": "Pistons by 10",
