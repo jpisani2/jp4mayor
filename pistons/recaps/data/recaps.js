@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-27T22:20:00-05:00",
+  "updated": "2026-12-30T22:05:00-05:00",
   "games": [
+{
+  "id": "g20261230",
+  "date": "2026-12-30",
+  "phase": "Regular season",
+  "home": true,
+  "venue": "Little Caesars Arena, Detroit",
+  "attendance": 20178,
+  "opp": {
+    "abbr": "NO",
+    "name": "New Orleans Pelicans",
+    "short": "Pelicans",
+    "score": 97,
+    "quarters": [
+      23,
+      34,
+      14,
+      26
+    ]
+  },
+  "det": {
+    "score": 115,
+    "quarters": [
+      31,
+      23,
+      34,
+      27
+    ]
+  },
+  "result": "W",
+  "record": "20-13",
+  "headline": "Pistons pull away from Pelicans with 34-14 third, 115-97",
+  "dek": "Trailing 57-54 at the half, Detroit won the third quarter by 20 and led by as many as 23 in Jalen Duren's return.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Isaiah Joe",
+      "line": "20 PTS · 9-9 FT · 4 STL",
+      "sub": "Team-high 20 in 31 minutes without missing a free throw, and a +20 night",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Jalen Duren",
+      "line": "12 PTS · 11 REB · 4 OREB",
+      "sub": "Double-double in 16 minutes in his return from six games out with a hamstring injury"
+    },
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "15 PTS · 7 AST · 3-8 3PT",
+      "sub": "Led the team with 7 assists and a +26 in 33 minutes"
+    },
+    {
+      "team": "DET",
+      "name": "Ausar Thompson",
+      "line": "10 PTS · 6 REB · 5 AST · 3 BLK",
+      "sub": "4-for-7 shooting and a +18 in 23 minutes"
+    },
+    {
+      "team": "NO",
+      "name": "Bennedict Mathurin",
+      "line": "20 PTS · 10-13 FT · 2-5 3PT",
+      "sub": "Game-high 20 off the bench, with a team-best +12 plus-minus for the Pelicans"
+    },
+    {
+      "team": "NO",
+      "name": "Derik Queen",
+      "line": "15 PTS · 10 REB · 6 AST · 3 STL",
+      "sub": "Double-double on 5-for-7 shooting in 21 minutes"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Joe's 20 points are tied with Mathurin's for the best of the day's games at the time of the digest, Duren's 11 rebounds lead the list, and Jenkins' 7 assists are the top mark. Several other games were still in progress."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Joe's 20 and Mathurin's 20 are well short of the week's scoring leaders, which start at 41 (Cooper Flagg and Victor Wembanyama) and run down to 37."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Detroit winning the regular-season series 2-0."
+    }
+  ],
+  "talkingPoints": [
+    "Detroit trailed 57-54 at the half, then outscored New Orleans 34-14 in the third quarter.",
+    "The Pistons led by as many as 23, at 2:02 of the fourth, and the last lead change came at 9:47 of the third.",
+    "Jalen Duren came back from six games out and had 12 points and 11 rebounds in 16 minutes.",
+    "Isaiah Joe scored 20, went 9-for-9 at the line and had 4 steals.",
+    "Detroit hit 15 of 36 threes (42%) and blocked 11 shots to New Orleans' 2.",
+    "Zion Williamson scored 17 on 5-for-16 shooting with 5 turnovers and finished -27."
+  ],
+  "notable": [
+    {
+      "stat": "34-14",
+      "label": "Third quarter, Detroit to New Orleans",
+      "note": "After trailing 57-54 at the half"
+    },
+    {
+      "stat": "23",
+      "label": "Detroit's largest lead",
+      "note": "At 2:02 of the fourth, New Orleans led by 5 at most"
+    },
+    {
+      "stat": "11-2",
+      "label": "Blocks, Detroit to New Orleans",
+      "note": "Duncan Robinson, Ausar Thompson and Paul Reed had 3 each"
+    },
+    {
+      "stat": "9-9",
+      "label": "Isaiah Joe at the line",
+      "note": "Detroit shot 24-for-28 (86%) from the line"
+    },
+    {
+      "stat": "15-36",
+      "label": "Detroit 3PT",
+      "note": "42%, against New Orleans' 4-for-15 (27%)"
+    },
+    {
+      "stat": "-27",
+      "label": "Zion Williamson's plus-minus",
+      "note": "17 points on 5-16 shooting, 5 turnovers"
+    }
+  ],
+  "story": [
+    "New Orleans led 57-54 at the half after a 34-point second quarter. The game turned in the third: the Pistons ripped off two 9-0 runs and outscored the Pelicans 34-14 to take an 88-71 lead.",
+    "The lead reached 23 in the fourth, and a third 9-0 run early in the quarter kept New Orleans at bay. Detroit was 15-for-36 from three, 24-for-28 at the line and blocked 11 shots, with Robinson, Thompson and Reed each blocking 3.",
+    "Joe led Detroit with 20, Jenkins added 15 and 7 assists, and Duren had 12 and 11 in his return from a hamstring injury. Mathurin had 20 for New Orleans, which shot 43% but went 4-for-15 from three."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "38-80 (48%)",
+      "opp": "33-77 (43%)"
+    },
+    {
+      "label": "3PT",
+      "det": "15-36 (42%)",
+      "opp": "4-15 (27%)"
+    },
+    {
+      "label": "FT",
+      "det": "24-28 (86%)",
+      "opp": "27-42 (64%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "39",
+      "opp": "42"
+    },
+    {
+      "label": "Assists",
+      "det": "28",
+      "opp": "20"
+    },
+    {
+      "label": "Steals",
+      "det": "11",
+      "opp": "12"
+    },
+    {
+      "label": "Blocks",
+      "det": "11",
+      "opp": "2"
+    },
+    {
+      "label": "Turnovers",
+      "det": "15",
+      "opp": "20"
+    },
+    {
+      "label": "Paint pts",
+      "det": "42",
+      "opp": "54"
+    }
+  ],
+  "share": "Pistons 115, Pelicans 97: a 34-14 third quarter and a 23-point lead, with Isaiah Joe's 20 and Jalen Duren's 12-and-11 return. Detroit is 20-13.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910220"
+    }
+  ]
+},
 {
   "id": "g20261227",
   "date": "2026-12-27",
