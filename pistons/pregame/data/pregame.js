@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2027-01-01T16:55:00-05:00",
+  "updated": "2027-01-01T18:55:00-05:00",
   "games": [
 {
   "id": "g20270101",
@@ -56,7 +56,7 @@ window.PISTONS_PREGAME = {
       "sub": "2026-27 season (24 games); 1.6 STL a night"
     }
   ],
-  "injuryNote": "ESPN, updated Dec. 26-30: Detroit has Cunningham, Collins and Prince out and Onyenso day-to-day. Orlando has Franz Wagner, Banchero, Isaac, Penda and Bitadze out. A second news search at 4:50 p.m. (Jan. 1) again found nothing newer for this game, so check the official report before tip.",
+  "injuryNote": "ESPN, updated Dec. 26-30: Detroit has Cunningham, Collins and Prince out and Onyenso day-to-day. Orlando has Franz Wagner, Banchero, Isaac, Penda and Bitadze out. A 6:50 p.m. (Jan. 1) news search found nothing newer; one auto-updating injury page still lists Duren out, but it cites December information and he played Dec. 30, so treat it as stale. Check the official report before tip.",
   "talkingPoints": [
     "We're 20-13, first in the Central and on a three-game win streak.",
     "Orlando is missing Franz Wagner and Banchero, so Bane has to carry them.",
