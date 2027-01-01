@@ -1,6 +1,6 @@
 /* Pistons game previews, newest first. Written by the pistons-pregame skill from tools/out/<date>.json. Matchup numbers live in matchup.js. */
 window.PISTONS_PREGAME = {
-  "updated": "2027-01-01T12:55:00-05:00",
+  "updated": "2027-01-01T16:55:00-05:00",
   "games": [
 {
   "id": "g20270101",
@@ -56,14 +56,14 @@ window.PISTONS_PREGAME = {
       "sub": "2026-27 season (24 games); 1.6 STL a night"
     }
   ],
-  "injuryNote": "ESPN, updated Dec. 26-30: Detroit has Cunningham, Collins and Prince out and Onyenso day-to-day. Orlando has Franz Wagner, Banchero, Isaac, Penda and Bitadze out. A midday news search (Jan. 1) found nothing newer for this game, so check the official report before tip.",
+  "injuryNote": "ESPN, updated Dec. 26-30: Detroit has Cunningham, Collins and Prince out and Onyenso day-to-day. Orlando has Franz Wagner, Banchero, Isaac, Penda and Bitadze out. A second news search at 4:50 p.m. (Jan. 1) again found nothing newer for this game, so check the official report before tip.",
   "talkingPoints": [
     "We're 20-13, first in the Central and on a three-game win streak.",
     "Orlando is missing Franz Wagner and Banchero, so Bane has to carry them.",
     "The Magic played in Indianapolis last night, a 135-110 win, so they're on a back-to-back.",
     "No Cade until around Jan. 10, and Collins and Prince are out too.",
     "The season series is 1-1: we won by 18 on Nov. 24, they won by 7 on Nov. 29.",
-    "DraftKings has us by 6.5 with a total of 211.5."
+    "DraftKings has us by 6.5 with a total of 213.5."
   ],
   "facts": [
     {
@@ -83,7 +83,7 @@ window.PISTONS_PREGAME = {
     "Tolu Smith": "14 min; day-to-day Onyenso not projected",
     "Duncan Robinson": "28 min; ORL allows slightly more threes than usual"
   },
-  "projNote": "Not projected: Cunningham, Collins, Prince (out), Javonte Green, Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -6.5, total 211.5) implies about 109 Detroit points. If Duren sits, Reed and Smith absorb his minutes.",
+  "projNote": "Not projected: Cunningham, Collins, Prince (out), Javonte Green, Isaac Jones, Chaz Lanier (few minutes), Ugonna Onyenso (no NBA box scores). The line (DET -6.5, total 213.5) implies about 110 Detroit points. If Duren sits, Reed and Smith absorb his minutes.",
   "ouNotes": {
     "Ausar Thompson": "Assists per minute have run below his season rate",
     "Isaiah Joe": "Assists per minute have run well below his average",
@@ -93,7 +93,7 @@ window.PISTONS_PREGAME = {
     "call": "Pistons by 8",
     "text": "Just for fun: Orlando is without Wagner and Banchero and on a back-to-back, while Detroit is at home on a three-game streak. Pistons 110, Magic 102."
   },
-  "share": "Pistons (20-13) host the Magic (18-15) tonight, 7:30 ET. No Cade; Wagner and Banchero out for Orlando. DET -6.5, total 211.5.",
+  "share": "Pistons (20-13) host the Magic (18-15) tonight, 7:30 ET. No Cade; Wagner and Banchero out for Orlando. DET -6.5, total 213.5.",
   "sources": [
     {
       "title": "ESPN game page",
