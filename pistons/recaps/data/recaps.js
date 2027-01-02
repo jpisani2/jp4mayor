@@ -1,7 +1,192 @@
 /* Pistons game recaps, newest first. Written by the pistons-recap skill from tools/out/<date>.json. */
 window.PISTONS_RECAPS = {
-  "updated": "2026-12-30T22:05:00-05:00",
+  "updated": "2027-01-01T22:20:00-05:00",
   "games": [
+{
+  "id": "g20270101",
+  "date": "2027-01-01",
+  "phase": "Regular season",
+  "home": true,
+  "venue": "Little Caesars Arena, Detroit",
+  "attendance": 20178,
+  "opp": {
+    "abbr": "ORL",
+    "name": "Orlando Magic",
+    "short": "Magic",
+    "score": 104,
+    "quarters": [
+      23,
+      31,
+      32,
+      18
+    ]
+  },
+  "det": {
+    "score": 119,
+    "quarters": [
+      34,
+      31,
+      32,
+      22
+    ]
+  },
+  "result": "W",
+  "record": "21-13",
+  "headline": "Pistons start 2027 with a 119-104 rout of Magic",
+  "dek": "Detroit ran to a 21-point lead in the second quarter and never trailed after the first, led by Daniss Jenkins' 25 points without Cade Cunningham.",
+  "leaders": [
+    {
+      "team": "DET",
+      "name": "Daniss Jenkins",
+      "line": "25 PTS \u00b7 10-16 FG \u00b7 5-8 3PT",
+      "sub": "Game-high 25 in 34 minutes with a +25 plus-minus, the top scoring mark among the finished games on the day",
+      "badge": "Top night"
+    },
+    {
+      "team": "DET",
+      "name": "Ausar Thompson",
+      "line": "14 PTS \u00b7 10 REB \u00b7 6 AST \u00b7 5 OREB",
+      "sub": "Double-double on 6-for-8 shooting, with 5 offensive rebounds"
+    },
+    {
+      "team": "DET",
+      "name": "Jalen Duren",
+      "line": "13 PTS \u00b7 7 REB \u00b7 4 BLK",
+      "sub": "6-for-11 shooting and 4 blocks in 17 minutes"
+    },
+    {
+      "team": "DET",
+      "name": "Kevin Huerter",
+      "line": "14 PTS \u00b7 5 AST \u00b7 6-10 FG",
+      "sub": "A team-best +21 in 29 minutes off the bench"
+    },
+    {
+      "team": "ORL",
+      "name": "Wendell Carter Jr.",
+      "line": "20 PTS \u00b7 4-6 3PT \u00b7 6 REB",
+      "sub": "Tied for the Magic's top score on 7-for-12 shooting, but a -14 for the night"
+    },
+    {
+      "team": "ORL",
+      "name": "Desmond Bane",
+      "line": "20 PTS \u00b7 7 REB \u00b7 4 TO",
+      "sub": "7-for-9 at the line but 1-for-9 from three in a -10 night"
+    }
+  ],
+  "context": [
+    {
+      "label": "Against the league today",
+      "text": "Jenkins' 25 points rank third among the day's scorers in the digest, behind Collin Murray-Boyles (28) and Keaton Wagler (27). Thompson's 10 rebounds are tied for second on the day, and his 6 assists are tied for fourth."
+    },
+    {
+      "label": "Against the league this week",
+      "text": "Jenkins' 25 and the 20s from Bane and Carter are well short of the week's scoring leaders, which start at 42 (Donovan Mitchell) and run down to 37."
+    },
+    {
+      "label": "Season series",
+      "text": "ESPN lists Detroit winning the regular-season series 2-1."
+    }
+  ],
+  "talkingPoints": [
+    "Detroit had a 12-0 run in the first quarter and led 34-23 after one.",
+    "The lead reached 21 in the second quarter, at 8:59, and Orlando never led by more than 3.",
+    "The last lead change came early, at 6:29 of the first quarter.",
+    "Daniss Jenkins scored 25 on 10-for-16 shooting and was +25.",
+    "Detroit turned it over just 7 times to Orlando's 12 and won the paint 54-36.",
+    "The Pistons did it again without Cade Cunningham, who was out with a knee injury."
+  ],
+  "notable": [
+    {
+      "stat": "21",
+      "label": "Detroit's largest lead",
+      "note": "At 8:59 of the second quarter; Orlando's biggest lead was 3"
+    },
+    {
+      "stat": "54-36",
+      "label": "Points in the paint, Detroit to Orlando",
+      "note": "Detroit also won fast-break points 11-4"
+    },
+    {
+      "stat": "7",
+      "label": "Detroit turnovers",
+      "note": "Orlando had 12, and Detroit scored 11 points off turnovers to Orlando's 16"
+    },
+    {
+      "stat": "44-36",
+      "label": "Rebounds, Detroit to Orlando",
+      "note": "Detroit had 11 offensive boards, Orlando 8"
+    },
+    {
+      "stat": "+25",
+      "label": "Daniss Jenkins' plus-minus",
+      "note": "25 points on 10-16 shooting in 34 minutes"
+    },
+    {
+      "stat": "12-0",
+      "label": "Detroit's first-quarter run",
+      "note": "From 6:29 to 3:03, turning a 16-18 deficit into a lead"
+    }
+  ],
+  "story": [
+    "Orlando led 18-16 early, but Detroit answered with a 12-0 run from 6:29 to 3:03 of the first quarter and led 34-23 after one. A 9-0 run to open the second pushed the lead to 21 at 8:59, and the Pistons went into the half up 65-54.",
+    "Orlando got an 8-0 run in the third and trimmed the gap to single digits at times, but Detroit led 97-86 after three and never let it get closer. A run of dunks and lobs, including Thompson's alley-oop at 6:21, kept the fourth under control.",
+    "Jenkins led Detroit with 25, Thompson had 14 points, 10 rebounds and 6 assists, and Duren added 13 with 4 blocks. Carter, Bane and Kevin Porter Jr. each scored 20 for Orlando, which shot 46% but made 14 of 37 threes and lost the turnover and paint battles."
+  ],
+  "teamStats": [
+    {
+      "label": "FG",
+      "det": "47-90 (52%)",
+      "opp": "36-79 (46%)"
+    },
+    {
+      "label": "3PT",
+      "det": "12-27 (44%)",
+      "opp": "14-37 (38%)"
+    },
+    {
+      "label": "FT",
+      "det": "13-18 (72%)",
+      "opp": "18-24 (75%)"
+    },
+    {
+      "label": "Rebounds",
+      "det": "44",
+      "opp": "36"
+    },
+    {
+      "label": "Assists",
+      "det": "34",
+      "opp": "28"
+    },
+    {
+      "label": "Steals",
+      "det": "5",
+      "opp": "4"
+    },
+    {
+      "label": "Blocks",
+      "det": "6",
+      "opp": "4"
+    },
+    {
+      "label": "Turnovers",
+      "det": "7",
+      "opp": "12"
+    },
+    {
+      "label": "Paint pts",
+      "det": "54",
+      "opp": "36"
+    }
+  ],
+  "share": "Pistons 119, Magic 104: a 21-point lead, Daniss Jenkins' 25 and a clean night with 7 turnovers, all without Cade Cunningham. Detroit is 21-13.",
+  "sources": [
+    {
+      "title": "ESPN box score",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910236"
+    }
+  ]
+},
 {
   "id": "g20261230",
   "date": "2026-12-30",
